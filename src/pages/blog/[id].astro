@@ -1,0 +1,159 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { siteData } from '../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const formatDate = (date: Date) => new Intl.DateTimeFormat('id-ID', {
+  day: 'numeric', month: 'long', year: 'numeric',
+}).format(date);
+---
+
+<BaseLayout title={`${post.data.title} | Web Inovasion`} description={post.data.description} canonical={`/blog/${post.id}/`}>
+  <Header />
+  <main>
+    <div class="border-b border-surface-border bg-white">
+      <div class="container-custom py-4">
+        <nav aria-label="Breadcrumb" class="text-sm text-ink-muted">
+          <ol class="flex flex-wrap items-center gap-2">
+            <li><a href="/" class="transition hover:text-brand">Beranda</a></li><li aria-hidden="true">/</li>
+            <li><a href="/blog/" class="transition hover:text-brand">Blog</a></li><li aria-hidden="true">/</li>
+            <li class="max-w-[15rem] truncate font-medium text-ink-primary md:max-w-sm" aria-current="page">{post.data.title}</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+
+    <article class="container-custom pb-20 pt-10 md:pt-16">
+      <header class="mx-auto max-w-4xl">
+        <a href="/blog/" class="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-brand transition hover:gap-3">← Semua artikel</a>
+        <p class="mb-4"><span class="rounded-full bg-brand-muted px-3 py-1.5 text-xs font-bold uppercase tracking-[0.12em] text-brand">{post.data.category}</span></p>
+        <h1 class="text-3xl font-extrabold leading-[1.15] tracking-tight text-ink-primary md:text-5xl lg:text-[3.5rem]">{post.data.title}</h1>
+        <p class="mt-5 max-w-3xl text-lg leading-relaxed text-ink-secondary md:text-xl">{post.data.description}</p>
+        <div class="mt-7 flex flex-wrap items-center justify-between gap-4 border-y border-surface-border py-4">
+          <div class="flex items-center gap-3">
+            <span class="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-muted text-sm font-bold text-brand">
+              <span id="author-fallback" class="absolute inset-0 flex items-center justify-center" aria-hidden="true">{post.data.author.split(' ').map((part) => part[0]).slice(0, 2).join('').toUpperCase()}</span>
+              <img id="author-photo" src={siteData.profile.photo} alt="" width="44" height="44" class="relative z-[1] h-11 w-11 rounded-full object-cover" />
+            </span>
+            <div><p class="text-sm font-bold text-ink-primary">{post.data.author}</p><p class="mt-0.5 text-xs text-ink-muted">{post.data.updatedDate ? 'Diperbarui' : 'Dipublikasikan'} · <time datetime={(post.data.updatedDate ?? post.data.pubDate).toISOString()}>{formatDate(post.data.updatedDate ?? post.data.pubDate)}</time></p></div>
+          </div>
+          <button id="share-article" type="button" class="inline-flex items-center gap-2 rounded-lg border border-surface-border px-4 py-2.5 text-sm font-semibold text-ink-secondary transition hover:border-brand hover:text-brand focus-visible:ring-2 focus-visible:ring-brand" aria-label="Bagikan atau salin tautan artikel">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.7 6.8-4.4M8.6 13.3l6.8 4.4"/></svg>
+            <span id="share-label">Bagikan</span>
+          </button>
+        </div>
+        {post.data.cover && <img src={post.data.cover} alt={`Ilustrasi untuk ${post.data.title}`} fetchpriority="high" class="mt-8 aspect-[16/8] w-full rounded-2xl object-cover" />}
+      </header>
+
+      <div class="mx-auto mt-10 grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-16">
+        <div class="min-w-0">
+          {headings.length > 1 && (
+            <details class="mb-8 rounded-xl border border-surface-border bg-white p-5 lg:hidden">
+              <summary class="cursor-pointer font-bold text-ink-primary">Daftar isi</summary>
+              <nav aria-label="Daftar isi artikel" class="mt-4"><ul class="space-y-3 border-l-2 border-brand/20 pl-4 text-sm">
+                {headings.map((heading) => <li class:list={[heading.depth > 2 ? 'ml-3' : '']}><a class="text-ink-secondary transition hover:text-brand" href={`#${heading.slug}`}>{heading.text}</a></li>)}
+              </ul></nav>
+            </details>
+          )}
+          <div class="blog-prose"><Content /></div>
+          {post.data.tags.length > 0 && (
+            <div class="mt-10 border-t border-surface-border pt-6">
+              <p class="mb-3 text-xs font-bold uppercase tracking-wider text-ink-muted">Topik</p>
+              <ul class="flex flex-wrap gap-2" aria-label="Tag artikel">
+                {post.data.tags.map((tag) => <li class="rounded-full bg-surface-card px-3 py-1.5 text-sm text-ink-secondary">{tag}</li>)}
+              </ul>
+            </div>
+          )}
+        </div>
+
+        {headings.length > 1 && (
+          <aside class="hidden lg:block">
+            <div class="sticky top-28 rounded-xl border border-surface-border bg-white p-5">
+              <p class="mb-4 text-xs font-bold uppercase tracking-[0.12em] text-ink-muted">Di artikel ini</p>
+              <nav aria-label="Daftar isi artikel"><ul class="space-y-3 border-l-2 border-brand/20 pl-4 text-sm">
+                {headings.map((heading) => <li class:list={[heading.depth > 2 ? 'ml-3' : '']}><a class="text-ink-secondary transition hover:text-brand" href={`#${heading.slug}`}>{heading.text}</a></li>)}
+              </ul></nav>
+            </div>
+          </aside>
+        )}
+      </div>
+
+      <section class="mx-auto mt-16 max-w-6xl rounded-2xl bg-ink-primary px-6 py-8 text-white md:flex md:items-center md:justify-between md:px-10">
+        <div><p class="text-xl font-bold">Sedang menyiapkan website bisnis?</p><p class="mt-2 text-sm leading-relaxed text-slate-300">Ceritakan kebutuhan Anda, kita bisa mulai dari materi yang sudah tersedia.</p></div>
+        <a href="/#contact" class="mt-5 inline-flex shrink-0 items-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-bold text-white transition hover:bg-brand-hover md:ml-8 md:mt-0">Diskusikan kebutuhan <span aria-hidden="true">→</span></a>
+      </section>
+    </article>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<script>
+  const authorPhoto = document.querySelector<HTMLImageElement>('#author-photo');
+  const authorFallback = document.querySelector<HTMLElement>('#author-fallback');
+  authorPhoto?.addEventListener('error', () => {
+    authorPhoto.hidden = true;
+    authorFallback?.classList.remove('hidden');
+  });
+
+  const shareButton = document.querySelector<HTMLButtonElement>('#share-article');
+  const shareLabel = document.querySelector<HTMLElement>('#share-label');
+  shareButton?.addEventListener('click', async () => {
+    const shareData = { title: document.title, url: window.location.href };
+    try {
+      if (navigator.share) await navigator.share(shareData);
+      else throw new Error('Web Share API is unavailable');
+    } catch (error) {
+      if (error instanceof Error && error.name === 'AbortError') return;
+      try {
+        if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(shareData.url);
+        else {
+          const input = document.createElement('textarea');
+          input.value = shareData.url;
+          input.setAttribute('readonly', '');
+          input.style.position = 'fixed';
+          input.style.opacity = '0';
+          document.body.append(input);
+          input.select();
+          const copied = document.execCommand('copy');
+          input.remove();
+          if (!copied) throw new Error('Copy command failed');
+        }
+        if (shareLabel) shareLabel.textContent = 'Tautan disalin';
+        window.setTimeout(() => { if (shareLabel) shareLabel.textContent = 'Bagikan'; }, 2200);
+      } catch {
+        if (shareLabel) shareLabel.textContent = 'Tidak dapat menyalin tautan';
+      }
+    }
+  });
+</script>
+
+<style>
+  .blog-prose :global(h2) { scroll-margin-top: 7rem; margin: 2.5rem 0 0.85rem; font-size: clamp(1.35rem, 2vw, 1.7rem); font-weight: 750; line-height: 1.3; letter-spacing: -0.02em; color: #0f172a; }
+  .blog-prose :global(h3) { scroll-margin-top: 7rem; margin: 1.8rem 0 0.6rem; font-size: 1.2rem; font-weight: 700; color: #0f172a; }
+  .blog-prose :global(p), .blog-prose :global(ul), .blog-prose :global(ol) { margin: 1.1rem 0; color: #475569; font-size: 1.0625rem; line-height: 1.9; }
+  .blog-prose :global(ul), .blog-prose :global(ol) { padding-left: 1.5rem; }
+  .blog-prose :global(ul) { list-style: disc; }
+  .blog-prose :global(ol) { list-style: decimal; }
+  .blog-prose :global(li + li) { margin-top: 0.45rem; }
+  .blog-prose :global(table) { display: block; width: max-content; min-width: 100%; max-width: 100%; overflow-x: auto; margin: 2rem 0; border: 1px solid #e2e8f0; border-radius: 0.9rem; border-collapse: separate; border-spacing: 0; background: #fff; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04); -webkit-overflow-scrolling: touch; }
+  .blog-prose :global(th), .blog-prose :global(td) { min-width: 9rem; max-width: 22rem; padding: 0.85rem 1rem; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; white-space: normal; font-size: 0.9rem; line-height: 1.6; }
+  .blog-prose :global(th) { background: #f1f5f9; color: #0f172a; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.025em; }
+  .blog-prose :global(td) { color: #475569; }
+  .blog-prose :global(tbody tr:nth-child(even)) { background: #f8fafc; }
+  .blog-prose :global(tbody tr:last-child td) { border-bottom: 0; }
+  .blog-prose :global(strong) { color: #0f172a; font-weight: 700; }
+  .blog-prose :global(a) { color: #0f766e; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .blog-prose :global(a:hover) { color: #115e59; }
+  .blog-prose :global(blockquote) { margin: 1.75rem 0; border-left: 3px solid #0f766e; border-radius: 0 0.75rem 0.75rem 0; background: #f0fdfa; padding: 1rem 1.25rem; color: #475569; }
+  .blog-prose :global(img) { margin: 1.75rem 0; border-radius: 1rem; }
+  .blog-prose :global(pre) { overflow-x: auto; margin: 1.5rem 0; border-radius: 0.75rem; background: #10131b; padding: 1rem; color: white; }
+</style>

@@ -1,309 +1,96 @@
-![Astro](https://img.shields.io/badge/Astro-v6-FF5D01)
-![Tailwind](https://img.shields.io/badge/Tailwind-v3-38BDF8)
-![SEO](https://img.shields.io/badge/SEO-Basics%20Configured-10B981)
+# Web Inovasion
 
-# Web Inovasion — Official Landing Page
+Website resmi Web Inovasion, studio pengembangan website untuk bisnis, perusahaan teknik, kontraktor, dan supplier. Dibangun dengan Astro dan Tailwind CSS, lalu dirender sebagai situs statis.
 
-Responsive • Static HTML • Structured Data • Data-Driven Sections
+## Teknologi
 
-Landing page resmi **Web Inovasion**, layanan pembuatan website profesional untuk bisnis, UMKM, startup, dan perusahaan di Indonesia.
+- Astro 6
+- TypeScript
+- Tailwind CSS 3
+- Astro Content Collections untuk artikel Markdown
+- `@astrojs/sitemap` untuk sitemap
+- Vercel Analytics dan Speed Insights
 
-Menggunakan halaman statis Astro, komponen yang dapat digunakan ulang, metadata SEO dasar, dan beberapa section berbasis data JSON.
+## Menjalankan proyek
 
----
-
-# 🚀 Tech Stack
-
-| Layer           | Technology                          |
-| :-------------- | :---------------------------------- |
-| Framework       | Astro v6                            |
-| Styling         | Tailwind CSS v3                     |
-| Language        | TypeScript                          |
-| Font            | Plus Jakarta Sans, JetBrains Mono   |
-| Icons           | Inline SVG                          |
-| Data Source     | JSON                                |
-| Structured Data | Schema.org JSON-LD                  |
-| Deployment      | Vercel / Netlify / Cloudflare Pages |
-
----
-
-# 📁 Project Structure
-
-```text
-src/
-├── components/
-│   ├── Header.astro, Hero.astro, ServiceCard.astro
-│   ├── Pricing.astro, ProjectCard.astro, Testimonial.astro
-│   ├── FAQ.astro, CTA.astro, Contact.astro, Footer.astro
-│   └── local/                 # Section khusus halaman Bekasi
-│
-├── data/
-│   ├── Service.json
-│   ├── Projects.json
-│   └── Pricing.json
-│
-├── config/                    # Site, schema, navigasi, footer, konten lokal
-├── layouts/
-│   └── BaseLayout.astro
-│
-├── pages/
-│   ├── index.astro
-│   └── jasa-pembuatan-website-bekasi.astro
-│
-└── styles/
-    └── global.css
-
-public/
-├── assets/images/             # Logo dan gambar portfolio
-├── favicon.ico
-├── favicon.svg
-└── robots.txt
-```
-
----
-
-# ⚙️ Getting Started
-
-## Requirements
-
-* Node.js >= 22.12
-* npm
-
-## Install
+Persyaratan: Node.js `>=22.12` dan npm.
 
 ```bash
 npm install
-```
-
-## Development
-
-```bash
 npm run dev
 ```
 
-Development server:
+Buka alamat lokal yang ditampilkan oleh Astro (biasanya `http://localhost:4321`).
 
-```
-http://localhost:4321
-```
-
-## Production Build
+Perintah lain:
 
 ```bash
-npm run build
+npm run build    # membuat situs produksi di dist/
+npm run preview  # melihat hasil build secara lokal
 ```
 
-## Preview
+## Struktur penting
 
-```bash
-npm run preview
+```text
+src/
+├── components/       # Komponen halaman dan navigasi
+├── config/           # Schema dan konfigurasi halaman lokal
+├── content/
+│   └── blog/         # Artikel blog Markdown
+├── content.config.ts # Skema Content Collection
+├── data/             # Data situs, layanan, dan proyek
+├── layouts/          # BaseLayout
+├── pages/            # Rute Astro, termasuk blog dan 404
+└── styles/           # CSS global dan konfigurasi Tailwind
+public/
+└── assets/images/    # Gambar yang disajikan langsung oleh situs
 ```
 
+## Mengelola artikel blog
+
+Buat file `.md` di `src/content/blog/`. Nama file menjadi slug URL, misalnya `panduan-website.md` tersedia di `/blog/panduan-website/`.
+
+Contoh frontmatter:
+
+```md
+---
+title: 'Judul artikel'
+description: 'Ringkasan artikel untuk halaman blog dan metadata mesin pencari.'
+pubDate: 2026-11-29
+updatedDate: 2026-11-30 # opsional
+author: Nama Penulis
+category: Panduan
+tags:
+  - website bisnis
+  - persiapan
+cover: /assets/images/blog/gambar-artikel.webp # opsional
+draft: false # true akan menyembunyikan artikel dari situs
 ---
 
-# 🔧 Project Configuration
-
-## Astro
-
-Pastikan domain sudah diatur.
-
-```js
-site: "https://webinovasion.com"
+Tulis isi artikel menggunakan Markdown.
 ```
 
----
+`title`, `description`, dan `pubDate` wajib diisi. Metadata lain memiliki nilai bawaan atau opsional. Astro memvalidasi frontmatter saat sinkronisasi konten/build; jika nilainya tidak sesuai skema, periksa pesan error dan perbaiki frontmatter artikel tersebut.
 
-## BaseLayout
+## Penanganan error
 
-Sesuaikan apabila diperlukan:
+- `src/pages/404.astro` adalah halaman untuk alamat yang tidak ditemukan. Pada deployment statis, pastikan platform hosting menggunakan output `404.html` dari build.
+- Pencarian blog menampilkan pesan ketika tidak ada artikel yang cocok; jika koleksi belum berisi artikel publik, halaman menampilkan keadaan kosong.
+- Tombol bagikan artikel mencoba fitur berbagi browser, lalu menyalin URL. Jika kedua cara tidak tersedia, tombol menampilkan pesan kegagalan.
+- Artikel dengan `draft: true` tidak dibuat sebagai halaman publik dan tidak muncul di daftar blog.
+- Situs saat ini dirender statis (output `static` adalah default Astro). Karena tidak ada server aplikasi yang berjalan saat pengunjung membuka situs, halaman error HTTP 500 saat runtime tidak berlaku. Kegagalan build/deployment perlu diperiksa pada log platform.
 
-* Meta Title
-* Meta Description
-* Canonical URL
-* Open Graph
-* Twitter Card
-* Structured Data
-* Social Media URL
-* Business Information
+## Konfigurasi situs
 
----
+- Domain, identitas, kontak, navigasi, dan data layanan: `src/data/site.ts`.
+- Metadata global, canonical, Open Graph, Analytics, dan schema dasar: `src/layouts/BaseLayout.astro`.
+- Schema terstruktur: `src/config/Schema.ts`.
+- Domain publik untuk sitemap: `site` pada `astro.config.mjs`.
 
-## Contact
+## Build dan deployment
 
-Perbarui domain, email, nomor WhatsApp, analytics ID, dan tautan sosial di `src/config/Site.ts`. Nomor WhatsApp dipakai oleh form kontak dan tautan konsultasi. Susunan menu footer berada di `src/config/Footer.ts`.
+Jalankan `npm run build`; hasil situs statis berada di `dist/`. Konfigurasikan platform hosting dengan perintah build `npm run build` dan direktori output `dist`. Astro membuat halaman 404 khusus dari `src/pages/404.astro`.
 
----
+## Lisensi
 
-## Project Data
-
-Folder:
-
-```
-src/data/
-```
-
-Kelola:
-
-* Service.json
-* Projects.json
-* Pricing.json
-
-Layanan, portfolio, dan harga dibaca dari JSON. FAQ dan sebagian besar konten halaman Bekasi berada dalam komponen serta `src/config/LocalPage.ts`. Komponen testimonial berupa placeholder dan belum dipasang pada halaman aktif.
-
----
-
-## Images
-
-Folder:
-
-```
-public/assets/images/
-```
-
-Rekomendasi:
-
-* Format: WebP
-* Minimal: 1280×720
-* Maksimal: 100 KB
-
-Optimasi menggunakan Squoosh.
-
----
-
-# 🔍 SEO Features
-
-## Basic SEO
-
-* Meta Title
-* Meta Description
-* Canonical URL
-* Open Graph
-* Twitter Card
-* robots.txt
-* sitemap.xml
-
----
-
-## Structured Data
-
-Website menggunakan JSON-LD.
-
-Schema pada `src/config/Schema.ts` mencakup Organization, LocalBusiness, WebSite, WebPage, dan Service. Schema FAQ ditambahkan oleh komponen FAQ beranda dan halaman Bekasi.
-
----
-
-## Accessibility
-
-* Semantic HTML
-* Single H1
-* Proper heading hierarchy
-* Accessible navigation
-* aria-label
-* aria-labelledby
-* Keyboard friendly
-* Decorative elements hidden from screen readers
-
----
-
-## Technical SEO
-
-* Clean URL
-* Canonical
-* Lazy loading
-* Async image decoding
-* Optimized SVG
-* Mobile-first
-* Internal anchor navigation
-
----
-
-# 📈 Performance Goals
-
-| Metric         | Target |
-| :------------- | :----: |
-| Performance    |  ≥ 90  |
-| Accessibility  |  ≥ 95  |
-| Best Practices |   100  |
-| SEO            |   100  |
-
----
-
-# 🚀 Deployment
-
-Recommended:
-
-| Platform         | Description        |
-| :--------------- | :----------------- |
-| Vercel           | GitHub integration |
-| Netlify          | Stable deployment  |
-| Cloudflare Pages | Edge performance   |
-
-Build settings:
-
-```
-Build Command:
-npm run build
-
-Output:
-dist
-```
-
----
-
-# 📊 Search Engine
-
-Repository currently configures:
-
-* XML sitemap melalui integrasi `@astrojs/sitemap`
-* `robots.txt` yang menunjuk ke sitemap index
-* Canonical URL, Open Graph, dan Twitter Card di `BaseLayout.astro`
-* Structured data JSON-LD
-
-Record TXT verifikasi Google Search Console ditemukan pada DNS publik `webinovasion.com`. Ini mengonfirmasi record DNS tersedia; status properti dan pengiriman sitemap tetap perlu dipastikan dari akun Search Console.
-
-Recommended validation:
-
-* Google Rich Results Test
-* Schema Validator
-* PageSpeed Insights
-
----
-
-# 📝 Content Management
-
-Beberapa konten utama menggunakan JSON.
-
-| Content   | File          |
-| :-------- | :------------ |
-| Services  | Service.json  |
-| Portfolio | Projects.json |
-| Pricing   | Pricing.json  |
-
-Menambah item layanan, portfolio, atau paket biasanya hanya memerlukan perubahan pada file JSON terkait. Menambah halaman, mengubah FAQ, atau mengubah struktur section memerlukan perubahan pada berkas Astro/config yang menggunakannya.
-
----
-
-# 🎯 Main Features
-
-* Responsive Design
-* Landing Page Architecture
-* JSON-driven Content
-* SEO Metadata and Structured Data
-* Structured Data
-* FAQ Schema
-* WhatsApp Lead Form
-* Portfolio Showcase
-* Static Page Rendering
-* Accessibility Friendly
-
----
-
-# 📄 License
-
-Private Project.
-
-All source code and assets are proprietary and may not be redistributed, copied, modified, or used commercially without permission from the project owner.
-
----
-
-Built with Astro + Tailwind CSS for Web Inovasion.
+Proyek privat. Kode sumber dan aset tidak boleh didistribusikan ulang atau digunakan secara komersial tanpa izin pemilik proyek.
