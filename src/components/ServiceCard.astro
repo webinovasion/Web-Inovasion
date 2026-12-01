@@ -1,15 +1,12 @@
 ---
 import { siteData } from '../data/site';
 
-const icons: Record<string, string> = {
-  monitor: `<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>`,
-  zap: `<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>`,
-  cart: `<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>`,
-  code: `<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>`,
-  grid: `<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>`,
-};
-
 const services = siteData.services;
+const icons: Record<string, string> = {
+  monitor: '<rect x="2.5" y="3.5" width="19" height="14" rx="2.5"/><path d="M8 21h8M12 17.5V21"/>',
+  cart: '<circle cx="9" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2 3h2l2.4 12.2a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6L22 8H5"/>',
+  zap: '<path d="M13 2 4 13h7l-1 9 10-12h-7l1-8Z"/>',
+};
 ---
 
 <section id="services" aria-labelledby="services-heading" class="bg-[#10131b] text-white">
@@ -34,13 +31,14 @@ const services = siteData.services;
 
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
     {services.map((service, index) => (
-      <article class:list={[
+      <article data-gsap-reveal class:list={[
         'group flex min-h-[340px] flex-col px-6 py-8 text-white transition-colors sm:min-h-[370px] sm:px-8 lg:min-h-[410px] lg:px-7 lg:py-9 xl:px-9',
         index === 0 ? 'bg-[#0F172A]' : index === 1 ? 'bg-[#1B1E27]' : index === 2 ? 'bg-[#115E59]' : 'bg-[#0F766E]',
       ]}>
         <div class="mb-8 flex items-start justify-between">
-          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-brand-light">
-            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[service.icon] ?? icons.code} />
+          <div class="lottie-icon-frame flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-brand-light" aria-hidden="true">
+            <svg class="lottie-icon-fallback" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={icons[service.icon] ?? icons.monitor} />
+            <canvas class="lottie-canvas" data-lottie={`/animations/service-${service.icon}.json`} aria-hidden="true"></canvas>
           </div>
           <span class="text-xs font-bold tracking-[0.18em] text-white/50">0{index + 1}</span>
         </div>
@@ -60,3 +58,7 @@ const services = siteData.services;
     ))}
   </div>
 </section>
+
+<script>
+  import '../scripts/lottie-islands';
+</script>

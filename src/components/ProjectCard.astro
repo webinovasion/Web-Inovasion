@@ -21,7 +21,7 @@ import projects from '../data/projects';
 
     <div class="flex flex-col gap-8 lg:gap-10">
       {projects.map((project, index) => (
-        <article class="group grid overflow-hidden rounded-2xl border border-surface-border bg-surface-base lg:grid-cols-2 lg:rounded-3xl">
+        <article data-gsap-reveal class="group grid overflow-hidden rounded-2xl border border-surface-border bg-surface-base lg:grid-cols-2 lg:rounded-3xl">
           <a
             href={project.url}
             target="_blank"
