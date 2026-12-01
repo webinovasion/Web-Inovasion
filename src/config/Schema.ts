@@ -45,14 +45,14 @@ export function createSchema({
         telephone: siteData.contact.phone,
         email: siteData.contact.email,
         description: siteData.defaultDescription,
-        ...(isLocalServicePage ? {} : {
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: siteData.contact.addressLocality,
-            addressRegion: siteData.contact.addressRegion,
-            addressCountry: siteData.contact.addressCountry,
-          },
-        }),
+        address: {
+        "@type": "PostalAddress",
+        streetAddress: siteData.contact.streetAddress,
+        addressLocality: siteData.contact.addressLocality,
+        addressRegion: siteData.contact.addressRegion,
+        postalCode: siteData.contact.postalCode,
+        addressCountry: siteData.contact.addressCountry,
+      },
         areaServed: servedAreas.map((name) => ({ "@type": "Place", name })),
         sameAs: [siteData.social.instagram, siteData.social.linkedin],
       },

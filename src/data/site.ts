@@ -7,8 +7,10 @@ export const siteData = {
     email: "websiteinovasion@gmail.com",
     phone: "+6285881582774",
     location: "Babelan, Kabupaten Bekasi, Jawa Barat",
-    addressLocality: "Babelan, Kabupaten Bekasi",
+    streetAddress: "Babelan, Kabupaten Bekasi",
+    addressLocality: "Kabupaten Bekasi",
     addressRegion: "Jawa Barat",
+    postalCode: "17610",
     addressCountry: "ID",
   },
   social: {
