@@ -119,9 +119,9 @@ export const siteData = {
     { href: "/#services", label: "Layanan" },
     { href: "/#harga", label: "Harga" },
     { href: "/#portfolio", label: "Proyek" },
-    { href: "/tentang", label: "Tentang" },
-    { href: "/blog", label: "Blog" },
-    { href: "/jasa-pembuatan-website-bekasi", label: "Jasa Website Bekasi" },
+    { href: "/tentang/", label: "Tentang" },
+    { href: "/blog/", label: "Blog" },
+    { href: "/jasa-pembuatan-website-bekasi/", label: "Jasa Website Bekasi" },
     { href: "/#faq", label: "FAQ" },
     { href: "/#contact", label: "Kontak" },
   ],
@@ -129,8 +129,8 @@ export const siteData = {
     { href: "/#services", label: "Layanan" },
     { href: "/#harga", label: "Harga" },
     { href: "/#portfolio", label: "Proyek" },
-    { href: "/tentang", label: "Tentang" },
-    { href: "/blog", label: "Blog" },
+    { href: "/tentang/", label: "Tentang" },
+    { href: "/blog/", label: "Blog" },
   ],
 } as const;
 
