@@ -6,7 +6,8 @@ import Footer from '../../components/Footer.astro';
 import { siteData } from '../../data/site';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const now = new Date();
+  const posts = await getCollection('blog', ({ data }) => !data.draft && data.pubDate <= now);
   return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
 }
 

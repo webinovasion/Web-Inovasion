@@ -70,7 +70,7 @@ draft: false # true akan menyembunyikan artikel dari situs
 Tulis isi artikel menggunakan Markdown.
 ```
 
-`title`, `description`, dan `pubDate` wajib diisi. Metadata lain memiliki nilai bawaan atau opsional. Astro memvalidasi frontmatter saat sinkronisasi konten/build; jika nilainya tidak sesuai skema, periksa pesan error dan perbaiki frontmatter artikel tersebut.
+`title`, `description`, dan `pubDate` wajib diisi. Metadata lain memiliki nilai bawaan atau opsional. Astro memvalidasi frontmatter saat sinkronisasi konten/build; jika nilainya tidak sesuai skema, periksa pesan error dan perbaiki frontmatter artikel tersebut. Artikel dengan `pubDate` di masa depan baru muncul setelah situs dibangun ulang pada atau setelah tanggal tersebut.
 
 ## Penanganan error
 
