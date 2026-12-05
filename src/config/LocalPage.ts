@@ -1,5 +1,3 @@
-import { siteData } from "../data/site";
-
 export interface LocalPage {
 
   city:string;
@@ -41,29 +39,6 @@ export interface LocalPage {
       description:string;
       icon:string;
   }[];
-
-  websiteTypes: readonly {
-  icon: string;
-  title: string;
-  description: string;
-}[];
-
-workflow: readonly {
-  step: string;
-  title: string;
-  description: string;
-}[];
-
-faq: readonly {
-  question: string;
-  answer: string;
-}[];
-
-faqSection: {
-title:string;
-description:string;
-cta:string;
-},
 
 }
 export const localPages = {
@@ -196,107 +171,6 @@ export const localPages = {
 
     ],
 
-    websiteTypes: [
-  {
-    icon: "monitor",
-    title: "Company Profile",
-    description:
-      "Tampilkan profil, layanan, galeri, dan kontak perusahaan dalam satu website yang mudah dibagikan."
-  },
-  {
-    icon: "briefcase",
-    title: "Profil Bisnis",
-    description:
-      "Tampilkan katalog produk dan cara pemesanan agar pelanggan tahu apa yang dijual dan bagaimana menghubungi Anda."
-  },
-  {
-    icon: "zap",
-    title: "Landing Page",
-    description:
-      "Satu halaman terfokus untuk menjelaskan penawaran, menjawab pertanyaan utama, dan mengarahkan pengunjung ke WhatsApp."
-  },
-  {
-    icon: "catalog",
-    title: "Katalog dengan Dashboard",
-    description:
-      "Kelola data produk atau proyek melalui dashboard admin dengan lingkup dan struktur yang disepakati sebelum pengerjaan."
-  },
-],
-
-workflow: [
-  {
-    step: "01",
-    title: "Diskusikan kebutuhan",
-    description:
-      "Ceritakan jenis usaha, tujuan website, materi yang sudah tersedia, dan fitur yang dibutuhkan."
-  },
-  {
-    step: "02",
-    title: "Sepakati ruang lingkup",
-    description:
-      "Tentukan halaman, fitur, materi, paket atau biaya custom, serta jadwal pengerjaan sebelum proyek dimulai."
-  },
-  {
-    step: "03",
-    title: "Rancang dan bangun",
-    description:
-      "Desain dan halaman dibuat berdasarkan ruang lingkup yang telah disepakati."
-  },
-  {
-    step: "04",
-    title: "Tinjau hasilnya",
-    description:
-      "Periksa isi dan tampilan website, lalu sampaikan revisi sesuai ketentuan paket."
-  },
-  {
-    step: "05",
-    title: "Terbitkan website",
-    description:
-      "Setelah persetujuan akhir dan kebutuhan domain/hosting siap, website dipublikasikan."
-  }
-],
-
-faq: [
-  {
-    question: "Apakah melayani Kota dan Kabupaten Bekasi?",
-    answer:
-      "Ya, saya melayani bisnis di Kota Bekasi dan Kabupaten Bekasi. Konsultasi awal dapat dilakukan secara online melalui WhatsApp."
-  },
-  {
-    question: "Berapa biaya pembuatan website di Bekasi?",
-    answer:
-      `${siteData.packages[0].name} ${siteData.packages[0].price}, ${siteData.packages[1].name} ${siteData.packages[1].price}, dan ${siteData.packages[2].name} ${siteData.packages[2].price}. Landing Page ${siteData.landingPagePrice}; kebutuhan khusus dibahas sebelum penawaran.`
-  },
-  {
-    question: "Berapa lama proses pengerjaan website?",
-    answer:
-      "Estimasi mulai 7 hari kerja setelah materi lengkap dan lingkup disepakati. Fitur dan kecepatan persetujuan revisi dapat memengaruhi durasi; jadwal dikonfirmasi sebelum mulai."
-  },
-  {
-    question: "Apakah website bisa ditemukan di Google?",
-    answer:
-      "Saya menyiapkan dasar SEO teknis seperti title, deskripsi, struktur heading, canonical, dan sitemap. Posisi di Google juga dipengaruhi persaingan, kualitas konten, dan faktor di luar website."
-  },
-  {
-    question: "Apakah domain dan hosting sudah termasuk?",
-    answer:
-      `Domain dan shared hosting termasuk untuk tahun pertama. Perpanjangan diperkirakan ${siteData.renewal.annualDisplay} dan dikonfirmasi sebelum waktunya. Domain didaftarkan atas nama klien; hosting bersama dikelola Web Inovasion tanpa membagikan akses cPanel utama.`
-  },
-  {
-    question: "Bisakah saya meminta perubahan setelah website selesai?",
-    answer:
-      "Bisa. Jumlah revisi, garansi, dan pemeliharaan mengikuti paket atau kesepakatan proyek yang dipilih."
-  }
-],
-
-faqSection:{
-title:"Sebelum membuat website di Bekasi",
-
-description:
-"Jawaban tentang biaya, waktu pengerjaan, SEO dasar, dan area layanan Web Inovasion.",
-
-cta:"Masih ada pertanyaan?"
-}
 },
 } as const;
 

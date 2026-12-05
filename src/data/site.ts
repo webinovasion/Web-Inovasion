@@ -1,3 +1,5 @@
+import profilePhoto from "../assets/images/profile/foto-rayhan.webp";
+
 /** Sumber data tunggal untuk penawaran, identitas bisnis, dan navigasi situs. */
 export const siteData = {
   name: "Web Inovasion",
@@ -56,11 +58,10 @@ export const siteData = {
       icon: "zap",
     },
   ],
-  /** TODO: saya akan memutuskan angka harga Landing Page. Nilai saat ini dipertahankan. */
   landingPagePrice: "Mulai Rp2.000.000",
   profile: {
     name: "Rayhan Nurahman",
-    photo: "/assets/images/profile/foto-rayhan.webp",
+    photo: profilePhoto,
     background: "Saya adalah web developer di balik Web Inovasion, dengan fokus pada pengembangan website yang profesional, fungsional, dan berorientasi pada kebutuhan bisnis. Saya percaya bahwa website yang baik bukan hanya tentang tampilan, tetapi juga tentang bagaimana teknologi dapat membantu bisnis membangun kepercayaan, menjangkau pelanggan, dan berkembang secara berkelanjutan.",
   },
   packages: [

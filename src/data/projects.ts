@@ -1,3 +1,8 @@
+import type { ImageMetadata } from 'astro';
+
+import projectOne from '../assets/images/projects/Project1.webp';
+import projectTwo from '../assets/images/projects/Project2.webp';
+
 export interface ProjectMetric {
   label: string;
   value: string;
@@ -13,7 +18,7 @@ export interface Project {
   nama: string;
   jenis: string;
   url: string;
-  gambar: string;
+  gambar: ImageMetadata;
   lokasiKlien?: string;
   masalah?: string;
   solusi?: string;
@@ -27,7 +32,7 @@ const projects: Project[] = [
     nama: "Berlian Teknik Nusantara",
     jenis: "Company Profile",
     url: "https://berlianteknus.co.id",
-    gambar: "/assets/images/projects/Project1.webp",
+    gambar: projectOne,
     solusi:
       "Profil perusahaan teknik dengan katalog produk dan dashboard untuk mengelola produk serta pesan pelanggan.",
   },
@@ -35,7 +40,7 @@ const projects: Project[] = [
     nama: "Abu Berkah Teknik",
     jenis: "Company Profile",
     url: "https://abuberkahteknik.com",
-    gambar: "/assets/images/projects/Project2.webp",
+    gambar: projectTwo,
     solusi:
       "Website untuk memperkenalkan layanan dan informasi perusahaan dengan tampilan responsif dan struktur konten yang rapi.",
   },

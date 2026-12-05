@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+
 import projects from '../data/projects';
 ---
 
@@ -21,7 +23,7 @@ import projects from '../data/projects';
 
     <div class="flex flex-col gap-8 lg:gap-10">
       {projects.map((project, index) => (
-        <article data-gsap-reveal class="group grid overflow-hidden rounded-2xl border border-surface-border bg-surface-base lg:grid-cols-2 lg:rounded-3xl">
+        <article class="group grid overflow-hidden rounded-2xl border border-surface-border bg-surface-base lg:grid-cols-2 lg:rounded-3xl">
           <a
             href={project.url}
             target="_blank"
@@ -29,11 +31,11 @@ import projects from '../data/projects';
             aria-label={`Kunjungi website ${project.nama}`}
             class:list={['relative block overflow-hidden bg-surface-card', index % 2 === 1 ? 'lg:order-2' : '']}
           >
-            <img
+            <Image
               src={project.gambar}
               alt={`Tampilan website ${project.nama}`}
-              width="640"
-              height="360"
+              widths={[240, 480]}
+              sizes="(min-width: 1024px) 50vw, 100vw"
               loading="lazy"
               decoding="async"
               class="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.025] lg:absolute lg:inset-0 lg:h-full lg:aspect-auto"

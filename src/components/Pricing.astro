@@ -67,7 +67,6 @@ const sharedBenefits = [
 
         return (
           <article
-            data-gsap-reveal
             class:list={[
               'relative flex h-full flex-col rounded-2xl border p-6',
               'transition-all duration-300 hover:-translate-y-1',
@@ -187,7 +186,7 @@ const sharedBenefits = [
 
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {sharedBenefits.map((benefit) => (
-          <div data-gsap-reveal class="flex items-start gap-3 rounded-xl border border-surface-border bg-surface-base p-5">
+          <div class="flex items-start gap-3 rounded-xl border border-surface-border bg-surface-base p-5">
             <div
               class="flex h-10 w-10 flex-shrink-0 items-center justify-center
                        rounded-xl border border-brand-border bg-brand-muted text-brand"
@@ -218,7 +217,7 @@ const sharedBenefits = [
 
     <div
       class="mt-8 flex items-start gap-3 rounded-xl
-             border border-warning/20 bg-warning/8 p-5"
+             border border-warning/20 bg-warning/10 p-5"
       role="note"
     >
       <svg
