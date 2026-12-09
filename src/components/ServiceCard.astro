@@ -36,29 +36,29 @@ const icons: Record<string, string> = {
         index === 0 ? 'bg-[#0F172A]' : index === 1 ? 'bg-[#1B1E27]' : index === 2 ? 'bg-[#115E59]' : 'bg-[#0F766E]',
       ]}>
         <div class="mb-8 flex items-start justify-between">
-          <div class="lottie-icon-frame flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-brand-light" aria-hidden="true">
-            <svg class="lottie-icon-fallback" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={icons[service.icon] ?? icons.monitor} />
-            <canvas class="lottie-canvas" data-lottie={`/animations/service-${service.icon}.json`} aria-hidden="true"></canvas>
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-brand-light transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-110" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={icons[service.icon] ?? icons.monitor} />
           </div>
-          <span class="text-xs font-bold tracking-[0.18em] text-white/50">0{index + 1}</span>
+          <span class="text-xs font-bold tracking-[0.18em] text-white/90" aria-hidden="true">0{index + 1}</span>
         </div>
 
         <h3 class="mb-3 text-xl font-bold tracking-tight text-white">{service.name}</h3>
-        <p class="mb-5 text-sm leading-relaxed text-white/75">{service.description}</p>
+        <p class="mb-5 text-sm leading-relaxed text-white/90">{service.description}</p>
 
         <div class="mb-7 flex flex-wrap gap-x-3 gap-y-1.5">
-          {service.tags.map((tag) => <span class="text-[11px] font-medium text-white/60">{tag}</span>)}
+          {service.tags.map((tag) => <span class="text-[11px] font-medium text-white/90">{tag}</span>)}
         </div>
 
-        <a href="#contact" class="mt-auto inline-flex items-center gap-2 text-xs font-bold text-white transition-[gap] duration-200 group-hover:gap-3">
-          Konsultasikan Kebutuhan Anda
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </a>
+        <div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2">
+          <a href={`/layanan/${service.slug}/`} class="inline-flex items-center gap-2 text-xs font-bold text-white transition-[gap] duration-200 group-hover:gap-3">
+            Lihat detail layanan
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="#contact" class="text-xs font-semibold text-white/70 underline underline-offset-4 transition hover:text-white">
+            Konsultasi
+          </a>
+        </div>
       </article>
     ))}
   </div>
 </section>
-
-<script>
-  import '../scripts/lottie-islands';
-</script>

@@ -7,9 +7,11 @@ const blog = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    seoTitle: z.string().optional(),
+    seoDescription: z.string().optional(),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
-    author: z.string().default('Web Inovasion'),
+    author: z.string().default('Rayhan Nurahman'),
     category: z.string().default('Artikel'),
     tags: z.array(z.string()).default([]),
     cover: z.string().optional(),

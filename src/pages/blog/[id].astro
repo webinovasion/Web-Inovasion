@@ -1,15 +1,18 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import { Image } from 'astro:assets';
 
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import BlogPostCard from '../../components/blog/BlogPostCard.astro';
 import { siteData } from '../../data/site';
+import { getPublishedPosts, getRelatedPosts, getTagGroups } from '../../utils/posts';
+import { slugify } from '../../utils/slug';
 
 export async function getStaticPaths() {
-  const now = new Date();
-  const posts = await getCollection('blog', ({ data }) => !data.draft && data.pubDate <= now);
+  const posts = await getPublishedPosts();
   return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
 }
 
@@ -18,27 +21,47 @@ const { Content, headings } = await render(post);
 const formatDate = (date: Date) => new Intl.DateTimeFormat('id-ID', {
   day: 'numeric', month: 'long', year: 'numeric',
 }).format(date);
+
+const allPosts = await getPublishedPosts();
+const relatedPosts = getRelatedPosts(allPosts, post);
+const tagGroups = await getTagGroups(2);
+const tagSlugByName = new Map(tagGroups.map((group) => [group.name, group.slug]));
+const categorySlug = slugify(post.data.category);
+const breadcrumbs = [
+  { name: 'Beranda', href: '/' },
+  { name: 'Blog', href: '/blog/' },
+  { name: post.data.title, href: `/blog/${post.id}/` },
+];
+
+const brandedTitle = `${post.data.title} | Web Inovasion`;
+const title = post.data.seoTitle ?? (brandedTitle.length <= 60 ? brandedTitle : post.data.title);
+const description = post.data.seoDescription ?? post.data.description;
+const datePublished = post.data.pubDate.toISOString();
+const dateModified = (post.data.updatedDate ?? post.data.pubDate).toISOString();
+const article = {
+  headline: post.data.title,
+  description,
+  datePublished,
+  dateModified,
+  authorName: post.data.author,
+  section: post.data.category,
+  tags: post.data.tags,
+};
 ---
 
-<BaseLayout title={`${post.data.title} | Web Inovasion`} description={post.data.description} canonical={`/blog/${post.id}/`}>
+<BaseLayout title={title} description={description} canonical={`/blog/${post.id}/`} pageType="article" article={article} breadcrumbs={breadcrumbs.map(({ name, href }) => ({ name, url: href }))}>
   <Header />
-  <main>
+  <main id="main-content" tabindex="-1">
     <div class="border-b border-surface-border bg-white">
       <div class="container-custom py-4">
-        <nav aria-label="Breadcrumb" class="text-sm text-ink-muted">
-          <ol class="flex flex-wrap items-center gap-2">
-            <li><a href="/" class="transition hover:text-brand">Beranda</a></li><li aria-hidden="true">/</li>
-            <li><a href="/blog/" class="transition hover:text-brand">Blog</a></li><li aria-hidden="true">/</li>
-            <li class="max-w-[15rem] truncate font-medium text-ink-primary md:max-w-sm" aria-current="page">{post.data.title}</li>
-          </ol>
-        </nav>
+        <Breadcrumb items={breadcrumbs} />
       </div>
     </div>
 
     <article class="container-custom pb-20 pt-10 md:pt-16">
       <header class="mx-auto max-w-4xl">
         <a href="/blog/" class="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-brand transition hover:gap-3">← Semua artikel</a>
-        <p class="mb-4"><span class="rounded-full bg-brand-muted px-3 py-1.5 text-xs font-bold uppercase tracking-[0.12em] text-brand">{post.data.category}</span></p>
+        <p class="mb-4"><a href={`/blog/kategori/${categorySlug}/`} class="rounded-full bg-brand-muted px-3 py-1.5 text-xs font-bold uppercase tracking-[0.12em] text-brand transition hover:bg-brand hover:text-white">{post.data.category}</a></p>
         <h1 class="text-3xl font-extrabold leading-[1.15] tracking-tight text-ink-primary md:text-5xl lg:text-[3.5rem]">{post.data.title}</h1>
         <p class="mt-5 max-w-3xl text-lg leading-relaxed text-ink-secondary md:text-xl">{post.data.description}</p>
         <div class="mt-7 flex flex-wrap items-center justify-between gap-4 border-y border-surface-border py-4">
@@ -47,7 +70,7 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat('id-ID', {
               <span id="author-fallback" class="absolute inset-0 flex items-center justify-center" aria-hidden="true">{post.data.author.split(' ').map((part) => part[0]).slice(0, 2).join('').toUpperCase()}</span>
               <Image id="author-photo" src={siteData.profile.photo} alt="" width={88} height={88} class="relative z-[1] h-11 w-11 rounded-full object-cover" />
             </span>
-            <div><p class="text-sm font-bold text-ink-primary">{post.data.author}</p><p class="mt-0.5 text-xs text-ink-muted">{post.data.updatedDate ? 'Diperbarui' : 'Dipublikasikan'} · <time datetime={(post.data.updatedDate ?? post.data.pubDate).toISOString()}>{formatDate(post.data.updatedDate ?? post.data.pubDate)}</time></p></div>
+            <div><p class="text-sm font-bold text-ink-primary"><a href="/tentang/" rel="author" class="transition hover:text-brand">{post.data.author}</a></p><p class="mt-0.5 text-xs text-ink-muted">{post.data.updatedDate ? 'Diperbarui' : 'Dipublikasikan'} · <time datetime={(post.data.updatedDate ?? post.data.pubDate).toISOString()}>{formatDate(post.data.updatedDate ?? post.data.pubDate)}</time></p></div>
           </div>
           <button id="share-article" type="button" class="inline-flex items-center gap-2 rounded-lg border border-surface-border px-4 py-2.5 text-sm font-semibold text-ink-secondary transition hover:border-brand hover:text-brand focus-visible:ring-2 focus-visible:ring-brand" aria-label="Bagikan atau salin tautan artikel">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.7 6.8-4.4M8.6 13.3l6.8 4.4"/></svg>
@@ -62,7 +85,7 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat('id-ID', {
           {headings.length > 1 && (
             <details class="mb-8 rounded-xl border border-surface-border bg-white p-5 lg:hidden">
               <summary class="cursor-pointer font-bold text-ink-primary">Daftar isi</summary>
-              <nav aria-label="Daftar isi artikel" class="mt-4"><ul class="space-y-3 border-l-2 border-brand/20 pl-4 text-sm">
+              <nav aria-label="Daftar isi artikel (ringkas)" class="mt-4"><ul class="space-y-3 border-l-2 border-brand/20 pl-4 text-sm">
                 {headings.map((heading) => <li class:list={[heading.depth > 2 ? 'ml-3' : '']}><a class="text-ink-secondary transition hover:text-brand" href={`#${heading.slug}`}>{heading.text}</a></li>)}
               </ul></nav>
             </details>
@@ -72,7 +95,18 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat('id-ID', {
             <div class="mt-10 border-t border-surface-border pt-6">
               <p class="mb-3 text-xs font-bold uppercase tracking-wider text-ink-muted">Topik</p>
               <ul class="flex flex-wrap gap-2" aria-label="Tag artikel">
-                {post.data.tags.map((tag) => <li class="rounded-full bg-surface-card px-3 py-1.5 text-sm text-ink-secondary">{tag}</li>)}
+                {post.data.tags.map((tag) => {
+                  const tagSlug = tagSlugByName.get(tag);
+                  return (
+                    <li>
+                      {tagSlug ? (
+                        <a href={`/blog/tag/${tagSlug}/`} class="inline-block rounded-full bg-surface-card px-3 py-1.5 text-sm text-ink-secondary transition hover:bg-brand hover:text-white">{tag}</a>
+                      ) : (
+                        <span class="inline-block rounded-full bg-surface-card px-3 py-1.5 text-sm text-ink-secondary">{tag}</span>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           )}
@@ -89,6 +123,20 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat('id-ID', {
           </aside>
         )}
       </div>
+
+      {relatedPosts.length > 0 && (
+        <section class="mx-auto mt-16 max-w-6xl" aria-labelledby="related-posts-heading">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <h2 id="related-posts-heading" class="text-2xl font-extrabold tracking-tight text-ink-primary md:text-3xl">Artikel terkait</h2>
+            <a href="/blog/" class="text-sm font-bold text-brand transition hover:text-brand-hover">Semua artikel →</a>
+          </div>
+          <div class="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {relatedPosts.map((related, index) => (
+              <BlogPostCard post={related} index={index} />
+            ))}
+          </div>
+        </section>
+      )}
 
       <section class="mx-auto mt-16 max-w-6xl rounded-2xl bg-ink-primary px-6 py-8 text-white md:flex md:items-center md:justify-between md:px-10">
         <div><p class="text-xl font-bold">Sedang menyiapkan website bisnis?</p><p class="mt-2 text-sm leading-relaxed text-slate-300">Ceritakan kebutuhan Anda, kita bisa mulai dari materi yang sudah tersedia.</p></div>

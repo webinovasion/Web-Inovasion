@@ -1,0 +1,250 @@
+---
+import { Image } from 'astro:assets';
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Workflow from '../../components/Workflow.astro';
+import FAQ from '../../components/FAQ.astro';
+import CTA from '../../components/CTA.astro';
+import Contact from '../../components/Contact.astro';
+
+import { serviceDetails } from '../../data/services';
+import { siteData } from '../../data/site';
+import projects from '../../data/projects';
+import { getPublishedPosts } from '../../utils/posts';
+
+export function getStaticPaths() {
+  return Object.entries(serviceDetails).map(([slug, detail]) => ({
+    params: { slug },
+    props: { slug, detail },
+  }));
+}
+
+const { slug, detail } = Astro.props;
+const service = siteData.services.find((item) => item.slug === slug)!;
+
+const breadcrumbs = [
+  { name: 'Beranda', href: '/' },
+  { name: 'Layanan', href: '/#services' },
+  { name: service.name, href: `/layanan/${slug}/` },
+];
+
+const relatedProjects = projects.filter((project) =>
+  detail.relatedProjectSlugs.includes(project.slug),
+);
+
+const posts = await getPublishedPosts();
+const postById = new Map(posts.map((post) => [post.id, post]));
+const relatedPosts = detail.relatedPostIds.flatMap((id) => {
+  const post = postById.get(id);
+  return post ? [post] : [];
+});
+
+const waNumber = siteData.contact.phone.replace(/\D/g, '');
+const waHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(
+  `Halo Web Inovasion, saya ingin membahas layanan ${service.name}.`,
+)}`;
+
+const icons: Record<string, string> = {
+  monitor: '<rect x="2.5" y="3.5" width="19" height="14" rx="2.5"/><path d="M8 21h8M12 17.5V21"/>',
+  cart: '<circle cx="9" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2 3h2l2.4 12.2a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6L22 8H5"/>',
+  zap: '<path d="M13 2 4 13h7l-1 9 10-12h-7l1-8Z"/>',
+};
+---
+
+<BaseLayout
+  title={detail.metaTitle}
+  description={detail.metaDescription}
+  canonical={`/layanan/${slug}/`}
+  pageType="service"
+  serviceName={service.name}
+  serviceDescription={detail.metaDescription}
+  areaServed={['Bekasi', 'Jawa Barat', 'Indonesia']}
+  breadcrumbs={breadcrumbs.map(({ name, href }) => ({ name, url: href }))}
+>
+  <Header />
+
+  <main id="main-content" tabindex="-1">
+    <div class="border-b border-surface-border bg-white">
+      <div class="container-custom py-4">
+        <Breadcrumb items={breadcrumbs} />
+      </div>
+    </div>
+
+    <section class="relative overflow-hidden bg-[#10131b] py-16 text-white lg:py-24" aria-labelledby="service-heading">
+      <div class="pointer-events-none absolute left-1/2 top-0 h-[30rem] w-[30rem] -translate-x-1/2 rounded-full bg-brand-light/10 blur-3xl" aria-hidden="true"></div>
+      <div class="container-custom relative z-[1] grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+        <div>
+          <span class="inline-flex items-center gap-2 rounded-full border border-brand-light/20 bg-brand-light/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-brand-light">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[service.icon] ?? icons.monitor} />
+            Layanan
+          </span>
+          <h1 id="service-heading" class="mt-5 max-w-3xl text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+            {detail.heroTitle}
+          </h1>
+          <p class="mt-5 max-w-2xl text-sm leading-relaxed text-white/70 sm:text-base">
+            {detail.heroDescription}
+          </p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href={waHref} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-hover">
+              Konsultasi via WhatsApp
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="/#harga" class="inline-flex items-center rounded-lg border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-brand-light hover:text-brand-light">
+              Lihat paket dan harga
+            </a>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-white/10 bg-[#1b1e27] p-6 shadow-card sm:p-8">
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand-light">Mulai dari</p>
+          <p class="mt-2 text-4xl font-extrabold tracking-tight text-white">{detail.price}</p>
+          <p class="mt-2 text-sm leading-relaxed text-white/65">{detail.priceNote}</p>
+          <div class="my-5 h-px bg-white/10"></div>
+          <ul class="space-y-3 text-sm text-white/75">
+            <li class="flex gap-2.5"><span class="text-brand-light" aria-hidden="true">✓</span>Konsultasi awal gratis</li>
+            <li class="flex gap-2.5"><span class="text-brand-light" aria-hidden="true">✓</span>Lingkup dan biaya dibahas sebelum mulai</li>
+            <li class="flex gap-2.5"><span class="text-brand-light" aria-hidden="true">✓</span>Revisi mengikuti paket yang dipilih</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white py-20 lg:py-28" aria-labelledby="audience-heading">
+      <div class="container-custom grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">Cocok untuk</p>
+          <h2 id="audience-heading" class="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-ink-primary lg:text-4xl">
+            Bisnis yang seperti apa?
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-ink-secondary">
+            Layanan ini ditujukan untuk bisnis yang ingin menyampaikan informasi dengan jelas dan memudahkan calon pelanggan mengambil langkah berikutnya.
+          </p>
+          <ul class="mt-7 space-y-4">
+            {detail.audience.map((item) => (
+              <li class="flex gap-3 text-sm leading-relaxed text-ink-secondary">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">Yang Anda dapatkan</p>
+          <div class="mt-3 grid gap-4 sm:grid-cols-2">
+            {detail.outcomes.map((outcome) => (
+              <article class="rounded-2xl border border-surface-border bg-surface-base p-5">
+                <h3 class="text-base font-bold text-ink-primary">{outcome.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-ink-secondary">{outcome.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-[#10131b] py-20 text-white lg:py-28" aria-labelledby="scope-heading">
+      <div class="container-custom grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand-light">Ruang lingkup</p>
+          <h2 id="scope-heading" class="mt-3 text-3xl font-extrabold leading-tight tracking-tight lg:text-4xl">
+            Yang termasuk dalam paket
+          </h2>
+          <p class="mt-4 text-sm leading-relaxed text-white/65">
+            Lingkup akhir disepakati sebelum pengerjaan. Kebutuhan di luar daftar ini dapat didiskusikan sebagai pekerjaan terpisah.
+          </p>
+          <a href="/#harga" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-brand-light transition hover:gap-3">
+            Bandingkan paket <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <ul class="grid gap-3 sm:grid-cols-2">
+          {detail.scope.map((item) => (
+            <li class="flex gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3.5 text-sm leading-relaxed text-white/80">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    {relatedProjects.length > 0 && (
+      <section class="bg-white py-20 lg:py-28" aria-labelledby="related-projects-heading">
+        <div class="container-custom">
+          <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">Contoh proyek</p>
+              <h2 id="related-projects-heading" class="mt-3 text-3xl font-extrabold tracking-tight text-ink-primary lg:text-4xl">
+                Sudah dikerjakan untuk kebutuhan serupa
+              </h2>
+            </div>
+            <a href="/proyek/" class="text-sm font-bold text-brand transition hover:text-brand-hover">Semua proyek →</a>
+          </div>
+          <div class="mt-8 grid gap-5 md:grid-cols-2">
+            {relatedProjects.map((project) => (
+              <a href={`/proyek/${project.slug}/`} class="group overflow-hidden rounded-2xl border border-surface-border bg-surface-base transition hover:border-brand/30 hover:shadow-card">
+                <Image
+                  src={project.gambar}
+                  alt={`Tampilan website ${project.nama}`}
+                  widths={[480, 768]}
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  loading="lazy"
+                  decoding="async"
+                  class="aspect-[16/9] w-full object-cover object-top transition duration-500 group-hover:scale-[1.02]"
+                />
+                <div class="p-6">
+                  <p class="text-xs font-semibold uppercase tracking-wide text-brand">{project.jenis}</p>
+                  <h3 class="mt-1 text-xl font-bold text-ink-primary">{project.nama}</h3>
+                  <p class="mt-2 text-sm leading-relaxed text-ink-secondary">{project.ringkasan}</p>
+                  <span class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-brand">Baca studi kasus <span aria-hidden="true">→</span></span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <Workflow />
+
+    {relatedPosts.length > 0 && (
+      <section class="bg-surface-base py-16 lg:py-20" aria-labelledby="related-posts-heading">
+        <div class="container-custom">
+          <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">Bacaan terkait</p>
+              <h2 id="related-posts-heading" class="mt-2 text-2xl font-extrabold tracking-tight text-ink-primary md:text-3xl">Artikel yang membantu sebelum memulai</h2>
+            </div>
+            <a href="/blog/" class="text-sm font-bold text-brand transition hover:text-brand-hover">Semua artikel →</a>
+          </div>
+          <ul class="mt-7 grid gap-4 md:grid-cols-3">
+            {relatedPosts.map((post) => (
+              <li>
+                <a href={`/blog/${post.id}/`} class="group flex h-full flex-col rounded-2xl border border-surface-border bg-white p-5 transition hover:border-brand/30 hover:shadow-card">
+                  <span class="text-xs font-bold uppercase tracking-wider text-brand">{post.data.category}</span>
+                  <span class="mt-2 flex-1 text-base font-bold leading-snug text-ink-primary transition group-hover:text-brand">{post.data.title}</span>
+                  <span class="mt-4 text-sm font-semibold text-brand">Baca artikel →</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    <FAQ
+      pagePath={`/layanan/${slug}`}
+      heading={`Pertanyaan tentang ${service.name}`}
+      description="Informasi yang sering ditanyakan sebelum memilih layanan ini."
+      items={detail.faqs}
+    />
+
+    <CTA />
+    <Contact />
+  </main>
+
+  <Footer />
+</BaseLayout>

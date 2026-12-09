@@ -1,16 +1,31 @@
 ---
 import { siteData } from '../data/site';
 
-interface Props {
-  pagePath?: string;
+interface FAQItem {
+  q: string;
+  a: string;
 }
 
-const { pagePath = '' } = Astro.props;
+interface Props {
+  pagePath?: string;
+  heading?: string;
+  description?: string;
+  items?: FAQItem[];
+  extraItems?: FAQItem[];
+}
+
+const {
+  pagePath = '',
+  heading = 'Pertanyaan tentang Website dan Layanan',
+  description = 'Informasi paket, waktu pengerjaan, revisi, dan fitur yang sering ditanyakan sebelum proyek dimulai.',
+  items,
+  extraItems = [],
+} = Astro.props;
 
 const [profilePackage, companyPackage, catalogPackage] = siteData.packages;
 const officialServices = siteData.services.map(({ name }) => name).join(', ');
 
-const faqs = [
+const defaultFaqs = [
   {
     q: 'Jenis website apa yang bisa dibuat?',
     a: `Saya mengerjakan ${officialServices}. Fitur khusus dibahas berdasarkan kebutuhan dan lingkup proyek.`,
@@ -40,6 +55,8 @@ const faqs = [
     a: 'Paket tertentu mencakup SEO on-page dasar. Detail teknis dan konten yang dikerjakan mengikuti paket; tidak ada jaminan posisi tertentu di hasil pencarian.',
   },
 ];
+
+const faqs = [...(items?.length ? items : defaultFaqs), ...extraItems];
 
 const WA_NUMBER = siteData.contact.phone.replace('+', '');
 
@@ -72,11 +89,11 @@ const faqSchema = {
           class="text-3xl lg:text-4xl font-extrabold tracking-tight
          text-ink-primary leading-tight mb-3"
         >
-          Pertanyaan tentang Website dan Layanan
+          {heading}
         </h2>
 
         <p class="text-base text-ink-secondary leading-relaxed mb-8">
-          Informasi paket, waktu pengerjaan, revisi, dan fitur yang sering ditanyakan sebelum proyek dimulai.
+          {description}
         </p>
 
         <div class="rounded-xl border border-surface-border bg-surface-base p-5">
@@ -119,6 +136,9 @@ const faqSchema = {
             data-index={i}
           >
             <button
+              type="button"
+              id={`faq-btn-${i}`}
+              aria-controls={`faq-panel-${i}`}
               class="faq-btn flex w-full items-center justify-between
                      gap-4 px-5 py-[18px] text-left"
               aria-expanded="false"
@@ -129,7 +149,7 @@ const faqSchema = {
               >
                 {faq.q}
               </span>
-              <div
+              <span
                 class="faq-icon flex h-7 w-7 flex-shrink-0
                           items-center justify-center rounded-lg
                           bg-surface-card transition-all duration-300"
@@ -147,10 +167,13 @@ const faqSchema = {
                 >
                   <polyline points="6 9 12 15 18 9" />
                 </svg>
-              </div>
+              </span>
             </button>
 
             <div
+              id={`faq-panel-${i}`}
+              aria-hidden="true"
+              inert
               class="faq-body max-h-0 overflow-hidden
                         transition-[max-height] duration-[350ms]
                         ease-in-out"
@@ -187,6 +210,8 @@ const faqSchema = {
         const ic = el.querySelector<HTMLElement>('.faq-icon')!;
         b.setAttribute('aria-expanded', 'false');
         d.style.maxHeight = '0';
+        d.setAttribute('aria-hidden', 'true');
+        d.inert = true;
         el.style.borderColor = '';
         ic.style.transform = '';
         ic.style.background = '';
@@ -195,6 +220,8 @@ const faqSchema = {
       // Buka yang diklik kalau sebelumnya tertutup
       if (!isOpen) {
         btn.setAttribute('aria-expanded', 'true');
+        body.setAttribute('aria-hidden', 'false');
+        body.inert = false;
         body.style.maxHeight = body.scrollHeight + 'px';
         item.style.borderColor = 'rgba(15,118,110,0.25)';
         icon.style.transform = 'rotate(180deg)';

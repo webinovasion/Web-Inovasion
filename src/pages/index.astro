@@ -13,10 +13,10 @@ import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 ---
 
-<BaseLayout>
+<BaseLayout pageType="home">
   <Header />
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <Hero />
     <Portfolio />
     <Services />
@@ -29,7 +29,3 @@ import Footer from '../components/Footer.astro';
 
   <Footer />
 </BaseLayout>
-
-<script>
-  import '../scripts/home-animations';
-</script>

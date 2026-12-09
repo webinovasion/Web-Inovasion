@@ -1,6 +1,7 @@
 ---
 title: 'Checklist Persiapan Website Company Profile untuk Perusahaan Teknik dan Kontraktor'
 description: 'Daftar informasi, legalitas, dan materi proyek yang perlu disiapkan sebelum membuat website company profile untuk perusahaan teknik, kontraktor, atau supplier.'
+seoTitle: 'Checklist Website Company Profile Teknik dan Kontraktor'
 pubDate: 2026-11-29
 author: Rayhan Nurahman
 category: Panduan

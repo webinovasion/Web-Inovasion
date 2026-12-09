@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import BlogArchive from '../../../components/blog/BlogArchive.astro';
+
+import { getCategoryGroups } from '../../../utils/posts';
+
+export async function getStaticPaths() {
+  const categories = await getCategoryGroups();
+  return categories.map((group) => ({
+    params: { category: group.slug },
+    props: { group },
+  }));
+}
+
+const { group } = Astro.props;
+const breadcrumbs = [
+  { name: 'Beranda', href: '/' },
+  { name: 'Blog', href: '/blog/' },
+  { name: group.name, href: `/blog/kategori/${group.slug}/` },
+];
+---
+
+<BaseLayout
+  title={`Artikel ${group.name} | Web Inovasion`}
+  description={`Kumpulan artikel kategori ${group.name} dari Web Inovasion: panduan website bisnis, company profile, dan pemasaran digital.`}
+  pageType="blog"
+  breadcrumbs={breadcrumbs.map(({ name, href }) => ({ name, url: href }))}
+>
+  <Header />
+  <main id="main-content" tabindex="-1">
+    <BlogArchive
+      eyebrow="Kategori"
+      title={`Artikel ${group.name}`}
+      description={`Semua artikel yang dikelompokkan dalam kategori ${group.name}.`}
+      posts={group.posts}
+      breadcrumbs={breadcrumbs}
+    />
+  </main>
+  <Footer />
+</BaseLayout>

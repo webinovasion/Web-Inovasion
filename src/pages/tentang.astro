@@ -15,9 +15,9 @@ const description = "Kenali Web Inovasion, layanan pembuatan website untuk perus
 const profile = siteData.profile;
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} pageType="about">
   <Header ctaHref="/#contact" />
-  <main>
+  <main id="main-content" tabindex="-1">
     <AboutIntro profile={profile} />
     <AboutBackground profile={profile} />
     <AboutField />

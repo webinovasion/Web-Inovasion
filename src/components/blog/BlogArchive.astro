@@ -1,0 +1,60 @@
+---
+import Breadcrumb from '../Breadcrumb.astro';
+import BlogPostCard from './BlogPostCard.astro';
+import type { BlogPost } from '../../utils/posts';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  description: string;
+  posts: BlogPost[];
+  breadcrumbs: { name: string; href: string }[];
+}
+
+const { eyebrow, title, description, posts, breadcrumbs } = Astro.props;
+---
+
+<div class="border-b border-surface-border bg-white">
+  <div class="container-custom py-4">
+    <Breadcrumb items={breadcrumbs} />
+  </div>
+</div>
+
+<section class="relative overflow-hidden border-b border-white/10 bg-ink-primary text-white">
+  <div class="pointer-events-none absolute inset-0 opacity-70" aria-hidden="true">
+    <div class="absolute -right-20 -top-44 h-[34rem] w-[34rem] rounded-full bg-brand/30 blur-3xl"></div>
+    <div class="absolute -bottom-64 left-1/4 h-[28rem] w-[28rem] rounded-full bg-cyan-500/10 blur-3xl"></div>
+  </div>
+  <div class="container-custom relative py-14 md:py-20">
+    <div class="max-w-3xl">
+      <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-brand-light">
+        <span class="h-1.5 w-1.5 rounded-full bg-brand-light"></span>
+        {eyebrow}
+      </p>
+      <h1 class="max-w-2xl text-4xl font-extrabold leading-[1.1] tracking-tight md:text-5xl">{title}</h1>
+      <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-300">{description}</p>
+      <p class="mt-4 text-sm font-semibold text-brand-light">{posts.length} artikel</p>
+    </div>
+  </div>
+</section>
+
+<section class="container-custom py-12 md:py-16">
+  <h2 class="sr-only">Daftar artikel</h2>
+  {posts.length > 0 ? (
+    <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+      {posts.map((post, index) => (
+        <BlogPostCard post={post} index={index} />
+      ))}
+    </div>
+  ) : (
+    <p class="rounded-2xl border border-dashed border-surface-border bg-white px-6 py-12 text-center text-ink-secondary">
+      Belum ada artikel untuk topik ini.
+    </p>
+  )}
+
+  <div class="mt-10">
+    <a href="/blog/" class="inline-flex items-center gap-2 text-sm font-bold text-brand transition hover:gap-3">
+      <span aria-hidden="true">←</span> Semua artikel
+    </a>
+  </div>
+</section>

@@ -1,0 +1,213 @@
+---
+import { Image } from 'astro:assets';
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import CTA from '../../components/CTA.astro';
+import Contact from '../../components/Contact.astro';
+
+import projects from '../../data/projects';
+import { siteData } from '../../data/site';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const breadcrumbs = [
+  { name: 'Beranda', href: '/' },
+  { name: 'Proyek', href: '/proyek/' },
+  { name: project.nama, href: `/proyek/${project.slug}/` },
+];
+const relatedServices = siteData.services.filter((service) =>
+  project.layanan?.includes(service.slug),
+);
+const otherProjects = projects.filter((item) => item.slug !== project.slug).slice(0, 2);
+const hostname = new URL(project.url).hostname.replace(/^www\./, '');
+---
+
+<BaseLayout
+  title={`${project.nama} | Studi Kasus Website`}
+  description={project.ringkasan}
+  canonical={`/proyek/${project.slug}/`}
+  pageType="other"
+  breadcrumbs={breadcrumbs.map(({ name, href }) => ({ name, url: href }))}
+>
+  <Header />
+
+  <main id="main-content" tabindex="-1">
+    <div class="border-b border-surface-border bg-white">
+      <div class="container-custom py-4">
+        <Breadcrumb items={breadcrumbs} />
+      </div>
+    </div>
+
+    <article>
+      <header class="relative overflow-hidden bg-[#10131b] py-16 text-white lg:py-20">
+        <div class="pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full bg-brand/20 blur-3xl" aria-hidden="true"></div>
+        <div class="container-custom relative z-[1] grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:items-center">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand-light">{project.jenis}</p>
+            <h1 class="mt-4 text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl">
+              {project.nama}
+            </h1>
+            <p class="mt-5 max-w-xl text-sm leading-relaxed text-white/70 sm:text-base">
+              {project.ringkasan}
+            </p>
+            <div class="mt-7 flex flex-wrap gap-3">
+              <a href={project.url} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-hover">
+                Kunjungi {hostname} <span aria-hidden="true">↗</span>
+              </a>
+              <a href="/#contact" class="inline-flex items-center rounded-lg border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-brand-light hover:text-brand-light">
+                Diskusikan kebutuhan serupa
+              </a>
+            </div>
+          </div>
+
+          <Image
+            src={project.gambar}
+            alt={`Tampilan website ${project.nama}`}
+            widths={[480, 768, 960]}
+            sizes="(min-width: 1024px) 45vw, 100vw"
+            loading="eager"
+            decoding="async"
+            class="aspect-[16/10] w-full rounded-2xl border border-white/10 object-cover object-top shadow-card"
+          />
+        </div>
+      </header>
+
+      <section class="bg-white py-16 lg:py-24" aria-labelledby="case-study-heading">
+        <div class="container-custom grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-16">
+          <div class="min-w-0">
+            <h2 id="case-study-heading" class="text-3xl font-extrabold tracking-tight text-ink-primary">Ringkasan proyek</h2>
+            <p class="mt-5 text-base leading-relaxed text-ink-secondary">{project.ringkasan}</p>
+
+            {project.solusi && (
+              <div class="mt-10">
+                <h3 class="text-xl font-bold text-ink-primary">Yang dikerjakan</h3>
+                <p class="mt-3 leading-relaxed text-ink-secondary">{project.solusi}</p>
+              </div>
+            )}
+
+            {project.fitur?.length ? (
+              <div class="mt-10">
+                <h3 class="text-xl font-bold text-ink-primary">Fitur utama</h3>
+                <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+                  {project.fitur.map((feature) => (
+                    <li class="flex gap-3 rounded-xl border border-surface-border bg-surface-base px-4 py-3 text-sm leading-relaxed text-ink-secondary">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+
+            {project.hasil?.length ? (
+              <div class="mt-10">
+                <h3 class="text-xl font-bold text-ink-primary">Hasil</h3>
+                <ul class="mt-4 space-y-2">
+                  {project.hasil.map(({ label, value }) => (
+                    <li class="text-sm text-ink-secondary"><strong class="text-ink-primary">{label}:</strong> {value}</li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+
+            {project.testimoni && (
+              <figure class="mt-10 rounded-2xl border-l-4 border-brand bg-surface-base p-6">
+                <blockquote class="text-base italic leading-relaxed text-ink-secondary">
+                  “{project.testimoni.kutipan}”
+                </blockquote>
+                <figcaption class="mt-4 text-sm font-bold text-ink-primary">
+                  {project.testimoni.nama}
+                  {project.testimoni.jabatan ? `, ${project.testimoni.jabatan}` : ''}
+                </figcaption>
+              </figure>
+            )}
+          </div>
+
+          <aside class="h-fit rounded-2xl border border-surface-border bg-surface-base p-6 lg:sticky lg:top-28">
+            <h2 class="text-xs font-bold uppercase tracking-[0.14em] text-ink-muted">Detail proyek</h2>
+            <dl class="mt-5 space-y-4 text-sm">
+              <div>
+                <dt class="font-semibold text-ink-primary">Jenis</dt>
+                <dd class="mt-0.5 text-ink-secondary">{project.jenis}</dd>
+              </div>
+              <div>
+                <dt class="font-semibold text-ink-primary">Website</dt>
+                <dd class="mt-0.5">
+                  <a href={project.url} target="_blank" rel="noopener noreferrer" class="text-brand underline underline-offset-4">{hostname}</a>
+                </dd>
+              </div>
+              {project.lokasiKlien && (
+                <div>
+                  <dt class="font-semibold text-ink-primary">Lokasi klien</dt>
+                  <dd class="mt-0.5 text-ink-secondary">{project.lokasiKlien}</dd>
+                </div>
+              )}
+              {relatedServices.length > 0 && (
+                <div>
+                  <dt class="font-semibold text-ink-primary">Layanan</dt>
+                  <dd class="mt-1 flex flex-wrap gap-2">
+                    {relatedServices.map((service) => (
+                      <a href={`/layanan/${service.slug}/`} class="rounded-full bg-brand-muted px-3 py-1 text-xs font-semibold text-brand transition hover:bg-brand hover:text-white">
+                        {service.name}
+                      </a>
+                    ))}
+                  </dd>
+                </div>
+              )}
+            </dl>
+            <a href="/#contact" class="mt-6 block rounded-xl bg-brand px-4 py-3 text-center text-sm font-bold text-white transition-colors hover:bg-brand-hover">
+              Konsultasi proyek
+            </a>
+          </aside>
+        </div>
+      </section>
+
+      {otherProjects.length > 0 && (
+        <section class="border-t border-surface-border bg-surface-base py-16 lg:py-20" aria-labelledby="other-projects-heading">
+          <div class="container-custom">
+            <div class="flex items-end justify-between gap-4">
+              <h2 id="other-projects-heading" class="text-2xl font-extrabold tracking-tight text-ink-primary md:text-3xl">Proyek lain</h2>
+              <a href="/proyek/" class="text-sm font-bold text-brand transition hover:text-brand-hover">Semua proyek →</a>
+            </div>
+            <div class="mt-7 grid gap-5 sm:grid-cols-2">
+              {otherProjects.map((item) => (
+                <a href={`/proyek/${item.slug}/`} class="group overflow-hidden rounded-2xl border border-surface-border bg-white transition hover:border-brand/30 hover:shadow-card">
+                  <Image
+                    src={item.gambar}
+                    alt={`Tampilan website ${item.nama}`}
+                    widths={[480, 768]}
+                    sizes="(min-width: 640px) 50vw, 100vw"
+                    loading="lazy"
+                    decoding="async"
+                    class="aspect-[16/9] w-full object-cover object-top transition duration-500 group-hover:scale-[1.02]"
+                  />
+                  <div class="flex items-center justify-between gap-3 p-5">
+                    <div>
+                      <p class="text-xs font-semibold uppercase tracking-wide text-brand">{item.jenis}</p>
+                      <h3 class="mt-1 text-lg font-bold text-ink-primary">{item.nama}</h3>
+                    </div>
+                    <span class="text-brand transition group-hover:translate-x-1" aria-hidden="true">→</span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <CTA />
+      <Contact />
+    </article>
+  </main>
+
+  <Footer />
+</BaseLayout>

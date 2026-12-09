@@ -1,0 +1,73 @@
+---
+import type { BlogPost } from '../../utils/posts';
+
+interface Props {
+  post: BlogPost;
+  index: number;
+  featured?: boolean;
+}
+
+const { post, index, featured = false } = Astro.props;
+
+const formatDate = (date: Date) =>
+  new Intl.DateTimeFormat('id-ID', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).format(date);
+---
+
+<article
+  data-post
+  data-category={post.data.category}
+  data-search={`${post.data.title} ${post.data.description} ${post.data.tags.join(' ')}`.toLocaleLowerCase('id-ID')}
+  class:list={[
+    'group relative flex h-full flex-col overflow-hidden rounded-2xl border border-surface-border bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-card',
+    featured ? 'md:col-span-2 md:grid md:grid-cols-2' : '',
+  ]}
+>
+  <a href={`/blog/${post.id}/`} class="absolute inset-0 z-10" aria-label={`Baca artikel: ${post.data.title}`}></a>
+
+  <div class:list={['relative flex min-h-48 items-end overflow-hidden bg-ink-primary p-6 md:min-h-56', featured ? 'md:min-h-full' : '']}>
+    {post.data.cover ? (
+      <img
+        src={post.data.cover}
+        alt=""
+        loading="lazy"
+        class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+      />
+    ) : (
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_20%,rgba(20,184,166,.45),transparent_55%),linear-gradient(140deg,#10131b,#162d32)]" aria-hidden="true">
+        <div class="absolute -right-8 -top-10 h-48 w-48 rounded-full border border-white/10"></div>
+        <div class="absolute -right-1 -top-3 h-32 w-32 rounded-full border border-white/10"></div>
+        <span class="absolute right-7 top-7 font-mono text-6xl font-bold text-white/10">
+          {String(index + 1).padStart(2, '0')}
+        </span>
+      </div>
+    )}
+    <div class="relative z-[1] flex w-full items-center justify-between gap-3">
+      <span class="rounded-full border border-white/20 bg-black/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white backdrop-blur">
+        {post.data.category}
+      </span>
+      {post.data.tags[0] && <span class="text-xs font-medium text-white/70">{post.data.tags[0]}</span>}
+    </div>
+  </div>
+
+  <div class="flex flex-1 flex-col p-6 md:p-7">
+    <div class="mb-3 flex items-center gap-2 text-xs text-ink-muted">
+      <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+      <span aria-hidden="true">·</span>
+      <span>{post.data.author}</span>
+    </div>
+    <h3 class="text-xl font-bold leading-snug tracking-tight text-ink-primary transition group-hover:text-brand md:text-2xl">
+      {post.data.title}
+    </h3>
+    <p class="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-ink-secondary md:text-base">
+      {post.data.description}
+    </p>
+    <span class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-brand">
+      Baca artikel
+      <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+    </span>
+  </div>
+</article>

@@ -20,6 +20,7 @@ export const siteData = {
     linkedin: "https://www.linkedin.com/in/rayhan-nurahman-1b29a2300/",
   },
   logo: "/assets/images/logo/logo.png",
+  logoMark: "/assets/images/logo/logo_web_inovasion.webp",
   defaultTitle: "Jasa Website untuk Perusahaan Teknik dan Industri | Web Inovasion",
   defaultDescription:
     "Website untuk perusahaan teknik, industri, kontraktor, dan supplier. Lihat layanan Profil Bisnis, Company Profile, Katalog dengan Dashboard, dan Landing Page.",
@@ -35,24 +36,28 @@ export const siteData = {
   services: [
     {
       name: "Profil Bisnis",
+      slug: "profil-bisnis",
       description: "Website ringkas untuk memperkenalkan usaha, layanan, produk, dan kontak.",
       tags: ["Profil dan layanan", "Kontak bisnis", "Responsif"],
       icon: "monitor",
     },
     {
       name: "Company Profile",
+      slug: "company-profile",
       description: "Jelaskan kapabilitas, layanan, produk, dan proyek agar calon klien mendapat gambaran perusahaan.",
       tags: ["Profil perusahaan", "Galeri proyek", "Permintaan penawaran"],
       icon: "monitor",
     },
     {
       name: "Katalog dengan Dashboard",
+      slug: "katalog-dashboard",
       description: "Kelola data produk atau proyek melalui dashboard dengan lingkup yang disepakati.",
       tags: ["Katalog dikelola sendiri", "Akun admin", "Inquiry WhatsApp"],
       icon: "cart",
     },
     {
       name: "Landing Page",
+      slug: "landing-page",
       description: "Satu halaman terfokus untuk menjelaskan penawaran dan mengarahkan pengunjung menghubungi Anda.",
       tags: ["Satu halaman", "CTA WhatsApp", "Form calon pelanggan"],
       icon: "zap",
@@ -61,6 +66,8 @@ export const siteData = {
   landingPagePrice: "Mulai Rp2.000.000",
   profile: {
     name: "Rayhan Nurahman",
+    jobTitle: "Web Developer",
+    url: "/tentang/",
     photo: profilePhoto,
     background: "Saya adalah web developer di balik Web Inovasion, dengan fokus pada pengembangan website yang profesional, fungsional, dan berorientasi pada kebutuhan bisnis. Saya percaya bahwa website yang baik bukan hanya tentang tampilan, tetapi juga tentang bagaimana teknologi dapat membantu bisnis membangun kepercayaan, menjangkau pelanggan, dan berkembang secara berkelanjutan.",
   },
@@ -121,7 +128,7 @@ export const siteData = {
   navigation: [
     { href: "/#services", label: "Layanan" },
     { href: "/#harga", label: "Harga" },
-    { href: "/#portfolio", label: "Proyek" },
+    { href: "/proyek/", label: "Proyek" },
     { href: "/tentang/", label: "Tentang" },
     { href: "/blog/", label: "Blog" },
     { href: "/jasa-pembuatan-website-bekasi/", label: "Jasa Website Bekasi" },
@@ -131,7 +138,7 @@ export const siteData = {
   primaryNavigation: [
     { href: "/#services", label: "Layanan" },
     { href: "/#harga", label: "Harga" },
-    { href: "/#portfolio", label: "Proyek" },
+    { href: "/proyek/", label: "Proyek" },
     { href: "/tentang/", label: "Tentang" },
     { href: "/blog/", label: "Blog" },
   ],

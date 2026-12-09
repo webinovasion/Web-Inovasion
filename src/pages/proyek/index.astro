@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import ProjectCardItem from '../../components/ProjectCardItem.astro';
+import CTA from '../../components/CTA.astro';
+import Contact from '../../components/Contact.astro';
+
+import projects from '../../data/projects';
+
+const title = 'Proyek Website yang Dikerjakan | Web Inovasion';
+const description =
+  'Contoh proyek website perusahaan teknik, kontraktor, dan supplier: company profile, katalog produk, dashboard, dan struktur konten yang rapi.';
+const breadcrumbs = [
+  { name: 'Beranda', href: '/' },
+  { name: 'Proyek', href: '/proyek/' },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  pageType="other"
+  breadcrumbs={breadcrumbs.map(({ name, href }) => ({ name, url: href }))}
+>
+  <Header />
+
+  <main id="main-content" tabindex="-1">
+    <div class="border-b border-surface-border bg-white">
+      <div class="container-custom py-4">
+        <Breadcrumb items={breadcrumbs} />
+      </div>
+    </div>
+
+    <section class="relative overflow-hidden bg-[#10131b] py-16 text-white lg:py-20" aria-labelledby="projects-heading">
+      <div class="pointer-events-none absolute -right-24 -top-32 h-[28rem] w-[28rem] rounded-full bg-brand/25 blur-3xl" aria-hidden="true"></div>
+      <div class="container-custom relative z-[1] max-w-3xl">
+        <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand-light">Portofolio</p>
+        <h1 id="projects-heading" class="mt-4 text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl">
+          Proyek website yang sudah dikerjakan
+        </h1>
+        <p class="mt-5 text-sm leading-relaxed text-white/70 sm:text-base">
+          Company profile untuk perusahaan teknik dan kontraktor, lengkap dengan katalog produk serta dashboard pada proyek yang membutuhkannya.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-white py-16 lg:py-24" aria-label="Daftar proyek">
+      <h2 class="sr-only">Daftar proyek</h2>
+      <div class="container-custom flex flex-col gap-8 lg:gap-10">
+        {projects.map((project, index) => (
+          <ProjectCardItem project={project} index={index} />
+        ))}
+      </div>
+    </section>
+
+    <CTA />
+    <Contact />
+  </main>
+
+  <Footer />
+</BaseLayout>

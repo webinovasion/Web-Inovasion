@@ -1,0 +1,56 @@
+---
+const scenarios = [
+  {
+    title: 'Kontraktor dan supplier yang mengirim penawaran',
+    description:
+      'Calon klien biasanya mengecek perusahaan sebelum membalas penawaran. Website yang memuat layanan, proyek, dan kontak membuat proses itu lebih cepat.',
+    href: '/layanan/company-profile/',
+    linkLabel: 'Company Profile',
+  },
+  {
+    title: 'UMKM yang ingin ditemukan di pencarian lokal',
+    description:
+      'Halaman profil yang jelas membantu orang memahami usaha Anda dari hasil pencarian, lalu menghubungi lewat WhatsApp.',
+    href: '/layanan/profil-bisnis/',
+    linkLabel: 'Profil Bisnis',
+  },
+  {
+    title: 'Produsen atau distributor dengan banyak produk',
+    description:
+      'Katalog yang dikelola sendiri menjaga daftar produk tetap rapi dan memudahkan calon pembeli mengirim pertanyaan.',
+    href: '/layanan/katalog-dashboard/',
+    linkLabel: 'Katalog dengan Dashboard',
+  },
+];
+---
+
+<section class="bg-white py-20 lg:py-28" aria-labelledby="local-context-heading">
+  <div class="container-custom">
+    <div class="max-w-3xl">
+      <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">Konteks lokal</p>
+      <h2 id="local-context-heading" class="mt-3 text-3xl font-extrabold tracking-tight text-ink-primary lg:text-4xl">
+        Kapan bisnis di Bekasi membutuhkan website?
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-ink-secondary">
+        Bekasi punya campuran UMKM, kontraktor, supplier, dan kawasan industri. Kebutuhan websitenya berbeda, tetapi tujuannya sama: informasi yang jelas dan jalur kontak yang mudah.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-5 md:grid-cols-3">
+      {scenarios.map((item) => (
+        <article class="flex flex-col rounded-2xl border border-surface-border bg-surface-base p-6">
+          <h3 class="text-lg font-bold text-ink-primary">{item.title}</h3>
+          <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-secondary">{item.description}</p>
+          <a href={item.href} class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand transition hover:gap-3">
+            {item.linkLabel} <span aria-hidden="true">→</span>
+          </a>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
+      <a href="/proyek/" class="text-brand underline underline-offset-4">Lihat contoh proyek</a>
+      <a href="/blog/" class="text-brand underline underline-offset-4">Baca panduan website bisnis</a>
+    </div>
+  </div>
+</section>

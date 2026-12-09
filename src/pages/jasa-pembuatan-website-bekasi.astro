@@ -6,6 +6,7 @@ import Footer from '../components/Footer.astro';
 
 import HeroLocal from '../components/local/HeroLocal.astro';
 import BenefitsLocal from '../components/local/BenefitsLocal.astro';
+import LocalContext from '../components/local/LocalContext.astro';
 import CoverageArea from '../components/local/CoverageArea.astro';
 import Services from '../components/ServiceCard.astro';
 import Pricing from '../components/Pricing.astro';
@@ -17,15 +18,32 @@ import Contact from '../components/Contact.astro';
 import { localPages } from '../config/LocalPage';
 
 const page = localPages.bekasi;
+
+const localFaqs = [
+  {
+    q: 'Apakah bisa konsultasi tatap muka di Bekasi?',
+    a: 'Konsultasi awal dilakukan melalui WhatsApp atau online. Pertemuan tatap muka dapat didiskusikan sesuai kebutuhan dan jadwal.',
+  },
+  {
+    q: 'Area mana saja yang dilayani?',
+    a: 'Layanan utama mencakup Kota dan Kabupaten Bekasi, termasuk kawasan industri seperti Jababeka, Delta Silicon, Lippo Cikarang, EJIP, dan MM2100. Pengerjaan remote juga dimungkinkan untuk luar Bekasi.',
+  },
+  {
+    q: 'Apakah bisnis di luar Bekasi bisa memesan?',
+    a: 'Bisa. Proyek dapat dikerjakan secara online; koordinasi, pengiriman materi, dan revisi dilakukan melalui kanal yang disepakati.',
+  },
+];
 ---
 
-<BaseLayout title={page.title} description={page.description} areaServed={["Kota Bekasi", "Kabupaten Bekasi"]}>
+<BaseLayout title={page.title} description={page.description} pageType="local" areaServed={["Kota Bekasi", "Kabupaten Bekasi"]}>
   <Header />
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <HeroLocal page={page} />
 
     <BenefitsLocal page={page} />
+
+    <LocalContext />
 
     <Services />
 
@@ -35,7 +53,7 @@ const page = localPages.bekasi;
 
     <CoverageArea page={page} />
 
-    <FAQ pagePath={`/${page.slug}`} />
+    <FAQ pagePath={`/${page.slug}`} extraItems={localFaqs} />
 
     <CTA />
 

@@ -87,9 +87,9 @@ const sharedBenefits = [
             )}
 
             <div class="mb-5">
-              <p class:list={['mb-2 text-sm font-bold', tier.popular ? 'text-white/85' : 'text-ink-muted']}>
+              <h3 class:list={['mb-2 text-sm font-bold', tier.popular ? 'text-white' : 'text-ink-muted']}>
                 {tier.name}
-              </p>
+              </h3>
 
               <p
                 class:list={[
@@ -100,14 +100,14 @@ const sharedBenefits = [
                 {tier.price}
               </p>
 
-              <p class:list={['mt-2 text-xs leading-relaxed', tier.popular ? 'text-white/75' : 'text-ink-secondary']}>
+              <p class:list={['mt-2 text-xs leading-relaxed', tier.popular ? 'text-white/90' : 'text-ink-secondary']}>
                 {tier.priceNote}
               </p>
             </div>
 
             <div class:list={['mb-5 h-px', tier.popular ? 'bg-white/20' : 'bg-surface-border']} />
 
-            <ul class="mb-7 flex flex-1 flex-col gap-3" role="list">
+            <ul class="mb-7 flex flex-1 flex-col gap-3">
               {tier.features.map((feature) => (
                 <li
                   class:list={[
