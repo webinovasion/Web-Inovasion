@@ -78,7 +78,7 @@ export function createSchema({
       image: fullImage,
       founder: { "@id": personId },
       contactPoint,
-      sameAs: [siteData.social.instagram, siteData.social.linkedin],
+      sameAs: [siteData.social.instagram, siteData.social.linkedin, siteData.social.website],
     },
     {
       "@type": "Person",
@@ -87,7 +87,7 @@ export function createSchema({
       url: profileUrl,
       jobTitle: siteData.profile.jobTitle,
       worksFor: { "@id": organizationId },
-      sameAs: [siteData.social.linkedin],
+      sameAs: [siteData.social.website, siteData.social.github, siteData.social.linkedin],
     },
     {
       "@type": "ProfessionalService",
@@ -110,7 +110,7 @@ export function createSchema({
       areaServed: servedAreas.map((name) => ({ "@type": "Place", name })),
       founder: { "@id": personId },
       contactPoint,
-      sameAs: [siteData.social.instagram, siteData.social.linkedin],
+      sameAs: [siteData.social.instagram, siteData.social.linkedin, siteData.social.website],
     },
     {
       "@type": "WebSite",

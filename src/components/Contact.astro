@@ -114,7 +114,7 @@ const budgets = [
 
       <div class="rounded-2xl border border-surface-border
                   bg-surface-base p-6 shadow-card sm:p-8">
-        <form id="contactForm">
+        <form id="contactForm" data-wa-number={WA_NUMBER}>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
             <div>
               <label for="name" class="mb-1.5 block text-xs font-semibold text-ink-secondary">
@@ -270,11 +270,12 @@ const budgets = [
   </div>
 </section>
 
-<script define:vars={{ WA_NUMBER }}>
+<script>
   const form = document.getElementById('contactForm');
   const errorBox = document.getElementById('contact-form-error');
 
   if (form instanceof HTMLFormElement) {
+    const waNumber = form.dataset.waNumber ?? '';
     type FormField = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
     const clearError = () => {
@@ -346,7 +347,7 @@ const budgets = [
         message,
       ].join('\n');
 
-      const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+      const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
 
       window.open(url, '_blank', 'noopener,noreferrer');
     });

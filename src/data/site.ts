@@ -18,6 +18,8 @@ export const siteData = {
   social: {
     instagram: "https://instagram.com/webinovasion",
     linkedin: "https://www.linkedin.com/in/rayhan-nurahman-1b29a2300/",
+    website: "https://rayhannurahman.my.id",
+    github: "https://github.com/Bakhri21",
   },
   logo: "/assets/images/logo/logo.png",
   logoMark: "/assets/images/logo/logo_web_inovasion.webp",
