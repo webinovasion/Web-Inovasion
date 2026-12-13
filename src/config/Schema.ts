@@ -16,6 +16,8 @@ export interface SchemaArticle {
   section?: string;
   tags?: readonly string[];
   image?: string;
+  wordCount?: number;
+  timeRequired?: string;
 }
 
 export interface SchemaOptions {
@@ -150,6 +152,8 @@ export function createSchema({
       inLanguage: "id-ID",
       ...(article.section ? { articleSection: article.section } : {}),
       ...(article.tags?.length ? { keywords: article.tags.join(", ") } : {}),
+      ...(article.wordCount ? { wordCount: article.wordCount } : {}),
+      ...(article.timeRequired ? { timeRequired: article.timeRequired } : {}),
     });
   }
 

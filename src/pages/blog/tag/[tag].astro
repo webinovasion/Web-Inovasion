@@ -5,6 +5,7 @@ import Footer from '../../../components/Footer.astro';
 import BlogArchive from '../../../components/blog/BlogArchive.astro';
 
 import { getTagGroups } from '../../../utils/posts';
+import { blogTopics } from '../../../data/blogTopics';
 
 export async function getStaticPaths() {
   const tags = await getTagGroups(2);
@@ -15,6 +16,7 @@ export async function getStaticPaths() {
 }
 
 const { group } = Astro.props;
+const topic = blogTopics[group.slug];
 const breadcrumbs = [
   { name: 'Beranda', href: '/' },
   { name: 'Blog', href: '/blog/' },
@@ -24,7 +26,7 @@ const breadcrumbs = [
 
 <BaseLayout
   title={`Artikel ${group.name} | Web Inovasion`}
-  description={`Kumpulan artikel dengan topik ${group.name} dari Web Inovasion.`}
+  description={topic?.intro ?? `Kumpulan artikel dengan topik ${group.name} dari Web Inovasion.`}
   pageType="blog"
   breadcrumbs={breadcrumbs.map(({ name, href }) => ({ name, url: href }))}
 >
@@ -33,9 +35,14 @@ const breadcrumbs = [
     <BlogArchive
       eyebrow="Topik"
       title={`Artikel ${group.name}`}
-      description={`Artikel yang membahas topik ${group.name}.`}
+      description={topic?.intro ?? `Artikel yang membahas topik ${group.name}.`}
       posts={group.posts}
       breadcrumbs={breadcrumbs}
+      related={topic ? {
+        label: topic.relatedLabel,
+        href: topic.relatedHref,
+        description: topic.relatedDescription,
+      } : undefined}
     />
   </main>
   <Footer />

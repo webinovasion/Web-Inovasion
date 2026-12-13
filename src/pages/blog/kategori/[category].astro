@@ -20,11 +20,25 @@ const breadcrumbs = [
   { name: 'Blog', href: '/blog/' },
   { name: group.name, href: `/blog/kategori/${group.slug}/` },
 ];
+
+const categoryContent: Record<string, { intro: string; related: { label: string; href: string; description: string } }> = {
+  panduan: {
+    intro:
+      'Panduan praktis untuk pemilik bisnis: menentukan isi website, menghitung biaya, menyiapkan materi, dan memilih penyedia. Ditulis dari pertanyaan yang muncul sebelum proyek dimulai.',
+    related: {
+      label: 'Paket dan harga website',
+      href: '/#harga',
+      description: 'Bandingkan paket Profil Bisnis, Company Profile, Katalog dengan Dashboard, dan Landing Page.',
+    },
+  },
+};
+
+const content = categoryContent[group.slug];
 ---
 
 <BaseLayout
   title={`Artikel ${group.name} | Web Inovasion`}
-  description={`Kumpulan artikel kategori ${group.name} dari Web Inovasion: panduan website bisnis, company profile, dan pemasaran digital.`}
+  description={content?.intro ?? `Kumpulan artikel kategori ${group.name} dari Web Inovasion: panduan website bisnis, company profile, dan pemasaran digital.`}
   pageType="blog"
   breadcrumbs={breadcrumbs.map(({ name, href }) => ({ name, url: href }))}
 >
@@ -33,9 +47,10 @@ const breadcrumbs = [
     <BlogArchive
       eyebrow="Kategori"
       title={`Artikel ${group.name}`}
-      description={`Semua artikel yang dikelompokkan dalam kategori ${group.name}.`}
+      description={content?.intro ?? `Semua artikel yang dikelompokkan dalam kategori ${group.name}.`}
       posts={group.posts}
       breadcrumbs={breadcrumbs}
+      related={content?.related}
     />
   </main>
   <Footer />

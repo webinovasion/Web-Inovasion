@@ -53,6 +53,15 @@ export async function getTagGroups(minPosts = 1): Promise<TermGroup[]> {
   );
 }
 
+export function getWordCount(post: BlogPost): number {
+  const words = post.body?.split(/\s+/).filter((token) => /[a-zA-Z0-9]/.test(token)).length ?? 0;
+  return words;
+}
+
+export function getReadingTime(post: BlogPost): number {
+  return Math.max(1, Math.round(getWordCount(post) / 200));
+}
+
 export function getRelatedPosts(posts: BlogPost[], current: BlogPost, limit = 3): BlogPost[] {
   const currentTags = new Set(current.data.tags.map((tag) => tag.toLowerCase()));
 

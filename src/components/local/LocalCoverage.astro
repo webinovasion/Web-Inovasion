@@ -1,0 +1,66 @@
+---
+const areas = [
+  {
+    title: 'Kota Bekasi',
+    description: 'Kontraktor, distributor, dan usaha jasa di Pondok Gede, Jatiasih, Bekasi Barat, hingga Bekasi Utara.',
+  },
+  {
+    title: 'Kabupaten Bekasi',
+    description: 'Perusahaan industri, supplier, dan UMKM di Cikarang, Tambun, Cibitung, Babelan, dan sekitarnya.',
+  },
+  {
+    title: 'Kawasan industri',
+    description: 'Supplier dan penyedia jasa di Jababeka, Delta Silicon, Lippo Cikarang, EJIP, dan MM2100.',
+  },
+];
+---
+
+<section class="border-t border-surface-border bg-surface-base py-20 lg:py-28" aria-labelledby="local-coverage-heading">
+  <div class="container-custom grid gap-12 lg:grid-cols-[1fr_0.9fr] lg:items-center lg:gap-16">
+    <div>
+      <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">Area layanan</p>
+      <h2
+        id="local-coverage-heading"
+        class="mt-3 max-w-2xl text-3xl font-extrabold leading-tight tracking-tight text-ink-primary lg:text-4xl"
+      >
+        Jasa pembuatan website untuk bisnis di Bekasi
+      </h2>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-secondary">
+        Berbasis di Babelan, Kabupaten Bekasi, Web Inovasion membantu perusahaan teknik, kontraktor,
+        supplier, dan UMKM di Kota maupun Kabupaten Bekasi memiliki website yang menjelaskan layanan
+        dan memudahkan calon klien menghubungi.
+      </p>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-secondary">
+        Pengerjaan dapat dilakukan secara online untuk area lain, dengan koordinasi melalui WhatsApp
+        dan kanal yang disepakati.
+      </p>
+
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a
+          href="/jasa-pembuatan-website-bekasi/"
+          class="inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-bold text-white transition hover:bg-brand-hover"
+        >
+          Lihat jasa pembuatan website Bekasi
+          <span aria-hidden="true">→</span>
+        </a>
+        <a
+          href="/proyek/"
+          class="inline-flex items-center rounded-lg border border-surface-border px-5 py-3 text-sm font-semibold text-ink-secondary transition hover:border-brand hover:text-brand"
+        >
+          Lihat contoh proyek
+        </a>
+      </div>
+    </div>
+
+    <div class="grid gap-4">
+      {
+        areas.map((area) => (
+          <article class="rounded-2xl border border-surface-border bg-white p-5">
+            <h3 class="text-base font-bold text-ink-primary">{area.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-secondary">{area.description}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

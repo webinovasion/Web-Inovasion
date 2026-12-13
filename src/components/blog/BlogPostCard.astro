@@ -1,5 +1,6 @@
 ---
 import type { BlogPost } from '../../utils/posts';
+import { getReadingTime } from '../../utils/posts';
 
 interface Props {
   post: BlogPost;
@@ -8,6 +9,7 @@ interface Props {
 }
 
 const { post, index, featured = false } = Astro.props;
+const readingTime = getReadingTime(post);
 
 const formatDate = (date: Date) =>
   new Intl.DateTimeFormat('id-ID', {
@@ -54,10 +56,21 @@ const formatDate = (date: Date) =>
   </div>
 
   <div class="flex flex-1 flex-col p-6 md:p-7">
-    <div class="mb-3 flex items-center gap-2 text-xs text-ink-muted">
+    {featured && (
+      <span class="mb-3 inline-flex w-fit items-center gap-1.5 rounded-full bg-brand-muted px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-brand">
+        <span class="h-1.5 w-1.5 rounded-full bg-brand"></span>
+        Panduan pilihan
+      </span>
+    )}
+    <div class="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-muted">
       <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
       <span aria-hidden="true">·</span>
       <span>{post.data.author}</span>
+      <span aria-hidden="true">·</span>
+      <span>{readingTime} menit baca</span>
+      {post.data.updatedDate && (
+        <span class="rounded-full bg-brand-muted px-2 py-0.5 font-semibold text-brand">Diperbarui</span>
+      )}
     </div>
     <h3 class="text-xl font-bold leading-snug tracking-tight text-ink-primary transition group-hover:text-brand md:text-2xl">
       {post.data.title}

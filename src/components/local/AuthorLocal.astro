@@ -1,0 +1,88 @@
+---
+import { Image } from 'astro:assets';
+
+import { siteData } from '../../data/site';
+
+const waNumber = siteData.contact.phone.replace(/\D/g, '');
+const waHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(
+  'Halo Web Inovasion, saya ingin membahas website untuk bisnis di Bekasi.',
+)}`;
+
+const points = [
+  'Berbasis di Babelan, Kabupaten Bekasi.',
+  'Koordinasi langsung via WhatsApp, tanpa perantara.',
+  'Lingkup, biaya, dan revisi dijelaskan sebelum pengerjaan.',
+];
+---
+
+<section class="bg-white py-16 lg:py-20" aria-labelledby="author-local-heading">
+  <div class="container-custom">
+    <div class="grid gap-7 rounded-2xl border border-surface-border bg-surface-base p-6 md:grid-cols-[auto_1fr] md:items-start md:gap-9 md:p-10">
+      <Image
+        src={siteData.profile.photo}
+        alt={`Foto ${siteData.profile.name}, web developer di Kabupaten Bekasi`}
+        width={160}
+        height={160}
+        loading="lazy"
+        decoding="async"
+        class="h-24 w-24 rounded-2xl object-cover md:h-32 md:w-32"
+      />
+
+      <div>
+        <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">Yang mengerjakan</p>
+        <h2 id="author-local-heading" class="mt-3 text-2xl font-extrabold leading-tight tracking-tight text-ink-primary md:text-3xl">
+          Dikerjakan langsung oleh web developer yang berbasis di Bekasi
+        </h2>
+        <p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary md:text-base">
+          Web Inovasion dikelola oleh <strong class="font-semibold text-ink-primary">{siteData.profile.name}</strong>.
+          Proyek untuk bisnis di Kota dan Kabupaten Bekasi ditangani langsung oleh saya, mulai dari
+          diskusi kebutuhan, penyusunan struktur halaman, hingga website tayang.
+        </p>
+
+        <ul class="mt-5 space-y-2.5">
+          {
+            points.map((point) => (
+              <li class="flex gap-2.5 text-sm leading-relaxed text-ink-secondary">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#0F766E"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="mt-0.5 flex-shrink-0"
+                  aria-hidden="true"
+                >
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>{point}</span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a
+            href="/tentang/"
+            rel="author"
+            class="inline-flex items-center gap-2 rounded-lg border border-surface-border bg-white px-4 py-2.5 text-sm font-semibold text-ink-secondary transition hover:border-brand hover:text-brand"
+          >
+            Kenali latar belakang saya
+            <span aria-hidden="true">→</span>
+          </a>
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-sm font-bold text-white transition hover:bg-brand-hover"
+          >
+            Tanya via WhatsApp
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

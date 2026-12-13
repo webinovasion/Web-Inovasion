@@ -1,0 +1,58 @@
+---
+import { siteData } from '../../data/site';
+
+const [, , catalogPackage] = siteData.packages;
+const profilePackage = siteData.packages[0];
+
+const items = [
+  {
+    title: 'Tahun pertama',
+    description: `${profilePackage.name} ${profilePackage.price}, Company Profile ${siteData.packages[1].price}, dan ${catalogPackage.name} ${catalogPackage.price}. Domain .com dan shared hosting tahun pertama termasuk.`,
+  },
+  {
+    title: 'Tahun berikutnya',
+    description: `Perkiraan ${siteData.renewal.annualDisplay} untuk perpanjangan domain .com dan shared hosting, mengikuti tagihan provider saat itu.`,
+  },
+  {
+    title: 'Di luar paket',
+    description:
+      'Penambahan halaman, fitur khusus, penulisan konten, atau fotografi dibahas sebagai lingkup terpisah. Biaya disepakati sebelum dikerjakan.',
+  },
+];
+---
+
+<section class="bg-surface-base py-20 lg:py-28" aria-labelledby="local-cost-heading">
+  <div class="container-custom">
+    <div class="max-w-3xl">
+      <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">Biaya</p>
+      <h2 id="local-cost-heading" class="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-ink-primary lg:text-4xl">
+        Biaya tahun pertama dan tahun berikutnya
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-ink-secondary">
+        Harga paket mencakup domain dan shared hosting tahun pertama. Setelah itu ada biaya
+        perpanjangan yang perlu dianggarkan agar website tetap tayang.
+      </p>
+    </div>
+
+    <div class="mt-9 grid gap-5 md:grid-cols-3">
+      {
+        items.map((item, index) => (
+          <article class="rounded-2xl border border-surface-border bg-white p-6">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-muted text-sm font-bold text-brand">
+              {index + 1}
+            </span>
+            <h3 class="mt-4 text-base font-bold text-ink-primary">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-secondary">{item.description}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
+      <a href="/blog/berapa-biaya-website-perusahaan-bekasi/" class="text-brand underline underline-offset-4">
+        Rincian biaya website di Bekasi
+      </a>
+      <a href="/#harga" class="text-brand underline underline-offset-4">Bandingkan paket</a>
+    </div>
+  </div>
+</section>

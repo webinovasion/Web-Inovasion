@@ -9,9 +9,10 @@ interface Props {
   description: string;
   posts: BlogPost[];
   breadcrumbs: { name: string; href: string }[];
+  related?: { label: string; href: string; description: string };
 }
 
-const { eyebrow, title, description, posts, breadcrumbs } = Astro.props;
+const { eyebrow, title, description, posts, breadcrumbs, related } = Astro.props;
 ---
 
 <div class="border-b border-surface-border bg-white">
@@ -50,6 +51,23 @@ const { eyebrow, title, description, posts, breadcrumbs } = Astro.props;
     <p class="rounded-2xl border border-dashed border-surface-border bg-white px-6 py-12 text-center text-ink-secondary">
       Belum ada artikel untuk topik ini.
     </p>
+  )}
+
+  {related && (
+    <div class="mt-10 rounded-2xl border border-surface-border bg-white p-6 md:flex md:items-center md:justify-between md:gap-8">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-[0.14em] text-brand">Layanan terkait</p>
+        <p class="mt-2 text-base font-bold text-ink-primary">{related.label}</p>
+        <p class="mt-1 max-w-2xl text-sm leading-relaxed text-ink-secondary">{related.description}</p>
+      </div>
+      <a
+        href={related.href}
+        class="mt-4 inline-flex shrink-0 items-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-bold text-white transition hover:bg-brand-hover md:mt-0"
+      >
+        Lihat layanan
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
   )}
 
   <div class="mt-10">

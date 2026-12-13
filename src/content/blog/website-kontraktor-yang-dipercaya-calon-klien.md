@@ -2,6 +2,7 @@
 title: 'Isi Website Kontraktor yang Dipercaya Calon Klien'
 description: 'Elemen yang perlu ada di website kontraktor: legalitas, daftar proyek, foto asli, dan cara jelas untuk meminta penawaran. Panduan untuk pemilik perusahaan.'
 pubDate: 2026-11-29
+updatedDate: 2026-12-13
 author: Rayhan Nurahman
 category: Panduan
 tags:
@@ -55,6 +56,38 @@ Sediakan satu jalur yang mudah, misalnya tombol WhatsApp dan formulir singkat ya
 
 Alamat kantor atau workshop, peta lokasi, dan nomor yang aktif membuat perusahaan terasa nyata. Pastikan informasinya sama dengan yang tertera di Google Maps dan media sosial Anda.
 
+## Urutan informasi di beranda
+
+Beranda yang bekerja untuk kontraktor biasanya mengikuti urutan ini:
+
+1. Kalimat bidang usaha dan area kerja.
+2. Layanan utama, misalnya mekanikal, elektrikal, sipil, atau fabrikasi.
+3. Tiga sampai lima proyek terpilih.
+4. Ringkasan legalitas dan sertifikasi.
+5. Tombol minta penawaran.
+
+Tidak perlu memuat seluruh isi company profile di beranda. Tujuannya hanya membuat pengunjung yakin untuk membuka halaman berikutnya atau langsung menghubungi.
+
+## Cara menulis ringkasan proyek tanpa membocorkan data klien
+
+Banyak kontraktor enggan menampilkan proyek karena khawatir melanggar kesepakatan dengan klien. Beberapa cara berikut biasanya aman:
+
+- Sebut jenis fasilitas, bukan selalu nama perusahaan: "pabrik manufaktur di Cikarang".
+- Tulis lingkup pekerjaan dalam satu kalimat: pengadaan, instalasi, dan pengujian.
+- Cantumkan tahun dan durasi pengerjaan.
+- Hindari nilai kontrak dan detail teknis yang sensitif.
+- Gunakan foto yang sudah mendapat izin.
+
+Contoh: "Pekerjaan mekanikal dan elektrikal untuk perluasan gudang di Tambun, 2024. Lingkup: instalasi panel, penerangan, dan pengujian."
+
+## Halaman pendukung yang sebaiknya ada
+
+- **Tentang kami:** sejarah singkat, struktur, dan kapabilitas.
+- **Layanan:** satu halaman untuk setiap bidang utama agar mudah ditemukan di pencarian.
+- **Proyek:** daftar yang bisa dipindai cepat, dengan kategori atau filter.
+- **Legalitas:** ringkasan dokumen yang masih berlaku.
+- **Kontak:** alamat, peta, dan jalur permintaan penawaran.
+
 ## Kesalahan yang paling sering terjadi
 
 - Slogan generik tanpa penjelasan bidang usaha.
@@ -65,5 +98,22 @@ Alamat kantor atau workshop, peta lokasi, dan nomor yang aktif membuat perusahaa
 ## Mulai dari yang sudah ada
 
 Anda tidak perlu menyiapkan semuanya sekaligus. Untuk versi pertama, bidang usaha yang jelas, legalitas, 3-5 proyek terbaik, dan satu cara menghubungi sudah cukup.
+
+## Pertanyaan yang sering diajukan
+
+**Apakah website kontraktor harus menampilkan harga proyek?**
+Tidak. Untuk pekerjaan tender atau proyek khusus, nilai kontrak sebaiknya tidak dipublikasikan. Tampilkan lingkup dan jenis pekerjaan, lalu bahas harga saat calon klien menghubungi.
+
+**Berapa proyek yang perlu ditampilkan?**
+Tiga sampai lima proyek yang relevan dengan layanan utama lebih meyakinkan daripada daftar panjang tanpa penjelasan.
+
+**Apakah boleh memakai foto proyek milik klien?**
+Boleh jika Anda mendapat izin. Kalau tidak, gunakan foto yang tidak menampilkan identitas klien atau tampilkan bagian pekerjaan saja.
+
+**Apakah website membantu proses tender?**
+Website membantu verifikasi awal: calon klien bisa melihat pengalaman, legalitas, dan kapabilitas sebelum menghubungi. Website bukan pengganti dokumen tender.
+
+**Berapa lama membuat website kontraktor?**
+Estimasi mulai 7 hari kerja setelah materi lengkap dan lingkup disepakati. Durasi bergantung pada jumlah halaman, fitur, dan kecepatan persetujuan revisi.
 
 Contoh hasil akhirnya bisa dilihat di [Berlian Teknik Nusantara](https://berlianteknus.co.id). Kalau ingin menyiapkan bahannya terlebih dulu, baca [checklist persiapan website company profile](/blog/checklist-persiapan-website-company-profile-untuk-perusahaan-teknik-dan-kontraktor/). Untuk membahas kebutuhan perusahaan Anda, lihat [paket Company Profile](/#harga) atau [konsultasi lewat WhatsApp](/#contact).
