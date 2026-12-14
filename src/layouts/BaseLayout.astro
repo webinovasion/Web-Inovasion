@@ -95,6 +95,8 @@ const schema = createSchema({
 
     <meta name="theme-color" content={siteData.themeColor} />
 
+    <meta name="ga-id" content={siteData.analyticsId} />
+
     {googleSiteVerification && <meta name="google-site-verification" content={googleSiteVerification} />}
 
     {bingSiteVerification && <meta name="msvalidate.01" content={bingSiteVerification} />}
@@ -170,31 +172,46 @@ const schema = createSchema({
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 
     <!-- Google Analytics: script dimuat saat idle agar tidak bersaing dengan render awal -->
+    <script>
+      type GtagFn = (...args: unknown[]) => void;
 
-    <script is:inline define:vars={{ ga: siteData.analyticsId }}>
-      window.dataLayer = window.dataLayer || [];
+      const gaId = document.querySelector<HTMLMetaElement>('meta[name="ga-id"]')?.content;
 
-      function gtag(...args) {
-        window.dataLayer.push(args);
-      }
+      if (gaId) {
+        const analyticsWindow = window as Window & {
+          dataLayer?: unknown[];
+          gtag?: GtagFn;
+        };
 
-      gtag('js', new Date());
-      gtag('config', ga);
+        analyticsWindow.dataLayer = analyticsWindow.dataLayer || [];
+        const dataLayer = analyticsWindow.dataLayer;
 
-      const loadAnalytics = () => {
-        if (document.querySelector('script[data-gtag]')) return;
+        // Harus berupa objek `arguments` (bukan array biasa) agar dikenali gtag.js.
+        const gtag: GtagFn = function () {
+          dataLayer.push(arguments);
+        };
 
-        const script = document.createElement('script');
-        script.async = true;
-        script.src = `https://www.googletagmanager.com/gtag/js?id=${ga}`;
-        script.dataset.gtag = 'true';
-        document.head.appendChild(script);
-      };
+        // Diekspos ke window agar trackEvent() di bawah bisa mengirim event.
+        analyticsWindow.gtag = gtag;
 
-      if ('requestIdleCallback' in window) {
-        window.requestIdleCallback(loadAnalytics, { timeout: 4000 });
-      } else {
-        window.setTimeout(loadAnalytics, 1500);
+        gtag('js', new Date());
+        gtag('config', gaId);
+
+        const loadAnalytics = () => {
+          if (document.querySelector('script[data-gtag]')) return;
+
+          const script = document.createElement('script');
+          script.async = true;
+          script.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
+          script.dataset.gtag = 'true';
+          document.head.appendChild(script);
+        };
+
+        if ('requestIdleCallback' in window) {
+          window.requestIdleCallback(loadAnalytics, { timeout: 4000 });
+        } else {
+          window.setTimeout(loadAnalytics, 1500);
+        }
       }
     </script>
 
@@ -218,21 +235,60 @@ const schema = createSchema({
     <script>
       type EventData = Record<string, string | number>;
 
+      const analyticsWindow = window as Window & {
+        gtag?: (command: 'event', eventName: string, eventData: EventData) => void;
+      };
+
       function trackEvent(name: string, data: EventData = {}) {
         window.dispatchEvent(new CustomEvent('webinovasion:track', { detail: { name, data } }));
-
-        const analyticsWindow = window as Window & {
-          gtag?: (command: 'event', eventName: string, eventData: EventData) => void;
-        };
         analyticsWindow.gtag?.('event', name, data);
       }
+
+      const siteHost = window.location.hostname;
 
       document.addEventListener('click', (event) => {
         const target = event.target;
         if (!(target instanceof Element)) return;
 
-        const link = target.closest('a[href*="wa.me"], a[href*="api.whatsapp.com"]');
-        if (link instanceof HTMLAnchorElement) trackEvent('whatsapp_click');
+        const link = target.closest<HTMLAnchorElement>('a[href]');
+        if (!link) return;
+
+        const href = link.getAttribute('href') ?? '';
+
+        if (href.includes('wa.me') || href.includes('api.whatsapp.com')) {
+          const location =
+            link.dataset.waLocation ??
+            (link.hasAttribute('data-floating-whatsapp')
+              ? 'floating'
+              : link.closest('#contact')
+                ? 'contact'
+                : link.closest('article')
+                  ? 'article'
+                  : link.closest('footer')
+                    ? 'footer'
+                    : 'inline');
+
+          trackEvent('whatsapp_click', { location });
+          return;
+        }
+
+        if (!href.startsWith('http')) return;
+
+        let url: URL;
+        try {
+          url = new URL(href, window.location.origin);
+        } catch {
+          return;
+        }
+
+        if (url.hostname === siteHost || url.hostname === `www.${siteHost}`) return;
+
+        if (url.hostname === 'rayhannurahman.my.id' || url.hostname.endsWith('.rayhannurahman.my.id')) {
+          trackEvent('portfolio_click', { link_url: url.href });
+          return;
+        }
+
+        trackEvent('outbound_click', { link_domain: url.hostname, link_url: url.href });
       });
 
       document.addEventListener('submit', (event) => {
@@ -245,6 +301,38 @@ const schema = createSchema({
           budget: String(formData.get('budget') ?? '') || 'Belum ditentukan',
         });
       });
+
+      // Kedalaman baca artikel: dikirim sekali saat pembaca mencapai akhir isi.
+      const prose = document.querySelector<HTMLElement>('.blog-prose');
+      if (prose) {
+        let sent = false;
+        let ticking = false;
+
+        const checkRead = () => {
+          ticking = false;
+          if (sent) return;
+
+          const proseBottom = prose.getBoundingClientRect().bottom + window.scrollY;
+          const reached = window.scrollY + window.innerHeight >= proseBottom - 120;
+          const articleFitsOnScreen = proseBottom <= window.innerHeight;
+
+          if (reached && (articleFitsOnScreen || window.scrollY > 40)) {
+            sent = true;
+            trackEvent('article_read_90', { article: window.location.pathname });
+            window.removeEventListener('scroll', onScroll);
+          }
+        };
+
+        const onScroll = () => {
+          if (ticking) return;
+          ticking = true;
+          window.requestAnimationFrame(checkRead);
+        };
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        window.setTimeout(checkRead, 1200);
+      }
     </script>
   </body>
 </html>
