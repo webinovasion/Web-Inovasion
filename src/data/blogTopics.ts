@@ -29,18 +29,18 @@ export const blogTopics: Record<string, BlogTopic> = {
   'checklist-website': {
     intro:
       'Daftar periksa sebelum proyek dimulai dan sebelum website tayang, dari materi sampai pengujian.',
-    relatedLabel: 'Layanan company profile',
-    relatedHref: '/layanan/company-profile/',
+    relatedLabel: 'Jasa website company profile',
+    relatedHref: '/jasa-website-company-profile/',
     relatedDescription:
-      'Lingkup website perusahaan: profil, layanan, proyek, dan formulir permintaan penawaran.',
+      'Lingkup website perusahaan hingga 6 halaman: profil, layanan, proyek, dan formulir permintaan penawaran.',
   },
   'company-profile': {
     intro:
       'Panduan menyusun company profile yang menjelaskan kapabilitas, pengalaman, dan proyek perusahaan.',
-    relatedLabel: 'Layanan company profile',
-    relatedHref: '/layanan/company-profile/',
+    relatedLabel: 'Jasa website company profile',
+    relatedHref: '/jasa-website-company-profile/',
     relatedDescription:
-      'Website hingga 6 halaman untuk perusahaan teknik, kontraktor, dan supplier.',
+      'Website hingga 6 halaman untuk perusahaan, kontraktor, dan supplier.',
   },
   distributor: {
     intro:
@@ -61,8 +61,8 @@ export const blogTopics: Record<string, BlogTopic> = {
   kontraktor: {
     intro:
       'Isi website kontraktor yang membuat calon klien lebih yakin: legalitas, proyek, dan foto asli.',
-    relatedLabel: 'Layanan company profile',
-    relatedHref: '/layanan/company-profile/',
+    relatedLabel: 'Jasa website company profile',
+    relatedHref: '/jasa-website-company-profile/',
     relatedDescription:
       'Tampilkan layanan, proyek, dan kapabilitas perusahaan dalam satu website.',
   },
@@ -77,8 +77,8 @@ export const blogTopics: Record<string, BlogTopic> = {
   'perusahaan-teknik': {
     intro:
       'Website untuk perusahaan teknik: cara menjelaskan layanan, proyek, dan bukti kapabilitas.',
-    relatedLabel: 'Layanan company profile',
-    relatedHref: '/layanan/company-profile/',
+    relatedLabel: 'Jasa website company profile',
+    relatedHref: '/jasa-website-company-profile/',
     relatedDescription:
       'Struktur yang menampilkan layanan teknis, pengalaman proyek, dan kontak bisnis.',
   },

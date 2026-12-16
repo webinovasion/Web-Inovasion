@@ -133,6 +133,7 @@ export const siteData = {
     { href: "/proyek/", label: "Proyek" },
     { href: "/tentang/", label: "Tentang" },
     { href: "/blog/", label: "Blog" },
+    { href: "/jasa-website-company-profile/", label: "Jasa Website Company Profile" },
     { href: "/jasa-pembuatan-website-bekasi/", label: "Jasa Website Bekasi" },
     { href: "/#faq", label: "FAQ" },
     { href: "/#contact", label: "Kontak" },

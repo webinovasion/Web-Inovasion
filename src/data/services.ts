@@ -88,7 +88,7 @@ export const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
   },
 
   "company-profile": {
-    metaTitle: "Jasa Website Company Profile Perusahaan | Web Inovasion",
+    metaTitle: "Website Company Profile Teknik & Kontraktor | Web Inovasion",
     metaDescription:
       "Website company profile untuk perusahaan teknik, kontraktor, dan supplier: profil, layanan, proyek, dan formulir penawaran. Mulai Rp4.500.000.",
     heroTitle: "Website Company Profile untuk Perusahaan Teknik dan Kontraktor",

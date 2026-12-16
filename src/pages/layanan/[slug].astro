@@ -193,6 +193,31 @@ const icons: Record<string, string> = {
       </div>
     </section>
 
+    {slug === 'company-profile' && (
+      <section class="border-y border-surface-border bg-surface-base py-12 lg:py-16" aria-labelledby="sales-page-heading">
+        <div class="container-custom">
+          <div class="rounded-2xl border border-brand-border bg-white p-6 md:flex md:items-center md:justify-between md:gap-8 md:p-8">
+            <div class="max-w-2xl">
+              <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">Penjelasan lengkap</p>
+              <h2 id="sales-page-heading" class="mt-2 text-xl font-extrabold tracking-tight text-ink-primary md:text-2xl">
+                Ingin memahami paket, biaya, dan contoh hasil lebih dulu?
+              </h2>
+              <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+                Buka halaman <a href="/jasa-website-company-profile/" class="font-semibold text-brand underline underline-offset-4">jasa website company profile</a> untuk melihat rincian harga, isi halaman, proses pengerjaan, dan pertanyaan yang sering diajukan.
+              </p>
+            </div>
+            <a
+              href="/jasa-website-company-profile/"
+              class="mt-5 inline-flex shrink-0 items-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-bold text-white transition hover:bg-brand-hover md:mt-0"
+            >
+              Lihat halaman lengkap
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    )}
+
     {relatedProjects.length > 0 && (
       <section class="bg-white py-20 lg:py-28" aria-labelledby="related-projects-heading">
         <div class="container-custom">

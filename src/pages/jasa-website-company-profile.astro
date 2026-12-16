@@ -1,0 +1,674 @@
+---
+import { Image } from 'astro:assets';
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Pricing from '../components/Pricing.astro';
+import Workflow from '../components/Workflow.astro';
+import LocalWork from '../components/local/LocalWork.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import Contact from '../components/Contact.astro';
+
+import { siteData } from '../data/site';
+
+const [, companyPackage] = siteData.packages;
+
+const waNumber = siteData.contact.phone.replace(/\D/g, '');
+const waHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(
+  'Halo Web Inovasion, saya ingin konsultasi jasa website company profile.',
+)}`;
+
+const title = 'Jasa Website Company Profile Profesional | Web Inovasion';
+const description = `Jasa website company profile: profil, layanan, proyek, dan formulir penawaran untuk perusahaan Anda. Mulai ${companyPackage.price}, termasuk domain dan hosting.`;
+
+const breadcrumbs = [
+  { name: 'Beranda', href: '/' },
+  { name: 'Jasa Website Company Profile', href: '/jasa-website-company-profile/' },
+];
+
+const heroIncludes = [
+  'Hingga 6 halaman',
+  'Galeri proyek atau produk',
+  'Formulir permintaan penawaran',
+  'Domain & shared hosting tahun pertama',
+  '3 putaran revisi',
+];
+
+const problems = [
+  {
+    title: 'Calon klien mengecek Anda lebih dulu',
+    description:
+      'Sebelum menghubungi, calon klien dan mitra biasanya mencari nama perusahaan di Google. Tanpa website resmi, mereka hanya menemukan informasi yang tersebar atau tidak lengkap.',
+  },
+  {
+    title: 'PDF company profile cepat basi',
+    description:
+      'Dokumen PDF perlu dikirim ulang setiap ada perubahan layanan atau proyek. Isinya juga sulit ditemukan oleh orang yang belum mengenal perusahaan Anda.',
+  },
+  {
+    title: 'Tim sales butuh satu tautan resmi',
+    description:
+      'Saat menawarkan ke calon klien, satu tautan yang memuat profil, layanan, proyek, dan formulir penawaran lebih mudah diikuti daripada melampirkan beberapa file.',
+  },
+];
+
+const includedPages = [
+  {
+    title: 'Beranda',
+    description:
+      'Ringkasan perusahaan, layanan utama, dan alasan calon klien sebaiknya memilih Anda.',
+  },
+  {
+    title: 'Profil perusahaan',
+    description:
+      'Siapa Anda, pengalaman, legalitas, visi, dan nilai yang dipegang perusahaan.',
+  },
+  {
+    title: 'Layanan atau keahlian',
+    description:
+      'Penjelasan tiap layanan, cakupan kerja, dan spesialisasi yang membedakan bisnis Anda.',
+  },
+  {
+    title: 'Produk',
+    description:
+      'Daftar produk atau spesifikasi utama jika bisnis Anda menjual barang atau peralatan.',
+  },
+  {
+    title: 'Proyek atau portofolio',
+    description:
+      'Galeri pekerjaan yang pernah diselesaikan untuk menunjukkan kapabilitas perusahaan.',
+  },
+  {
+    title: 'Kontak dan permintaan penawaran',
+    description:
+      'Formulir, tombol WhatsApp, alamat, dan peta lokasi agar calon klien mudah menghubungi.',
+  },
+];
+
+const includedFeatures = [
+  'Desain responsif untuk HP dan desktop',
+  'Tombol WhatsApp dan formulir permintaan penawaran',
+  'Integrasi Google Maps bila dibutuhkan',
+  'Pengaturan SEO on-page dasar',
+  'Bantuan menyusun kerangka konten dari materi klien',
+  '3 putaran revisi sesuai paket',
+];
+
+const audiences = [
+  {
+    title: 'Kontraktor dan perusahaan teknik',
+    description:
+      'Menjelaskan layanan, pengalaman proyek, dan kapabilitas teknis kepada calon klien serta mitra industri.',
+  },
+  {
+    title: 'Supplier dan distributor',
+    description:
+      'Menampilkan produk, spesifikasi utama, dan area layanan tanpa harus mengirim katalog berulang.',
+  },
+  {
+    title: 'Perusahaan jasa B2B',
+    description:
+      'Menyampaikan proses kerja, portofolio, dan keunggulan layanan secara konsisten di satu tautan.',
+  },
+  {
+    title: 'UMKM yang sedang berkembang',
+    description:
+      'Berpindah dari sekadar media sosial ke domain sendiri dengan informasi yang lebih lengkap dan mudah dibagikan.',
+  },
+];
+
+const costItems = [
+  {
+    title: 'Tahun pertama',
+    description: `${companyPackage.name} ${companyPackage.price}, mencakup hingga 6 halaman, galeri proyek atau produk, formulir permintaan penawaran, dan 3 putaran revisi. Domain .com serta shared hosting tahun pertama sudah termasuk.`,
+  },
+  {
+    title: 'Tahun berikutnya',
+    description: `Perkiraan ${siteData.renewal.annualDisplay} untuk perpanjangan domain .com dan shared hosting, mengikuti tagihan provider pada saat itu.`,
+  },
+  {
+    title: 'Di luar paket',
+    description:
+      'Penambahan halaman, fitur khusus, penulisan konten, fotografi, integrasi pembayaran, atau pembuatan akun dashboard dibahas sebagai lingkup terpisah. Biaya disepakati sebelum pengerjaan.',
+  },
+];
+
+const authorPoints = [
+  'Lingkup, biaya, dan jumlah revisi dijelaskan sebelum pengerjaan.',
+  'Materi dan foto disiapkan klien; saya bantu menyusun kerangka kontennya.',
+  'Fokus pada struktur yang jelas dan SEO teknis dasar, tanpa janji peringkat.',
+];
+
+const faqs = [
+  {
+    q: 'Berapa harga jasa website company profile?',
+    a: `Paket Company Profile ${companyPackage.price}, mencakup hingga 6 halaman, galeri proyek atau produk, formulir permintaan penawaran, 3 putaran revisi, serta domain .com dan shared hosting tahun pertama. Perpanjangan tahun berikutnya diperkirakan ${siteData.renewal.annualDisplay}.`,
+  },
+  {
+    q: 'Apa saja yang termasuk dalam jasa buat website company profile?',
+    a: 'Yang termasuk: desain responsif, halaman profil perusahaan, layanan atau keahlian, produk atau proyek, kontak, tombol WhatsApp, formulir permintaan penawaran, pengaturan SEO on-page dasar, dan bantuan menyusun kerangka konten dari materi yang Anda berikan. Struktur hingga 6 halaman disepakati sebelum pengerjaan.',
+  },
+  {
+    q: 'Berapa lama proses pembuatan website company profile?',
+    a: 'Estimasi sekitar 7 hari kerja setelah materi lengkap dan lingkup disepakati. Angka ini bukan janji tetap: jumlah halaman, kecepatan persetujuan materi, dan jumlah revisi ikut memengaruhi durasi.',
+  },
+  {
+    q: 'Apa yang perlu disiapkan sebelum memakai jasa bikin website company profile?',
+    a: 'Anda cukup menyiapkan profil usaha, daftar layanan, foto proyek atau produk, dan informasi kontak. Jika ada legalitas atau sertifikat yang ingin ditampilkan, siapkan materi serta izin publikasinya. Saya membantu menyusun kerangka kontennya.',
+  },
+  {
+    q: 'Apa bedanya dengan layanan Profil Bisnis?',
+    a: `Profil Bisnis dirancang ringkas untuk UMKM, hingga 3 halaman, dengan harga ${siteData.packages[0].price}. Company Profile ditujukan untuk bisnis yang perlu menjelaskan layanan dan proyek lebih lengkap, hingga 6 halaman, dengan galeri proyek dan formulir permintaan penawaran.`,
+  },
+  {
+    q: 'Apakah website company profile bisa dikelola sendiri?',
+    a: 'Paket Company Profile tidak otomatis mencakup dashboard admin; perubahan konten dapat diminta sebagai pekerjaan tambahan. Jika Anda ingin mengelola katalog produk atau data proyek sendiri, tersedia layanan Katalog dengan Dashboard dengan lingkup yang disepakati terpisah.',
+  },
+  {
+    q: 'Apakah domain dan hosting sudah termasuk?',
+    a: `Ya. Domain .com dan shared hosting tahun pertama termasuk dalam paket. Untuk tahun berikutnya, perpanjangan diperkirakan ${siteData.renewal.annualDisplay}, mengikuti tagihan provider saat itu.`,
+  },
+  {
+    q: 'Apakah bisa untuk perusahaan di luar Bekasi?',
+    a: 'Bisa. Pengerjaan dapat dilakukan secara online untuk perusahaan di seluruh Indonesia. Untuk bisnis di Kota atau Kabupaten Bekasi, tersedia halaman jasa pembuatan website Bekasi.',
+  },
+  {
+    q: 'Apakah ada jaminan peringkat di Google?',
+    a: 'Tidak. Pengaturan SEO on-page dasar seperti judul, deskripsi, heading, dan struktur halaman dikerjakan, tetapi peringkat di hasil pencarian bergantung pada banyak faktor dan tidak dijamin.',
+  },
+];
+
+const relatedReading = [
+  {
+    title: 'Checklist persiapan website company profile',
+    href: '/blog/checklist-persiapan-website-company-profile-untuk-perusahaan-teknik-dan-kontraktor/',
+    note: 'Daftar materi yang perlu disiapkan sebelum pengerjaan dimulai.',
+  },
+  {
+    title: 'Company profile PDF atau website?',
+    href: '/blog/company-profile-pdf-atau-website/',
+    note: 'Kapan masing-masing format paling berguna dan cara memakai keduanya.',
+  },
+  {
+    title: 'Berapa lama pembuatan website?',
+    href: '/blog/berapa-lama-pembuatan-website/',
+    note: 'Tahapan pengerjaan dan hal yang membuat jadwal proyek mundur.',
+  },
+  {
+    title: 'Halaman proyek untuk perusahaan teknik',
+    href: '/blog/halaman-proyek-website-perusahaan-teknik/',
+    note: 'Cara menampilkan portofolio agar calon klien menilai kapabilitas.',
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical="/jasa-website-company-profile/"
+  pageType="service"
+  serviceName="Jasa Website Company Profile"
+  serviceDescription={description}
+  areaServed={['Indonesia', 'Bekasi', 'Jawa Barat']}
+  breadcrumbs={breadcrumbs.map(({ name, href }) => ({ name, url: href }))}
+>
+  <Header ctaHref="#contact" />
+
+  <main id="main-content" tabindex="-1">
+    <div class="border-b border-surface-border bg-white">
+      <div class="container-custom py-4">
+        <Breadcrumb items={breadcrumbs} />
+      </div>
+    </div>
+
+    <section
+      class="relative overflow-hidden bg-[#10131b] py-16 text-white lg:py-24"
+      aria-labelledby="hero-company-profile-heading"
+    >
+      <div
+        class="pointer-events-none absolute left-1/2 top-0 h-[30rem] w-[30rem] -translate-x-1/2 rounded-full bg-brand-light/10 blur-3xl"
+        aria-hidden="true"
+      >
+      </div>
+      <div class="container-custom relative z-[1] grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+        <div>
+          <span
+            class="inline-flex items-center gap-2 rounded-full border border-brand-light/20 bg-brand-light/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-brand-light"
+          >
+            Jasa Website Company Profile
+          </span>
+          <h1
+            id="hero-company-profile-heading"
+            class="mt-5 max-w-3xl text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl"
+          >
+            Jasa Website Company Profile untuk Bisnis yang Lebih Meyakinkan Calon Klien
+          </h1>
+          <p class="mt-5 max-w-2xl text-sm leading-relaxed text-white/70 sm:text-base">
+            Tampilkan profil perusahaan, layanan, produk, dan proyek dalam satu website yang rapi.
+            Calon klien bisa memahami bisnis Anda kapan saja, lalu menghubungi lewat WhatsApp atau
+            formulir permintaan penawaran.
+          </p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-wa-location="jasa-company-profile-hero"
+              class="inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
+            >
+              Konsultasi via WhatsApp
+              <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="#harga"
+              class="inline-flex items-center rounded-lg border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-brand-light hover:text-brand-light"
+            >
+              Lihat Paket & Harga
+            </a>
+          </div>
+          <p class="mt-6 text-sm leading-relaxed text-white/55">
+            Konsultasi awal gratis. Lingkup, biaya, dan jumlah revisi disepakati sebelum pengerjaan.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-white/10 bg-[#1b1e27] p-6 shadow-card sm:p-8">
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand-light">Paket Company Profile</p>
+          <p class="mt-2 text-4xl font-extrabold tracking-tight text-white">{companyPackage.price}</p>
+          <p class="mt-2 text-sm leading-relaxed text-white/65">{companyPackage.priceNote}.</p>
+          <div class="my-5 h-px bg-white/10"></div>
+          <ul class="space-y-3 text-sm text-white/75">
+            {
+              heroIncludes.map((item) => (
+                <li class="flex gap-2.5">
+                  <span class="text-brand-light" aria-hidden="true">✓</span>
+                  {item}
+                </li>
+              ))
+            }
+          </ul>
+          <p class="mt-5 text-xs leading-relaxed text-white/50">
+            Estimasi 7 hari kerja setelah materi lengkap dan lingkup disepakati.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white py-20 lg:py-28" aria-labelledby="company-profile-problems-heading">
+      <div class="container-custom">
+        <div class="max-w-3xl">
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">Masalah yang ingin diselesaikan</p>
+          <h2
+            id="company-profile-problems-heading"
+            class="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-ink-primary lg:text-4xl"
+          >
+            Kenapa bisnis membutuhkan website company profile?
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-ink-secondary">
+            Materi penawaran yang bagus tetap bisa kehilangan kepercayaan jika calon klien tidak
+            menemukan informasi resmi tentang perusahaan Anda. Website company profile membantu
+            menjawab pertanyaan itu sebelum calon klien menghubungi.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-5 md:grid-cols-3">
+          {
+            problems.map((problem, index) => (
+              <article class="rounded-2xl border border-surface-border bg-surface-base p-6">
+                <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-muted text-xs font-bold text-brand">
+                  0{index + 1}
+                </span>
+                <h3 class="mt-4 text-lg font-bold text-ink-primary">{problem.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-ink-secondary">{problem.description}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="border-y border-surface-border bg-surface-base py-20 lg:py-28"
+      aria-labelledby="company-profile-included-heading"
+    >
+      <div class="container-custom">
+        <div class="max-w-3xl">
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">Isi website</p>
+          <h2
+            id="company-profile-included-heading"
+            class="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-ink-primary lg:text-4xl"
+          >
+            Apa saja yang bisa dimasukkan ke website company profile?
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-ink-secondary">
+            Paket pembuatan website company profile mencakup hingga 6 halaman. Struktur akhirnya
+            disesuaikan dengan kebutuhan bisnis dan disepakati sebelum pengerjaan; berikut halaman
+            yang umumnya diperlukan.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {
+            includedPages.map((page, index) => (
+              <article class="rounded-2xl border border-surface-border bg-white p-5">
+                <div class="flex items-center gap-3">
+                  <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-muted text-xs font-bold text-brand">
+                    0{index + 1}
+                  </span>
+                  <h3 class="text-base font-bold text-ink-primary">{page.title}</h3>
+                </div>
+                <p class="mt-3 text-sm leading-relaxed text-ink-secondary">{page.description}</p>
+              </article>
+            ))
+          }
+        </div>
+
+        <div class="mt-8 rounded-2xl border border-surface-border bg-white p-6">
+          <p class="text-sm font-bold text-ink-primary">Termasuk dalam paket</p>
+          <ul class="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+            {
+              includedFeatures.map((item) => (
+                <li class="flex gap-2.5 text-sm leading-relaxed text-ink-secondary">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#0F766E"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="mt-0.5 shrink-0"
+                    aria-hidden="true"
+                  >
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="mt-5 text-sm leading-relaxed text-ink-secondary">
+            Butuh katalog produk yang bisa diperbarui sendiri? Lihat <a
+              href="/layanan/katalog-dashboard/"
+              class="font-semibold text-brand underline underline-offset-4">layanan Katalog dengan Dashboard</a
+            > untuk lingkup dengan akun admin.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white py-20 lg:py-28" aria-labelledby="company-profile-audience-heading">
+      <div class="container-custom grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">Cocok untuk</p>
+          <h2
+            id="company-profile-audience-heading"
+            class="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-ink-primary lg:text-4xl"
+          >
+            Bisnis yang seperti apa?
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-ink-secondary">
+            Baik Anda mencari jasa bikin website company profile untuk perusahaan B2B maupun usaha
+            yang sedang tumbuh, halaman yang disusun harus menjelaskan siapa Anda dan apa yang bisa
+            Anda kerjakan.
+          </p>
+          <p class="mt-4 text-base leading-relaxed text-ink-secondary">
+            Usaha yang baru memulai dan belum membutuhkan banyak halaman dapat memilih <a
+              href="/layanan/profil-bisnis/"
+              class="font-semibold text-brand underline underline-offset-4">layanan Profil Bisnis</a
+            >.
+          </p>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          {
+            audiences.map((audience) => (
+              <article class="rounded-2xl border border-surface-border bg-surface-base p-5">
+                <h3 class="text-base font-bold text-ink-primary">{audience.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-ink-secondary">{audience.description}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="border-y border-surface-border bg-surface-base py-20 lg:py-28"
+      aria-labelledby="company-profile-comparison-heading"
+    >
+      <div class="container-custom">
+        <div class="max-w-3xl">
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">Pertimbangan</p>
+          <h2
+            id="company-profile-comparison-heading"
+            class="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-ink-primary lg:text-4xl"
+          >
+            Company profile PDF atau website?
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-ink-secondary">
+            Keduanya bisa saling melengkapi. PDF cocok untuk lampiran resmi atau dokumen yang dikirim
+            lewat email; website company profile berfungsi sebagai informasi resmi yang bisa
+            diperbarui dan diakses kapan saja.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-5 md:grid-cols-2">
+          <article class="rounded-2xl border border-surface-border bg-white p-6">
+            <p class="text-xs font-bold uppercase tracking-[0.14em] text-ink-muted">Dokumen PDF</p>
+            <h3 class="mt-2 text-xl font-bold text-ink-primary">Cocok untuk lampiran resmi</h3>
+            <ul class="mt-4 list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-ink-secondary">
+              <li>Mudah dilampirkan pada penawaran atau email.</li>
+              <li>Isinya statis dan perlu dibuat ulang saat ada perubahan.</li>
+              <li>Sulit ditemukan lewat pencarian jika tidak tahu nama perusahaannya.</li>
+            </ul>
+          </article>
+          <article class="rounded-2xl border border-brand-border bg-white p-6">
+            <p class="text-xs font-bold uppercase tracking-[0.14em] text-brand">Website company profile</p>
+            <h3 class="mt-2 text-xl font-bold text-ink-primary">Menjadi sumber informasi yang bisa diperbarui</h3>
+            <ul class="mt-4 list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-ink-secondary">
+              <li>Bisa dibagikan sebagai satu tautan resmi.</li>
+              <li>Proyek, layanan, atau produk baru dapat ditambahkan.</li>
+              <li>Menampilkan tombol WhatsApp dan formulir permintaan penawaran.</li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="mt-6 max-w-3xl text-sm leading-relaxed text-ink-secondary">
+          Ingin membandingkan lebih rinci? Baca artikel <a
+            href="/blog/company-profile-pdf-atau-website/"
+            class="font-semibold text-brand underline underline-offset-4">Company profile PDF atau website</a
+          >.
+        </p>
+      </div>
+    </section>
+
+    <Pricing />
+
+    <section
+      class="border-b border-surface-border bg-surface-base py-20 lg:py-28"
+      aria-labelledby="company-profile-cost-heading"
+    >
+      <div class="container-custom">
+        <div class="max-w-3xl">
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">Biaya</p>
+          <h2
+            id="company-profile-cost-heading"
+            class="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-ink-primary lg:text-4xl"
+          >
+            Rincian biaya jasa web company profile
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-ink-secondary">
+            Harga paket Company Profile sudah termasuk domain dan shared hosting tahun pertama.
+            Setelah tahun pertama, siapkan anggaran perpanjangan agar website tetap tayang.
+          </p>
+        </div>
+
+        <div class="mt-9 grid gap-5 md:grid-cols-3">
+          {
+            costItems.map((item, index) => (
+              <article class="rounded-2xl border border-surface-border bg-white p-6">
+                <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-muted text-sm font-bold text-brand">
+                  {index + 1}
+                </span>
+                <h3 class="mt-4 text-base font-bold text-ink-primary">{item.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-ink-secondary">{item.description}</p>
+              </article>
+            ))
+          }
+        </div>
+
+        <div class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
+          <a href="/blog/berapa-biaya-website-perusahaan-bekasi/" class="text-brand underline underline-offset-4">
+            Rincian biaya website perusahaan
+          </a>
+          <a href="/layanan/company-profile/" class="text-brand underline underline-offset-4">
+            Detail layanan Company Profile
+          </a>
+          <a href="/jasa-pembuatan-website-bekasi/" class="text-brand underline underline-offset-4">
+            Jasa pembuatan website Bekasi
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <Workflow />
+
+    <LocalWork />
+
+    <section
+      class="border-y border-surface-border bg-surface-base py-16 lg:py-20"
+      aria-labelledby="company-profile-author-heading"
+    >
+      <div class="container-custom">
+        <div class="grid gap-7 rounded-2xl border border-surface-border bg-white p-6 md:grid-cols-[auto_1fr] md:items-start md:gap-9 md:p-10">
+          <Image
+            src={siteData.profile.photo}
+            alt={`Foto ${siteData.profile.name}, web developer di Web Inovasion`}
+            width={160}
+            height={160}
+            loading="lazy"
+            decoding="async"
+            class="h-24 w-24 rounded-2xl object-cover md:h-32 md:w-32"
+          />
+
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">Yang mengerjakan</p>
+            <h2
+              id="company-profile-author-heading"
+              class="mt-3 text-2xl font-extrabold leading-tight tracking-tight text-ink-primary md:text-3xl"
+            >
+              Dikerjakan langsung oleh web developer, tanpa perantara
+            </h2>
+            <p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary md:text-base">
+              Setiap proyek jasa website company profile ditangani langsung oleh <strong
+                class="font-semibold text-ink-primary">{siteData.profile.name}</strong
+              >, web developer di balik Web Inovasion. Anda berdiskusi dengan orang yang mengerjakan
+              struktur halaman, tampilan, dan revisinya.
+            </p>
+
+            <ul class="mt-5 space-y-2.5">
+              {
+                authorPoints.map((point) => (
+                  <li class="flex gap-2.5 text-sm leading-relaxed text-ink-secondary">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#0F766E"
+                      stroke-width="2.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="mt-0.5 shrink-0"
+                      aria-hidden="true"
+                    >
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span>{point}</span>
+                  </li>
+                ))
+              }
+            </ul>
+
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+              <a
+                href="/tentang/"
+                rel="author"
+                class="inline-flex items-center gap-2 rounded-lg border border-surface-border bg-white px-4 py-2.5 text-sm font-semibold text-ink-secondary transition hover:border-brand hover:text-brand"
+              >
+                Kenali latar belakang saya
+                <span aria-hidden="true">→</span>
+              </a>
+              <a
+                href={waHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-wa-location="jasa-company-profile-author"
+                class="inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-sm font-bold text-white transition hover:bg-brand-hover"
+              >
+                Tanya via WhatsApp
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <FAQ
+      pagePath="/jasa-website-company-profile"
+      heading="Pertanyaan tentang jasa website company profile"
+      description="Informasi yang sering ditanyakan sebelum memesan website company profile untuk bisnis Anda."
+      items={faqs}
+    />
+
+    <section
+      class="border-t border-surface-border bg-surface-base py-16 lg:py-20"
+      aria-labelledby="company-profile-reading-heading"
+    >
+      <div class="container-custom">
+        <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">Bacaan terkait</p>
+            <h2
+              id="company-profile-reading-heading"
+              class="mt-2 text-2xl font-extrabold tracking-tight text-ink-primary md:text-3xl"
+            >
+              Artikel yang membantu sebelum memulai
+            </h2>
+          </div>
+          <a href="/blog/" class="text-sm font-bold text-brand transition hover:text-brand-hover">Semua artikel →</a>
+        </div>
+
+        <ul class="mt-7 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {
+            relatedReading.map((article) => (
+              <li>
+                <a
+                  href={article.href}
+                  class="group flex h-full flex-col rounded-2xl border border-surface-border bg-white p-5 transition hover:border-brand/30 hover:shadow-card"
+                >
+                  <span class="text-base font-bold leading-snug text-ink-primary transition group-hover:text-brand">
+                    {article.title}
+                  </span>
+                  <span class="mt-2 flex-1 text-sm leading-relaxed text-ink-secondary">{article.note}</span>
+                  <span class="mt-4 text-sm font-semibold text-brand">Baca artikel →</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <CTA />
+
+    <Contact />
+  </main>
+
+  <Footer />
+</BaseLayout>

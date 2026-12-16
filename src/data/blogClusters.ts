@@ -16,8 +16,8 @@ export const blogClusters: Record<string, BlogCluster> = {
       'Lihat rincian paket, fitur, dan jumlah revisi sebelum menentukan anggaran.',
   },
   'berapa-lama-pembuatan-website': {
-    label: 'Layanan company profile',
-    href: '/layanan/company-profile/',
+    label: 'Jasa website company profile',
+    href: '/jasa-website-company-profile/',
     description:
       'Lingkup hingga 6 halaman dengan galeri proyek dan formulir permintaan penawaran.',
   },
@@ -28,20 +28,20 @@ export const blogClusters: Record<string, BlogCluster> = {
       'Konteks lokal untuk bisnis di Kota dan Kabupaten Bekasi, termasuk area dan paket.',
   },
   'checklist-persiapan-website-company-profile-untuk-perusahaan-teknik-dan-kontraktor': {
-    label: 'Layanan company profile',
-    href: '/layanan/company-profile/',
+    label: 'Jasa website company profile',
+    href: '/jasa-website-company-profile/',
     description:
       'Website untuk perusahaan teknik dan kontraktor: profil, layanan, proyek, dan kontak.',
   },
   'checklist-sebelum-website-tayang': {
-    label: 'Layanan company profile',
-    href: '/layanan/company-profile/',
+    label: 'Paket website company profile',
+    href: '/jasa-website-company-profile/',
     description:
-      'Lingkup pengerjaan dan hal yang disiapkan sebelum website perusahaan tayang.',
+      'Lingkup pengerjaan hingga 6 halaman, formulir penawaran, dan hal yang disiapkan sebelum tayang.',
   },
   'company-profile-pdf-atau-website': {
-    label: 'Layanan company profile',
-    href: '/layanan/company-profile/',
+    label: 'Jasa website company profile',
+    href: '/jasa-website-company-profile/',
     description:
       'Company profile yang bisa diperbarui dan menampilkan proyek secara lebih interaktif.',
   },
@@ -64,8 +64,8 @@ export const blogClusters: Record<string, BlogCluster> = {
       'Layanan website untuk bisnis di Bekasi dengan pengaturan SEO teknis dasar.',
   },
   'halaman-proyek-website-perusahaan-teknik': {
-    label: 'Layanan company profile',
-    href: '/layanan/company-profile/',
+    label: 'Jasa website company profile',
+    href: '/jasa-website-company-profile/',
     description:
       'Halaman proyek sebagai bukti kapabilitas perusahaan teknik dan kontraktor.',
   },
@@ -88,8 +88,8 @@ export const blogClusters: Record<string, BlogCluster> = {
       'Halaman layanan untuk bisnis lokal di Kota dan Kabupaten Bekasi.',
   },
   'website-kontraktor-yang-dipercaya-calon-klien': {
-    label: 'Layanan company profile',
-    href: '/layanan/company-profile/',
+    label: 'Website company profile untuk kontraktor',
+    href: '/jasa-website-company-profile/',
     description:
       'Website kontraktor dengan layanan, portofolio proyek, dan jalur kontak.',
   },
@@ -100,8 +100,8 @@ export const blogClusters: Record<string, BlogCluster> = {
       'Website ringkas hingga 3 halaman untuk UMKM, termasuk domain dan hosting tahun pertama.',
   },
   'website-workshop-fabrikasi-yang-perlu-ditampilkan': {
-    label: 'Layanan company profile',
-    href: '/layanan/company-profile/',
+    label: 'Jasa website company profile',
+    href: '/jasa-website-company-profile/',
     description:
       'Tampilkan kapasitas, mesin, dan pengalaman workshop melalui website perusahaan.',
   },

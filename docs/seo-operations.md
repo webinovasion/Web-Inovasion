@@ -58,8 +58,8 @@ Catat hasilnya dalam tabel sederhana: bulan, klik non-brand, query teratas, hala
 | Klaster | Halaman layanan | Artikel pendukung |
 | --- | --- | --- |
 | Harga dan pemilihan jasa | `/#harga` | biaya website Bekasi, cara memilih jasa website, domain dan hosting |
-| Company profile | `/layanan/company-profile/` | checklist persiapan, PDF atau website, halaman proyek |
-| Kontraktor dan teknik | `/layanan/company-profile/` | website kontraktor, workshop fabrikasi |
+| Company profile | `/jasa-website-company-profile/` | checklist persiapan, PDF atau website, halaman proyek |
+| Kontraktor dan teknik | `/jasa-website-company-profile/`, `/layanan/company-profile/` (detail niche) | website kontraktor, workshop fabrikasi |
 | Katalog supplier | `/layanan/katalog-dashboard/` | kapan perlu dashboard, deskripsi produk teknis |
 | Profil bisnis/UMKM | `/layanan/profil-bisnis/` | website UMKM 3 halaman |
 | Landing page dan lead | `/layanan/landing-page/` | formulir permintaan penawaran |
