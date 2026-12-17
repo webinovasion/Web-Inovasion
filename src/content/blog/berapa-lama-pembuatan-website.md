@@ -77,7 +77,7 @@ Tautan dicek, formulir diuji, tampilan di HP diperiksa, lalu website dipasang di
 - Integrasi pihak ketiga, misalnya pembayaran atau alat marketing.
 - Konten yang perlu ditulis dari nol.
 
-Paket dan lingkup masing-masing layanan bisa dilihat di [halaman layanan Company Profile](/layanan/company-profile/) atau [Katalog dengan Dashboard](/layanan/katalog-dashboard/). Perbandingan biaya ada di [halaman harga](/#harga).
+Paket dan lingkup masing-masing layanan bisa dilihat di [halaman jasa website company profile](/jasa-website-company-profile/) atau [Katalog dengan Dashboard](/layanan/katalog-dashboard/). Perbandingan biaya ada di [halaman harga](/#harga).
 
 ## Setelah tayang
 

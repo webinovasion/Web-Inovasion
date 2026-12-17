@@ -60,4 +60,4 @@ Proyek terakhir yang berumur bertahun-tahun memberi kesan bisnis yang berhenti. 
 
 Mulailah dengan menulis tiga proyek terbaik memakai format di atas, lalu cek apakah ada informasi yang masih kosong. Hal-hal lain yang dicari calon klien di website kontraktor dibahas di [isi website kontraktor yang dipercaya calon klien](/blog/website-kontraktor-yang-dipercaya-calon-klien/).
 
-Paket Company Profile saya mencakup galeri proyek dan formulir permintaan penawaran. Rinciannya ada di [halaman harga](/#harga), dan contoh hasilnya bisa dilihat di [Berlian Teknik Nusantara](https://berlianteknus.co.id). Untuk membahas kebutuhan Anda, [konsultasi lewat WhatsApp](/#contact).
+Layanan [jasa website company profile](/jasa-website-company-profile/) saya mencakup galeri proyek dan formulir permintaan penawaran. Rincian harga ada di [halaman harga](/#harga), dan contoh hasilnya bisa dilihat di [Berlian Teknik Nusantara](https://berlianteknus.co.id). Untuk membahas kebutuhan Anda, [konsultasi lewat WhatsApp](/#contact).

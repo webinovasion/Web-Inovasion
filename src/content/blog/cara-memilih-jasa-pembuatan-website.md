@@ -103,4 +103,4 @@ Cek juga:
 
 Membandingkan dua atau tiga penawaran dengan pertanyaan yang sama jauh lebih adil daripada membandingkan angka di brosur.
 
-Jika Anda ingin melihat bagaimana paket dan lingkup disusun, buka [halaman harga](/#harga) atau salah satu [layanan](/layanan/company-profile/). Untuk konteks Bekasi, ada juga [jasa pembuatan website Bekasi](/jasa-pembuatan-website-bekasi/). Kebutuhan Anda bisa didiskusikan lewat [halaman kontak](/#contact).
+Jika Anda ingin melihat bagaimana paket dan lingkup disusun, buka [halaman harga](/#harga) atau [halaman jasa website company profile](/jasa-website-company-profile/). Untuk konteks Bekasi, ada juga [jasa pembuatan website Bekasi](/jasa-pembuatan-website-bekasi/). Kebutuhan Anda bisa didiskusikan lewat [halaman kontak](/#contact).

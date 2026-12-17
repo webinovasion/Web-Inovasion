@@ -52,4 +52,4 @@ Beberapa hal yang membuat PDF lebih mudah dipakai:
 
 Kalau saat ini hanya ada PDF, mulai dengan memindahkan isi intinya ke website: bidang usaha, layanan, daftar proyek, dan kontak. Anda bisa melihat contoh strukturnya di [Berlian Teknik Nusantara](https://berlianteknus.co.id). Untuk bahan apa saja yang perlu dikumpulkan, baca [isi website kontraktor yang dipercaya calon klien](/blog/website-kontraktor-yang-dipercaya-calon-klien/).
 
-Kalau ingin membahas kebutuhan Anda, lihat [paket Company Profile](/#harga) atau [konsultasi lewat WhatsApp](/#contact).
+Kalau ingin membahas kebutuhan Anda, lihat [jasa pembuatan website company profile](/jasa-website-company-profile/) dan [halaman harga](/#harga), atau langsung [konsultasi lewat WhatsApp](/#contact).

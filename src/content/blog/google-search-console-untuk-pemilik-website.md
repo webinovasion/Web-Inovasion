@@ -116,4 +116,4 @@ Untuk website perusahaan yang baru tayang, urutannya:
 4. Tunggu 1-2 minggu, lalu lihat laporan Performa.
 5. Cek error di laporan Pages.
 
-Jika domain dan hosting belum beres, mulai dari [6 pertanyaan sebelum memesan website](/blog/pertanyaan-sebelum-pesan-website-domain-hosting/). Untuk hal yang perlu dicek sebelum tayang, ada [checklist 12 poin](/blog/checklist-sebelum-website-tayang/). Dan jika Anda ingin struktur SEO dasar dipasang dari awal, lihat [layanan website](/layanan/company-profile/) atau diskusikan kebutuhan lewat [halaman kontak](/#contact).
+Jika domain dan hosting belum beres, mulai dari [6 pertanyaan sebelum memesan website](/blog/pertanyaan-sebelum-pesan-website-domain-hosting/). Untuk hal yang perlu dicek sebelum tayang, ada [checklist 12 poin](/blog/checklist-sebelum-website-tayang/). Dan jika Anda ingin struktur SEO dasar dipasang dari awal, lihat [jasa website company profile](/jasa-website-company-profile/) atau diskusikan kebutuhan lewat [halaman kontak](/#contact).

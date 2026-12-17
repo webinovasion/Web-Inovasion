@@ -116,4 +116,4 @@ Website membantu verifikasi awal: calon klien bisa melihat pengalaman, legalitas
 **Berapa lama membuat website kontraktor?**
 Estimasi mulai 7 hari kerja setelah materi lengkap dan lingkup disepakati. Durasi bergantung pada jumlah halaman, fitur, dan kecepatan persetujuan revisi.
 
-Contoh hasil akhirnya bisa dilihat di [Berlian Teknik Nusantara](https://berlianteknus.co.id). Kalau ingin menyiapkan bahannya terlebih dulu, baca [checklist persiapan website company profile](/blog/checklist-persiapan-website-company-profile-untuk-perusahaan-teknik-dan-kontraktor/). Untuk membahas kebutuhan perusahaan Anda, lihat [paket Company Profile](/#harga) atau [konsultasi lewat WhatsApp](/#contact).
+Contoh hasil akhirnya bisa dilihat di [Berlian Teknik Nusantara](https://berlianteknus.co.id). Kalau ingin menyiapkan bahannya terlebih dulu, baca [checklist persiapan website company profile](/blog/checklist-persiapan-website-company-profile-untuk-perusahaan-teknik-dan-kontraktor/). Untuk membahas kebutuhan perusahaan Anda, lihat [harga jasa website company profile](/jasa-website-company-profile/) atau [konsultasi lewat WhatsApp](/#contact).
