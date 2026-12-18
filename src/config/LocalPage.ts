@@ -54,7 +54,7 @@ export const localPages = {
       "Jasa Pembuatan Website Bekasi | Web Inovasion",
 
     description:
-      "Jasa website untuk perusahaan teknik, industri, kontraktor, dan supplier di Kota serta Kabupaten Bekasi. UMKM juga dapat memilih layanan Profil Bisnis.",
+      "Jasa pembuatan website di Bekasi untuk perusahaan teknik, kontraktor, supplier, dan UMKM. Company profile, katalog, dan landing page. Konsultasi via WhatsApp.",
 
     badge:
       "Kota dan Kabupaten Bekasi",

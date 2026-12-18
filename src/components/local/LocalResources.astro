@@ -1,0 +1,57 @@
+---
+const resources = [
+  {
+    title: 'Berapa biaya website perusahaan di Bekasi?',
+    description:
+      'Rincian paket, biaya tahun pertama, dan perpanjangan tahun berikutnya untuk perusahaan teknik, kontraktor, dan supplier.',
+    href: '/blog/berapa-biaya-website-perusahaan-bekasi/',
+    label: 'Baca rincian biaya',
+  },
+  {
+    title: 'Google Business Profile dan website',
+    description:
+      'Cara menyelaraskan nama, alamat, nomor telepon, dan tautan website agar profil Google dan situs saling mendukung.',
+    href: '/blog/website-dan-google-business-profile/',
+    label: 'Baca panduan GBP',
+  },
+  {
+    title: 'Jasa website company profile',
+    description:
+      'Halaman layanan untuk perusahaan teknik dan kontraktor: isi halaman, perbandingan dengan PDF, dan alur pengerjaan.',
+    href: '/jasa-website-company-profile/',
+    label: 'Lihat halaman layanan',
+  },
+];
+---
+
+<section class="bg-surface-base py-20 lg:py-28" aria-labelledby="local-resources-heading">
+  <div class="container-custom">
+    <div class="max-w-3xl">
+      <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">Bacaan pendukung</p>
+      <h2 id="local-resources-heading" class="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-ink-primary lg:text-4xl">
+        Panduan sebelum memesan website
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-ink-secondary">
+        Tiga bacaan yang membantu Anda menyiapkan anggaran, menyelaraskan profil Google, dan memahami lingkup website company profile.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-5 md:grid-cols-3">
+      {
+        resources.map((item) => (
+          <article class="flex flex-col rounded-2xl border border-surface-border bg-white p-6">
+            <h3 class="text-lg font-bold leading-snug text-ink-primary">{item.title}</h3>
+            <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-secondary">{item.description}</p>
+            <a href={item.href} class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand transition hover:gap-3">
+              {item.label} <span aria-hidden="true">→</span>
+            </a>
+          </article>
+        ))
+      }
+    </div>
+
+    <p class="mt-8 text-sm font-semibold">
+      <a href="/blog/" class="text-brand underline underline-offset-4">Lihat semua artikel</a>
+    </p>
+  </div>
+</section>

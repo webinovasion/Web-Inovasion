@@ -11,6 +11,7 @@ import LocalContext from '../components/local/LocalContext.astro';
 import LocalComparison from '../components/local/LocalComparison.astro';
 import LocalCost from '../components/local/LocalCost.astro';
 import LocalWork from '../components/local/LocalWork.astro';
+import LocalResources from '../components/local/LocalResources.astro';
 import CoverageArea from '../components/local/CoverageArea.astro';
 import AuthorLocal from '../components/local/AuthorLocal.astro';
 import Services from '../components/ServiceCard.astro';
@@ -21,8 +22,10 @@ import CTA from '../components/CTA.astro';
 import Contact from '../components/Contact.astro';
 
 import { localPages } from '../config/LocalPage';
+import { siteData } from '../data/site';
 
 const page = localPages.bekasi;
+const [profilePackage, companyPackage, catalogPackage] = siteData.packages;
 
 const breadcrumbs = [
   { name: 'Beranda', href: '/' },
@@ -49,6 +52,14 @@ const localFaqs = [
   {
     q: 'Bagaimana komunikasi selama pengerjaan?',
     a: 'Komunikasi dilakukan melalui WhatsApp atau kanal yang disepakati. Setiap tahap—diskusi, materi, desain, pengembangan, revisi, dan peluncuran—dikonfirmasi sebelum lanjut ke tahap berikutnya.',
+  },
+  {
+    q: 'Berapa biaya jasa pembuatan website di Bekasi?',
+    a: `Paket ${profilePackage.name} ${profilePackage.price}, ${companyPackage.name} ${companyPackage.price}, dan ${catalogPackage.name} ${catalogPackage.price}. Domain dan shared hosting tahun pertama termasuk; rincian biaya dan perpanjangan ada di halaman harga.`,
+  },
+  {
+    q: 'Apakah bisa membuat website company profile untuk perusahaan teknik?',
+    a: 'Bisa. Website company profile dapat memuat layanan, kapabilitas, proyek, legalitas, dan formulir permintaan penawaran. Lingkup dan contoh halamannya dijelaskan pada halaman jasa website company profile.',
   },
 ];
 ---
@@ -90,6 +101,8 @@ const localFaqs = [
     <CoverageArea page={page} />
 
     <LocalWork />
+
+    <LocalResources />
 
     <AuthorLocal />
 

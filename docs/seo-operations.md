@@ -7,7 +7,7 @@ Dokumen kerja untuk menjaga website tetap terindeks, konten tetap relevan, dan h
 - [ ] Google Search Console: properti domain `webinovasion.com`, kirim `sitemap-index.xml`.
 - [ ] Bing Webmaster Tools: daftarkan domain, kirim sitemap yang sama.
 - [ ] Google Analytics 4 dan Vercel Speed Insights: pastikan event `whatsapp_click` dan `contact_form_submit` tercatat.
-- [ ] Google Business Profile: kategori utama, alamat, nomor WhatsApp, jam kerja, foto, dan tautan website.
+- [ ] Google Business Profile: kategori utama, alamat, nomor WhatsApp, jam kerja, foto, dan tautan website. Langkah lengkap: [checklist Google Business Profile](google-business-profile-checklist.md).
 - [ ] Samakan nama, alamat, dan telepon (NAP) di website, GBP, Instagram, LinkedIn, dan direktori yang dipakai.
 - [ ] Isi `.env` dari `.env.example` jika verifikasi memakai meta tag:
   - `PUBLIC_GOOGLE_SITE_VERIFICATION`
