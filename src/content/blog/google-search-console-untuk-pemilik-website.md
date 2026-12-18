@@ -2,6 +2,7 @@
 title: 'Google Search Console untuk Pemilik Website: Mulai dari Mana'
 description: 'Cara memakai Google Search Console untuk memastikan website terindeks, mengirim sitemap, melihat kata kunci, dan menemukan error tanpa istilah teknis.'
 pubDate: 2026-12-09
+cover: '/assets/images/blog/google-search-console-untuk-pemilik-website.png'
 author: Rayhan Nurahman
 category: Panduan
 tags:

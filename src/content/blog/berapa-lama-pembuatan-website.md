@@ -3,6 +3,7 @@ title: 'Berapa Lama Pembuatan Website? Tahapan dan Faktor yang Memengaruhi'
 description: 'Estimasi waktu pembuatan website company profile: tahap diskusi, materi, desain, pengembangan, revisi, dan tayang, plus hal yang sering membuat proyek mundur.'
 seoTitle: 'Berapa Lama Pembuatan Website? Tahapan dan Faktornya'
 pubDate: 2026-12-09
+cover: '/assets/images/blog/berapa-lama-pembuatan-website.png'
 author: Rayhan Nurahman
 category: Panduan
 tags:

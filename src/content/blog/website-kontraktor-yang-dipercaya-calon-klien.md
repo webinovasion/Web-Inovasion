@@ -3,6 +3,7 @@ title: 'Isi Website Kontraktor yang Dipercaya Calon Klien'
 description: 'Elemen yang perlu ada di website kontraktor: legalitas, daftar proyek, foto asli, dan cara jelas untuk meminta penawaran. Panduan untuk pemilik perusahaan.'
 pubDate: 2026-11-29
 updatedDate: 2026-12-13
+cover: '/assets/images/blog/website-kontraktor-yang-dipercaya-calon-klien.png'
 author: Rayhan Nurahman
 category: Panduan
 tags:

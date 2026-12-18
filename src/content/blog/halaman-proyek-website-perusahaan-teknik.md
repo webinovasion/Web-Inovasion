@@ -2,6 +2,8 @@
 title: 'Cara Menulis Halaman Proyek untuk Website Perusahaan Teknik'
 description: 'Daftar proyek adalah bukti terkuat di website perusahaan teknik. Ini informasi yang perlu ada, contoh penulisan, dan cara menangani data rahasia.'
 pubDate: 2026-12-01
+updatedDate: 2026-12-17
+cover: '/assets/images/blog/halaman-proyek-website-perusahaan-teknik.png'
 author: Rayhan Nurahman
 category: Panduan
 tags:
@@ -34,6 +36,22 @@ Berikut contoh ilustrasi. Ganti dengan data proyek Anda sendiri.
 
 Versi kedua menjawab pertanyaan yang akan diajukan calon klien: apa yang dikerjakan, di mana, kapan, dan sejauh mana tanggung jawabnya. Versi pertama tidak menjawab satu pun.
 
+## Halaman daftar dan halaman detail
+
+Kalau proyek Anda banyak, pisahkan antara halaman daftar dan halaman detail. Halaman daftar menampilkan garis besar semua proyek dalam bentuk kartu atau tabel, sedangkan halaman detail menjelaskan satu proyek dengan lengkap: latar belakang, lingkup, foto, dan hasil.
+
+Untuk perusahaan dengan proyek di bawah sepuluh, satu halaman proyek yang rapi sering sudah cukup. Jika jenis pekerjaan Anda beragam, kelompokkan berdasarkan kategori seperti instalasi, fabrikasi, atau pemeliharaan agar calon klien cepat menemukan yang relevan.
+
+## Contoh tabel ringkasan proyek
+
+| Proyek | Lokasi | Tahun | Lingkup utama | Durasi |
+| --- | --- | --- | --- | --- |
+| Instalasi perpipaan | Cikarang | 2025 | Pengadaan, fabrikasi, pemasangan, uji tekanan | 6 minggu |
+| Fabrikasi tangki | [isi] | [isi] | [isi] | [isi] |
+| Pemeliharaan mesin | [isi] | [isi] | [isi] | [isi] |
+
+Tabel seperti ini bagus untuk ringkasan, tetapi jangan menggantikan penjelasan. Calon klien tetap ingin membaca cerita singkat tentang apa yang membuat proyek itu menantang dan bagaimana Anda menanganinya.
+
 ## Kalau nama klien tidak boleh disebut
 
 Ini sangat umum di proyek industri. Pilihannya:
@@ -44,6 +62,14 @@ Ini sangat umum di proyek industri. Pilihannya:
 
 Jangan mengarang atau melebih-lebihkan. Calon klien industri sering mengecek referensi, dan satu klaim yang tidak bisa dibuktikan merusak kepercayaan pada semua yang lain.
 
+## Cara meminta izin ke klien
+
+Izin lebih mudah didapat kalau permintaannya jelas dan tidak memberatkan. Contoh pesan yang bisa Anda sesuaikan:
+
+> "Kami sedang memperbarui daftar proyek di website. Bolehkah kami menampilkan nama perusahaan Bapak/Ibu sebagai klien, atau cukup jenis proyek dan lokasinya saja? Kami juga ingin menampilkan satu atau dua foto hasil pekerjaan; jika ada bagian yang tidak boleh terlihat, mohon kami diberi tahu."
+
+Beri pilihan yang mudah dijawab. Kalau klien tidak membalas, gunakan versi tanpa nama dan tanpa foto yang sensitif.
+
 ## Foto
 
 Foto dari lokasi, tim yang bekerja, dan hasil akhir lebih berharga daripada foto yang rapi tapi umum. Pastikan Anda punya izin dari pemilik proyek, dan pastikan foto tidak menampilkan hal yang bersifat sensitif. Resolusi cukup untuk dilihat jelas di HP, tapi ukuran file dijaga agar halaman tetap cepat dibuka.
@@ -52,9 +78,25 @@ Foto dari lokasi, tim yang bekerja, dan hasil akhir lebih berharga daripada foto
 
 Tiga sampai lima proyek yang ditulis lengkap lebih meyakinkan daripada dua puluh proyek hanya berupa nama. Kalau jumlahnya sudah banyak, kelompokkan berdasarkan jenis pekerjaan, dan tampilkan yang paling relevan dengan klien yang ingin Anda tarik di bagian atas.
 
+Proyek terbaru sebaiknya muncul lebih dulu, karena menunjukkan perusahaan masih aktif. Proyek lama tetap bisa disimpan di arsip dan dihubungkan dari halaman kategori.
+
+## URL dan judul halaman proyek
+
+Kalau proyek ditulis sebagai halaman terpisah, gunakan alamat yang deskriptif dan pendek, misalnya `/proyek/instalasi-perpipaan-cikarang/`. Judul halaman cukup menyebut jenis proyek dan lokasinya, lalu pada meta description sebutkan lingkup singkat. Hindari alamat yang hanya berupa nomor tanpa kata kunci, karena sulit dibaca maupun dibagikan.
+
 ## Perbarui secara berkala
 
 Proyek terakhir yang berumur bertahun-tahun memberi kesan bisnis yang berhenti. Tambahkan proyek baru setelah selesai, selagi datanya masih segar. Kalau website Anda memakai dashboard, ini bisa dikerjakan sendiri tanpa menunggu developer.
+
+## Pertanyaan yang sering muncul
+
+**Apakah perlu menampilkan nilai proyek?**
+
+Umumnya tidak. Nilai proyek sering bersifat rahasia bagi klien. Fokuskan pada lingkup dan hasil, kecuali klien memberi izin dan Anda menilai angkanya relevan.
+
+**Bagaimana jika proyeknya belum banyak?**
+
+Mulailah dari tiga proyek terbaik yang datanya paling lengkap. Satu halaman proyek yang rapi lebih baik daripada halaman kosong atau diisi proyek yang tidak bisa diverifikasi.
 
 ## Langkah berikutnya
 

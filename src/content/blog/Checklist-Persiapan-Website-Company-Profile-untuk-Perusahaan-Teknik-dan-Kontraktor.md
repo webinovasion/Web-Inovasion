@@ -4,6 +4,7 @@ description: 'Daftar informasi, legalitas, dan materi proyek yang perlu disiapka
 seoTitle: 'Checklist Website Company Profile Teknik dan Kontraktor'
 pubDate: 2026-11-29
 updatedDate: 2026-12-13
+cover: '/assets/images/blog/Checklist-Persiapan-Website-Company-Profile-untuk-Perusahaan-Teknik-dan-Kontraktor.png'
 author: Rayhan Nurahman
 category: Panduan
 tags:

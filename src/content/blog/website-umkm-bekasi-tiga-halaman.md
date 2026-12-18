@@ -3,6 +3,7 @@ title: 'Website untuk UMKM di Bekasi: Apakah 3 Halaman Cukup?'
 description: 'Panduan UMKM di Bekasi menentukan isi website pertama: halaman yang wajib ada, kapan 3 halaman sudah cukup, dan kapan website belum menjadi prioritas.'
 pubDate: 2026-12-01
 updatedDate: 2026-12-13
+cover: '/assets/images/blog/website-umkm-bekasi-tiga-halaman.png'
 author: Rayhan Nurahman
 category: Panduan
 tags:

@@ -3,6 +3,7 @@ title: 'Biaya Website Perusahaan di Bekasi: Rincian dan Penentunya'
 description: 'Berapa biaya website perusahaan di Bekasi? Rincian paket Rp2,5 juta sampai Rp8,5 juta, penentu harga, dan biaya tahun kedua yang sering terlewat.'
 pubDate: 2026-12-01
 updatedDate: 2026-12-13
+cover: '/assets/images/blog/berapa-biaya-website-perusahaan-bekasi.png'
 author: Rayhan Nurahman
 category: Panduan
 tags:

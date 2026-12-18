@@ -42,6 +42,8 @@ const dateModified = (post.data.updatedDate ?? post.data.pubDate).toISOString();
 const readingTime = getReadingTime(post);
 const wordCount = getWordCount(post);
 const cluster = blogClusters[post.id];
+const cover = post.data.cover;
+const coverAlt = cover ? `Ilustrasi artikel ${post.data.title}` : undefined;
 const article = {
   headline: post.data.title,
   description,
@@ -50,12 +52,13 @@ const article = {
   authorName: post.data.author,
   section: post.data.category,
   tags: post.data.tags,
+  ...(cover ? { image: cover } : {}),
   wordCount,
   timeRequired: `PT${readingTime}M`,
 };
 ---
 
-<BaseLayout title={title} description={description} canonical={`/blog/${post.id}/`} pageType="article" article={article} breadcrumbs={breadcrumbs.map(({ name, href }) => ({ name, url: href }))}>
+<BaseLayout title={title} description={description} canonical={`/blog/${post.id}/`} ogImage={cover} ogImageAlt={coverAlt} pageType="article" article={article} breadcrumbs={breadcrumbs.map(({ name, href }) => ({ name, url: href }))}>
   <Header />
   <div id="reading-progress" class="fixed left-0 top-0 z-[60] h-0.5 w-0 bg-brand-light" aria-hidden="true"></div>
   <main id="main-content" tabindex="-1">
@@ -84,7 +87,7 @@ const article = {
             <span id="share-label">Bagikan</span>
           </button>
         </div>
-        {post.data.cover && <img src={post.data.cover} alt={`Ilustrasi untuk ${post.data.title}`} fetchpriority="high" class="mt-8 aspect-[16/8] w-full rounded-2xl object-cover" />}
+        {cover && <img src={cover} alt={coverAlt} width="1200" height="630" fetchpriority="high" class="mt-8 aspect-[1200/630] w-full rounded-2xl object-cover" />}
       </header>
 
       <div class="mx-auto mt-10 grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-16">

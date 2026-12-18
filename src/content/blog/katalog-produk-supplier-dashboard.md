@@ -3,6 +3,7 @@ title: 'Website Katalog untuk Supplier: Kapan Perlu Dashboard Sendiri?'
 description: 'Panduan supplier dan distributor memilih antara katalog statis dan katalog dengan dashboard admin, berdasarkan jumlah produk dan seberapa sering data berubah.'
 pubDate: 2026-11-29
 updatedDate: 2026-12-13
+cover: '/assets/images/blog/katalog-produk-supplier-dashboard.png'
 author: Rayhan Nurahman
 category: Panduan
 tags:

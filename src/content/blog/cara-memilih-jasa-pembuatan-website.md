@@ -2,6 +2,7 @@
 title: 'Cara Memilih Jasa Pembuatan Website: 8 Hal yang Perlu Dicek'
 description: 'Panduan membandingkan jasa pembuatan website: lingkup tertulis, biaya tahun pertama dan kedua, kepemilikan domain, portofolio, dan pertanyaan sebelum membayar.'
 pubDate: 2026-12-09
+cover: '/assets/images/blog/cara-memilih-jasa-pembuatan-website.png'
 author: Rayhan Nurahman
 category: Panduan
 tags:

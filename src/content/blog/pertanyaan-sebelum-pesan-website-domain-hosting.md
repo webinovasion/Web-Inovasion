@@ -3,6 +3,7 @@ title: 'Domain dan Hosting: 6 Pertanyaan Sebelum Memesan Website'
 description: 'Domain atas nama siapa, siapa yang memegang hosting, dan berapa biaya perpanjangan? Pertanyaan yang perlu dijawab jelas sebelum Anda membayar pembuatan website.'
 pubDate: 2026-11-29
 updatedDate: 2026-12-13
+cover: '/assets/images/blog/pertanyaan-sebelum-pesan-website-domain-hosting.png'
 author: Rayhan Nurahman
 category: Panduan
 tags:
