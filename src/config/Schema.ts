@@ -78,7 +78,12 @@ export function createSchema({
       image: fullImage,
       founder: { "@id": personId },
       contactPoint,
-      sameAs: [siteData.social.instagram, siteData.social.linkedin, siteData.social.website],
+      sameAs: [
+        siteData.social.instagram,
+        siteData.social.linkedin,
+        siteData.social.website,
+        siteData.social.googleBusiness,
+      ],
     },
     {
       "@type": "Person",
@@ -110,7 +115,12 @@ export function createSchema({
       areaServed: servedAreas.map((name) => ({ "@type": "Place", name })),
       founder: { "@id": personId },
       contactPoint,
-      sameAs: [siteData.social.instagram, siteData.social.linkedin, siteData.social.website],
+      sameAs: [
+        siteData.social.instagram,
+        siteData.social.linkedin,
+        siteData.social.website,
+        siteData.social.googleBusiness,
+      ],
     },
     {
       "@type": "WebSite",

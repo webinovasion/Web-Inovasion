@@ -13,6 +13,7 @@ Gunakan data yang sama persis di website, GBP, media sosial, dan dokumen bisnis.
 | Email | websiteinovasion@gmail.com |
 | Website | https://webinovasion.com/ |
 | Halaman untuk tautan GBP | https://webinovasion.com/jasa-pembuatan-website-bekasi/ |
+| Profil GBP live | https://maps.google.com/?cid=2763443149180162118 |
 | Lokasi basis | Babelan, Kabupaten Bekasi, Jawa Barat 17610 |
 | Area layanan | Kota Bekasi dan Kabupaten Bekasi |
 
@@ -21,6 +22,35 @@ Catatan penting:
 - Jangan menambahkan kata kunci ke nama bisnis. Nama harus sama dengan nama yang dipakai sehari-hari.
 - Jika alamat rumah tidak menerima kunjungan pelanggan, pilih **area layanan** dan sembunyikan alamat. Jangan mencantumkan alamat yang bukan lokasi bisnis sebenarnya.
 - Jangan membuat profil kedua untuk bisnis yang sama.
+
+## Status profil live (audit 18 Desember 2026)
+
+Link yang dibagikan (`https://share.google/79puAwgqxqsvbilCY`) mengarah ke profil **Web Inovasion - Jasa Pembuatan Website Bekasi** (CID `2763443149180162118`). Ringkasan kondisi dan tindak lanjut:
+
+| Item | Kondisi saat ini | Tindakan |
+| --- | --- | --- |
+| Nama | "Web Inovasion - Jasa Pembuatan Website Bekasi" | **Prioritas 1:** ubah menjadi **Web Inovasion** saja, sama dengan nama di website. Pedoman Google melarang kata kunci di nama bisnis; risiko peninjauan atau penangguhan profil. Kata kunci sudah terwakili lewat kategori, layanan, deskripsi, ulasan, dan halaman tujuan. |
+| Kategori utama | Perancang Situs Web | Pertahankan. Tambah kategori sekunder hanya jika layanannya nyata dikerjakan dan tersedia di daftar GBP. |
+| Alamat publik | Jl. Sunan Bonang III No.63 Blok H5, RT./11/RW./35, Bahagia, Kec. Babelan, Kabupaten Bekasi, Jawa Barat 17610 | Website hanya mencantumkan "Babelan, Kabupaten Bekasi". Pilih salah satu: **(a)** jika ini tempat tinggal dan tidak menerima kunjungan, jadikan area layanan lalu sembunyikan alamat; atau **(b)** jika ini kantor yang memang menerima kunjungan, samakan alamat lengkap di footer, halaman kontak, dan schema website. Jangan ubah nama dan alamat bersamaan. |
+| Area layanan | Cek di dashboard: pastikan Kota dan Kabupaten Bekasi | Jangan menambah wilayah yang belum dilayani. |
+| Telepon | 0858-8158-2774 | Cocok dengan website (+62 858-8158-2774). Tidak perlu diubah, termasuk format penulisan di semua saluran. |
+| Jam buka | 07.00–17.00 setiap hari (Senin–Minggu) | Cocokkan dengan kenyataan. Jika ada hari libur atau Minggu tutup, perbaiki agar tidak mengecewakan calon klien. |
+| Website | `webinovasion.com` | Ganti ke halaman Bekasi dengan UTM (bagian 9) agar kunjungan dari profil bisa diukur di GA4. |
+| Foto | 5 foto. Cover adalah foto stok grup di meja kerja yang diunggah akun "akun jual" (Jun 2026) | **Prioritas 2:** ganti cover dengan foto asli (Rayhan atau meja kerja nyata). Foto grafis promo boleh dipertahankan, tetapi jangan dijadikan cover. Tambah foto asli lain sesuai bagian 4. |
+| Ulasan | 4,9 dari 22 ulasan; 3 teratas tertulis 5 bulan lalu | Aset yang bagus. Balas semua ulasan yang belum dibalas. Hanya minta ulasan dari klien nyata, tanpa imbalan, dan jangan menambah ulasan dari orang yang tidak pernah memakai jasa. |
+| Deskripsi, layanan, Q&A, posting | Tidak terlihat di tampilan publik tanpa login | Cek di `business.google.com`; lengkapi dengan teks di bagian 2, 3, 5, dan 6. |
+
+Urutan pengerjaan di dashboard:
+
+- [ ] Pastikan akun sudah menjadi pemilik/pengelola profil di `business.google.com`.
+- [ ] Ubah nama menjadi `Web Inovasion` (jangan sekaligus mengubah alamat).
+- [ ] Tentukan opsi alamat (sembunyikan → area layanan, atau tampilkan alamat lengkap di website). Perubahan alamat/area layanan bisa memicu verifikasi ulang.
+- [ ] Ganti foto cover dengan foto asli, lalu unggah 6–8 foto asli.
+- [ ] Pasang tautan halaman Bekasi dengan UTM.
+- [ ] Periksa jam buka dan area layanan.
+- [ ] Isi deskripsi, layanan, Q&A, dan balas semua ulasan.
+- [ ] Setelah perubahan live, minta pengindeksan ulang `/jasa-pembuatan-website-bekasi/` di Search Console (cuplikan SERP saat ini masih memakai meta description lama).
+- [ ] Catat tautan "minta ulasan" dari dashboard untuk dikirim ke klien yang sudah selesai proyeknya.
 
 ## 1. Setup awal (sekali)
 

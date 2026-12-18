@@ -20,6 +20,7 @@ export const siteData = {
     linkedin: "https://www.linkedin.com/in/rayhan-nurahman-1b29a2300/",
     website: "https://rayhannurahman.my.id",
     github: "https://github.com/Bakhri21",
+    googleBusiness: "https://maps.google.com/?cid=2763443149180162118",
   },
   logo: "/assets/images/logo/logo.png",
   logoMark: "/assets/images/logo/logo_web_inovasion.webp",
