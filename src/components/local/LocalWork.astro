@@ -3,6 +3,14 @@ import { Image } from 'astro:assets';
 
 import projects from '../../data/projects';
 
+interface Props {
+  intro?: string;
+}
+
+const {
+  intro = 'Dua proyek company profile yang menampilkan layanan, proyek, dan jalur kontak. Struktur serupa dapat disesuaikan dengan kebutuhan bisnis Anda.',
+} = Astro.props;
+
 const featured = projects.slice(0, 2);
 ---
 
@@ -15,8 +23,7 @@ const featured = projects.slice(0, 2);
           Website yang sudah tayang
         </h2>
         <p class="mt-4 text-base leading-relaxed text-ink-secondary">
-          Dua proyek company profile yang menampilkan layanan, proyek, dan jalur kontak. Struktur
-          serupa dapat disesuaikan dengan kebutuhan bisnis Anda.
+          {intro}
         </p>
       </div>
       <a href="/proyek/" class="text-sm font-bold text-brand transition hover:text-brand-hover">Semua proyek →</a>

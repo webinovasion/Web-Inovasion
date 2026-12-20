@@ -12,6 +12,7 @@ interface Props {
   description?: string;
   items?: FAQItem[];
   extraItems?: FAQItem[];
+  waMessage?: string;
 }
 
 const {
@@ -20,6 +21,7 @@ const {
   description = 'Informasi paket, waktu pengerjaan, revisi, dan fitur yang sering ditanyakan sebelum proyek dimulai.',
   items,
   extraItems = [],
+  waMessage = 'Halo Web Inovasion, saya ingin bertanya seputar layanan website.',
 } = Astro.props;
 
 const [profilePackage, companyPackage, catalogPackage] = siteData.packages;
@@ -101,7 +103,7 @@ const faqSchema = {
             Masih punya pertanyaan tentang layanan atau kebutuhan website bisnis Anda?
           </p>
           <a
-            href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('Halo Web Inovasion, saya ingin bertanya seputar layanan website.')}`}
+            href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waMessage)}`}
             target="_blank"
             rel="noopener noreferrer"
             data-wa-location="faq"

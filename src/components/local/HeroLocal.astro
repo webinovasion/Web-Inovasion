@@ -115,7 +115,7 @@ const icons = {
               class="whitespace-nowrap rounded-full bg-brand-light/10
                          px-2.5 py-1 text-[11px] font-bold text-brand-light"
             >
-              Bekasi
+              {page.regionBadge ?? 'Bekasi'}
             </span>
           </div>
 
@@ -164,7 +164,7 @@ const icons = {
               set:html={icons.pin}
             />
             <p class="text-[12.5px] leading-relaxed text-brand-light">
-              Diskusi dan koordinasi proyek dapat dilakukan secara online.
+              {page.hero.note ?? 'Diskusi dan koordinasi proyek dapat dilakukan secara online.'}
             </p>
           </div>
         </div>

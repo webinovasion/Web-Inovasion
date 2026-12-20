@@ -1,5 +1,19 @@
 ---
-const scenarios = [
+interface Scenario {
+  title: string;
+  description: string;
+  href: string;
+  linkLabel: string;
+}
+
+interface Props {
+  heading?: string;
+  intro?: string;
+  scenarios?: readonly Scenario[];
+  bekasiNote?: string;
+}
+
+const defaultScenarios: readonly Scenario[] = [
   {
     title: 'Kontraktor dan supplier yang mengirim penawaran',
     description:
@@ -22,6 +36,13 @@ const scenarios = [
     linkLabel: 'Katalog dengan Dashboard',
   },
 ];
+
+const {
+  heading = 'Kapan bisnis di Bekasi membutuhkan website?',
+  intro = 'Bekasi punya campuran UMKM, kontraktor, supplier, dan kawasan industri. Kebutuhan websitenya berbeda, tetapi tujuannya sama: informasi yang jelas dan jalur kontak yang mudah.',
+  scenarios = defaultScenarios,
+  bekasiNote,
+} = Astro.props;
 ---
 
 <section class="bg-white py-20 lg:py-28" aria-labelledby="local-context-heading">
@@ -29,10 +50,10 @@ const scenarios = [
     <div class="max-w-3xl">
       <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">Konteks lokal</p>
       <h2 id="local-context-heading" class="mt-3 text-3xl font-extrabold tracking-tight text-ink-primary lg:text-4xl">
-        Kapan bisnis di Bekasi membutuhkan website?
+        {heading}
       </h2>
       <p class="mt-4 text-base leading-relaxed text-ink-secondary">
-        Bekasi punya campuran UMKM, kontraktor, supplier, dan kawasan industri. Kebutuhan websitenya berbeda, tetapi tujuannya sama: informasi yang jelas dan jalur kontak yang mudah.
+        {intro}
       </p>
     </div>
 
@@ -47,6 +68,16 @@ const scenarios = [
         </article>
       ))}
     </div>
+
+    {bekasiNote && (
+      <p class="mt-8 max-w-3xl text-sm leading-relaxed text-ink-secondary">
+        {bekasiNote}{' '}
+        <a
+          href="/jasa-pembuatan-website-bekasi/"
+          class="font-semibold text-brand underline underline-offset-4 transition hover:text-brand-hover"
+        >jasa pembuatan website Bekasi</a>.
+      </p>
+    )}
 
     <div class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
       <a href="/proyek/" class="text-brand underline underline-offset-4">Lihat contoh proyek</a>

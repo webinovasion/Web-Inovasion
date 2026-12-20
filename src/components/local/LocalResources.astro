@@ -1,5 +1,18 @@
 ---
-const resources = [
+interface Resource {
+  title: string;
+  description: string;
+  href: string;
+  label: string;
+}
+
+interface Props {
+  heading?: string;
+  description?: string;
+  resources?: readonly Resource[];
+}
+
+const defaultResources: readonly Resource[] = [
   {
     title: 'Berapa biaya website perusahaan di Bekasi?',
     description:
@@ -22,6 +35,12 @@ const resources = [
     label: 'Lihat halaman layanan',
   },
 ];
+
+const {
+  heading = 'Panduan sebelum memesan website',
+  description = 'Tiga bacaan yang membantu Anda menyiapkan anggaran, menyelaraskan profil Google, dan memahami lingkup website company profile.',
+  resources = defaultResources,
+} = Astro.props;
 ---
 
 <section class="bg-surface-base py-20 lg:py-28" aria-labelledby="local-resources-heading">
@@ -29,10 +48,10 @@ const resources = [
     <div class="max-w-3xl">
       <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">Bacaan pendukung</p>
       <h2 id="local-resources-heading" class="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-ink-primary lg:text-4xl">
-        Panduan sebelum memesan website
+        {heading}
       </h2>
       <p class="mt-4 text-base leading-relaxed text-ink-secondary">
-        Tiga bacaan yang membantu Anda menyiapkan anggaran, menyelaraskan profil Google, dan memahami lingkup website company profile.
+        {description}
       </p>
     </div>
 

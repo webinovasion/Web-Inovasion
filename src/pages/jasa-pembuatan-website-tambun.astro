@@ -1,0 +1,197 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+
+import HeroLocal from '../components/local/HeroLocal.astro';
+import BenefitsLocal from '../components/local/BenefitsLocal.astro';
+import LocalContext from '../components/local/LocalContext.astro';
+import LocalComparison from '../components/local/LocalComparison.astro';
+import LocalCost from '../components/local/LocalCost.astro';
+import LocalWork from '../components/local/LocalWork.astro';
+import LocalResources from '../components/local/LocalResources.astro';
+import CoverageArea from '../components/local/CoverageArea.astro';
+import AuthorLocal from '../components/local/AuthorLocal.astro';
+import Services from '../components/ServiceCard.astro';
+import Pricing from '../components/Pricing.astro';
+import Workflow from '../components/Workflow.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import Contact from '../components/Contact.astro';
+
+import { localPages } from '../config/LocalPage';
+import { siteData } from '../data/site';
+
+const page = localPages.tambun;
+const [profilePackage, companyPackage] = siteData.packages;
+
+const breadcrumbs = [
+  { name: 'Beranda', href: '/' },
+  { name: 'Jasa Pembuatan Website Tambun', href: `/${page.slug}/` },
+];
+
+const localFaqs = [
+  {
+    q: 'Apakah melayani pembuatan website untuk UMKM di Tambun Selatan dan Tambun Utara?',
+    a: 'Ya. Saya melayani UMKM, toko, distributor, dan perusahaan jasa di Tambun Selatan, Tambun Utara, serta wilayah sekitarnya, termasuk area Grand Wisata.',
+  },
+  {
+    q: 'Bisnis yang melayani kawasan MM2100 bisa memakai jasa ini?',
+    a: 'Bisa. Penyedia layanan, supplier, dan distributor yang melayani kebutuhan kawasan MM2100 dapat memakai Company Profile atau Katalog dengan Dashboard sesuai informasi yang perlu ditampilkan.',
+  },
+  {
+    q: 'Apa bedanya paket Profil Bisnis dan Company Profile untuk usaha di Tambun?',
+    a: `${profilePackage.name} ${profilePackage.price} untuk hingga 3 halaman, cocok untuk UMKM yang butuh profil, layanan atau produk, dan kontak. ${companyPackage.name} ${companyPackage.price} untuk hingga 6 halaman dengan ruang lebih untuk layanan, proyek, dan formulir permintaan penawaran.`,
+  },
+  {
+    q: 'Apakah alamat usaha bisa ditampilkan?',
+    a: 'Bisa. Alamat, area layanan, dan informasi kontak dapat ditampilkan sesuai data usaha Anda. Integrasi Google Maps dan WhatsApp dapat dibahas bila dibutuhkan; tidak ada jaminan peringkat di Google Maps.',
+  },
+  {
+    q: 'Berapa biaya jasa pembuatan website di Tambun?',
+    a: `Paket ${profilePackage.name} ${profilePackage.price}, ${companyPackage.name} ${companyPackage.price}, dan ${siteData.packages[2].name} ${siteData.packages[2].price}. Domain .com dan shared hosting tahun pertama termasuk; rincian paket dan perpanjangan tersedia di halaman harga.`,
+  },
+  {
+    q: 'Apakah bisa konsultasi tanpa bertemu langsung?',
+    a: 'Bisa. Konsultasi awal dan koordinasi proyek dapat dilakukan melalui WhatsApp atau online. Pertemuan tatap muka dapat didiskusikan sesuai kebutuhan dan jadwal.',
+  },
+  {
+    q: 'Apakah website bisa menampilkan daftar produk distributor?',
+    a: 'Bisa. Untuk daftar produk yang perlu dikelola sendiri, tersedia paket Katalog dengan Dashboard dengan satu jenis katalog dan satu jenis akun admin. Kolom katalog ditentukan sebelum pengerjaan.',
+  },
+];
+
+const contextScenarios = [
+  {
+    title: 'UMKM yang mulai menerima pesanan dari luar lingkungan sekitar',
+    description:
+      'Saat calon pelanggan baru menemukan usaha Anda, mereka mencari profil singkat dan kontak resmi. Website Profil Bisnis menjadi halaman pertama yang bisa dibagikan.',
+    href: '/layanan/profil-bisnis/',
+    linkLabel: 'Profil Bisnis',
+  },
+  {
+    title: 'Distributor yang melayani toko dan pelanggan sekitar Grand Wisata',
+    description:
+      'Daftar produk yang rapi beserta jalur pertanyaan membantu pelanggan memahami apa yang tersedia sebelum menghubungi tim penjualan.',
+    href: '/layanan/katalog-dashboard/',
+    linkLabel: 'Katalog dengan Dashboard',
+  },
+  {
+    title: 'Perusahaan jasa yang melayani kawasan MM2100',
+    description:
+      'Penyedia layanan perlu menjelaskan cakupan pekerjaan, pengalaman, dan kontak yang tepat. Company profile merangkum informasi itu untuk calon pelanggan korporat.',
+    href: '/layanan/company-profile/',
+    linkLabel: 'Company Profile',
+  },
+];
+
+const resources = [
+  {
+    title: 'Berapa lama pembuatan website?',
+    description:
+      'Tahapan pengerjaan dan hal-hal yang memengaruhi jadwal sebelum website tayang.',
+    href: '/blog/berapa-lama-pembuatan-website/',
+    label: 'Baca estimasi waktu',
+  },
+  {
+    title: 'Cara memilih jasa pembuatan website',
+    description:
+      'Pertanyaan yang perlu diajukan sebelum memilih penyedia dan menyepakati lingkup.',
+    href: '/blog/cara-memilih-jasa-pembuatan-website/',
+    label: 'Baca panduan memilih',
+  },
+  {
+    title: 'Website UMKM tiga halaman',
+    description:
+      'Gambaran isi website ringkas untuk usaha yang ingin tampil lebih rapi di pencarian dan WhatsApp.',
+    href: '/blog/website-umkm-bekasi-tiga-halaman/',
+    label: 'Baca panduan UMKM',
+  },
+];
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  canonical={`/${page.slug}/`}
+  pageType="local"
+  areaServed={['Tambun Selatan', 'Tambun Utara', 'Grand Wisata', 'MM2100', 'Kabupaten Bekasi']}
+  serviceName="Jasa Pembuatan Website Tambun"
+  serviceDescription={page.description}
+  breadcrumbs={breadcrumbs.map(({ name, href }) => ({ name, url: href }))}
+>
+  <Header />
+
+  <main id="main-content" tabindex="-1">
+    <div class="border-b border-surface-border bg-white">
+      <div class="container-custom py-4">
+        <Breadcrumb items={breadcrumbs} />
+      </div>
+    </div>
+
+    <HeroLocal page={page} />
+
+    <BenefitsLocal page={page} />
+
+    <LocalContext
+      heading="Apa yang berubah saat bisnis di Tambun mulai dikenal lebih luas?"
+      intro="Tambun Selatan, Tambun Utara, kawasan Grand Wisata, sampai penyedia layanan di sekitar MM2100 memiliki karakter pelanggan yang beragam. Website membantu menyatukan informasi usaha agar calon pelanggan tidak perlu menebak-nebak."
+      scenarios={contextScenarios}
+      bekasiNote="Untuk kebutuhan bisnis yang tersebar di Kota dan Kabupaten Bekasi, kunjungi halaman"
+    />
+
+    <LocalComparison
+      intro="Bisnis di Tambun yang sedang naik kelas perlu memilih penyedia yang bisa menjelaskan lingkup dengan bahasa sederhana, menentukan siapa yang mengerjakan, dan memastikan domain serta hosting tetap dalam kendali bisnis."
+      note="Web Inovasion dikerjakan langsung oleh satu web developer. Untuk proyek yang butuh tim besar atau integrasi rumit, saya akan menyampaikan terus terang bila bukan lingkup yang tepat."
+    />
+
+    <Services />
+
+    <Pricing />
+
+    <LocalCost
+      blogLabel="Panduan menentukan biaya website"
+      priceLabel="Lihat detail paket dan harga"
+    />
+
+    <Workflow />
+
+    <CoverageArea
+      page={page}
+      heading="Tambun Selatan, Tambun Utara, dan sekitarnya"
+      intro="Saya melayani UMKM, distributor, dan perusahaan jasa di Tambun Selatan, Tambun Utara, sekitar Grand Wisata, serta bisnis yang melayani kawasan MM2100. Konsultasi awal dapat dilakukan lewat WhatsApp."
+      baseNote="Basis kerja di Babelan, Kabupaten Bekasi, dengan koordinasi proyek yang dapat dilakukan online atau melalui WhatsApp."
+    />
+
+    <LocalWork
+      intro="Contoh website company profile yang sudah tayang. Susunan halaman, galeri, dan jalur kontak dapat disesuaikan dengan kebutuhan UMKM, distributor, atau perusahaan jasa di Tambun."
+    />
+
+    <LocalResources
+      heading="Panduan sebelum website bisnis Anda tayang"
+      description="Tiga bacaan untuk memperkirakan waktu pengerjaan, memilih penyedia website, dan memahami isi website ringkas bagi usaha yang mulai bertumbuh."
+      resources={resources}
+    />
+
+    <AuthorLocal
+      area="Tambun"
+      intro="Proyek untuk UMKM, distributor, dan perusahaan jasa di Tambun Selatan, Tambun Utara, serta sekitarnya ditangani langsung oleh saya, mulai dari diskusi kebutuhan hingga website tayang."
+    />
+
+    <FAQ
+      pagePath={`/${page.slug}`}
+      heading="Pertanyaan seputar website untuk bisnis di Tambun"
+      description="Jawaban tentang area Tambun, Grand Wisata, MM2100, pilihan paket, dan harga untuk UMKM, distributor, serta perusahaan jasa."
+      items={localFaqs}
+      waMessage="Halo Web Inovasion, saya ingin bertanya seputar layanan website untuk bisnis di Tambun."
+    />
+
+    <CTA />
+
+    <Contact />
+  </main>
+
+  <Footer />
+</BaseLayout>

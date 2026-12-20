@@ -11,6 +11,7 @@ import CTA from '../../components/CTA.astro';
 import Contact from '../../components/Contact.astro';
 
 import { serviceDetails } from '../../data/services';
+import { localAreaLinks } from '../../config/LocalPage';
 import { siteData } from '../../data/site';
 import projects from '../../data/projects';
 import { getPublishedPosts } from '../../utils/posts';
@@ -172,24 +173,44 @@ const icons: Record<string, string> = {
     </section>
 
     <section class="border-y border-surface-border bg-white py-10" aria-labelledby="local-service-heading">
-      <div class="container-custom flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-        <div>
-          <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">Area layanan</p>
-          <h2 id="local-service-heading" class="mt-2 text-xl font-extrabold tracking-tight text-ink-primary md:text-2xl">
-            Melayani Kota dan Kabupaten Bekasi
-          </h2>
-          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-secondary">
-            Untuk bisnis di Bekasi, lihat halaman jasa pembuatan website Bekasi yang memuat paket,
-            area layanan, dan pertanyaan yang sering diajukan.
-          </p>
+      <div class="container-custom">
+        <div class="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">Area layanan</p>
+            <h2 id="local-service-heading" class="mt-2 text-xl font-extrabold tracking-tight text-ink-primary md:text-2xl">
+              Melayani Kota dan Kabupaten Bekasi
+            </h2>
+            <p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-secondary">
+              Untuk bisnis di Bekasi, lihat halaman jasa pembuatan website Bekasi yang memuat paket,
+              area layanan, dan pertanyaan yang sering diajukan.
+            </p>
+          </div>
+          <a
+            href="/jasa-pembuatan-website-bekasi/"
+            class="inline-flex shrink-0 items-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-bold text-white transition hover:bg-brand-hover"
+          >
+            Jasa pembuatan website Bekasi
+            <span aria-hidden="true">→</span>
+          </a>
         </div>
-        <a
-          href="/jasa-pembuatan-website-bekasi/"
-          class="inline-flex shrink-0 items-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-bold text-white transition hover:bg-brand-hover"
+        <nav
+          aria-label="Halaman area layanan lainnya"
+          class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-surface-border pt-4 text-sm"
         >
-          Jasa pembuatan website Bekasi
-          <span aria-hidden="true">→</span>
-        </a>
+          <span class="font-semibold text-ink-muted">Area layanan lain:</span>
+          {
+            localAreaLinks
+              .filter(({ slug: areaSlug }) => areaSlug !== 'jasa-pembuatan-website-bekasi')
+              .map((area) => (
+                <a
+                  href={`/${area.slug}/`}
+                  class="font-semibold text-brand underline underline-offset-4 transition hover:text-brand-hover"
+                >
+                  {area.name}
+                </a>
+              ))
+          }
+        </nav>
       </div>
     </section>
 

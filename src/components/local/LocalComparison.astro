@@ -1,4 +1,14 @@
 ---
+interface Props {
+  intro?: string;
+  note?: string;
+}
+
+const {
+  intro = 'Tidak ada pilihan yang selalu terbaik. Untuk bisnis di Bekasi, pertimbangkan siapa yang mengerjakan, siapa yang bisa dihubungi saat ada masalah, dan siapa yang memegang domain serta hosting.',
+  note = 'Web Inovasion dikerjakan langsung oleh satu web developer. Untuk proyek yang butuh tim besar atau integrasi kompleks, saya akan menyampaikan terus terang jika bukan lingkup yang tepat.',
+} = Astro.props;
+
 const options = [
   {
     title: 'Freelancer atau studio kecil',
@@ -32,9 +42,7 @@ const options = [
         Freelancer, agency, atau template: mana yang cocok?
       </h2>
       <p class="mt-4 text-base leading-relaxed text-ink-secondary">
-        Tidak ada pilihan yang selalu terbaik. Untuk bisnis di Bekasi, pertimbangkan siapa yang
-        mengerjakan, siapa yang bisa dihubungi saat ada masalah, dan siapa yang memegang domain
-        serta hosting.
+        {intro}
       </p>
     </div>
 
@@ -57,9 +65,7 @@ const options = [
 
     <div class="mt-8 rounded-2xl border border-surface-border bg-white p-6 md:flex md:items-center md:justify-between md:gap-8">
       <p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
-        Web Inovasion dikerjakan langsung oleh satu web developer. Untuk proyek yang butuh tim
-        besar atau integrasi kompleks, saya akan menyampaikan terus terang jika bukan lingkup yang
-        tepat.
+        {note}
       </p>
       <div class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold md:mt-0 md:shrink-0">
         <a href="/blog/cara-memilih-jasa-pembuatan-website/" class="text-brand underline underline-offset-4">

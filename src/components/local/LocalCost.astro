@@ -1,6 +1,20 @@
 ---
 import { siteData } from '../../data/site';
 
+interface Props {
+  blogHref?: string;
+  blogLabel?: string;
+  priceHref?: string;
+  priceLabel?: string;
+}
+
+const {
+  blogHref = '/blog/berapa-biaya-website-perusahaan-bekasi/',
+  blogLabel = 'Rincian biaya website di Bekasi',
+  priceHref = '/#harga',
+  priceLabel = 'Bandingkan paket',
+} = Astro.props;
+
 const [, , catalogPackage] = siteData.packages;
 const profilePackage = siteData.packages[0];
 
@@ -49,10 +63,10 @@ const items = [
     </div>
 
     <div class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
-      <a href="/blog/berapa-biaya-website-perusahaan-bekasi/" class="text-brand underline underline-offset-4">
-        Rincian biaya website di Bekasi
+      <a href={blogHref} class="text-brand underline underline-offset-4">
+        {blogLabel}
       </a>
-      <a href="/#harga" class="text-brand underline underline-offset-4">Bandingkan paket</a>
+      <a href={priceHref} class="text-brand underline underline-offset-4">{priceLabel}</a>
     </div>
   </div>
 </section>

@@ -1,0 +1,204 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+
+import HeroLocal from '../components/local/HeroLocal.astro';
+import BenefitsLocal from '../components/local/BenefitsLocal.astro';
+import LocalContext from '../components/local/LocalContext.astro';
+import LocalComparison from '../components/local/LocalComparison.astro';
+import LocalCost from '../components/local/LocalCost.astro';
+import LocalWork from '../components/local/LocalWork.astro';
+import LocalResources from '../components/local/LocalResources.astro';
+import CoverageArea from '../components/local/CoverageArea.astro';
+import AuthorLocal from '../components/local/AuthorLocal.astro';
+import Services from '../components/ServiceCard.astro';
+import Pricing from '../components/Pricing.astro';
+import Workflow from '../components/Workflow.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import Contact from '../components/Contact.astro';
+
+import { localPages } from '../config/LocalPage';
+import { siteData } from '../data/site';
+
+const page = localPages.cikarang;
+const [profilePackage, companyPackage, catalogPackage] = siteData.packages;
+
+const breadcrumbs = [
+  { name: 'Beranda', href: '/' },
+  { name: 'Jasa Pembuatan Website Cikarang', href: `/${page.slug}/` },
+];
+
+const localFaqs = [
+  {
+    q: 'Apakah Web Inovasion melayani perusahaan di kawasan industri Cikarang?',
+    a: 'Ya. Layanan ditujukan untuk supplier, kontraktor, manufaktur, dan penyedia jasa industri di Cikarang dan sekitarnya, termasuk perusahaan yang beroperasi di kawasan Jababeka, EJIP, Delta Silicon, Deltamas, dan kawasan Hyundai. Konsultasi awal dapat dilakukan melalui WhatsApp.',
+  },
+  {
+    q: 'Apakah bisa membuat katalog produk untuk kebutuhan B2B?',
+    a: 'Bisa. Paket Katalog dengan Dashboard mencakup satu jenis katalog yang dikelola lewat dashboard, satu jenis akun admin, serta tombol WhatsApp atau formulir pada item katalog. Kolom dan jumlah halaman disepakati sebelum pengerjaan.',
+  },
+  {
+    q: 'Bagaimana website membantu proses permintaan penawaran?',
+    a: 'Halaman layanan, produk, dan proyek dapat dilengkapi formulir permintaan penawaran atau tombol WhatsApp. Calon mitra bisa mengirim kebutuhan dengan konteks yang lebih jelas sebelum tim Anda membalas.',
+  },
+  {
+    q: 'Apakah dokumen legalitas dan sertifikasi bisa ditampilkan?',
+    a: 'Bisa, selama materinya Anda sediakan dan sudah boleh dipublikasikan. Saya membantu menempatkannya pada halaman yang sesuai; saya tidak mengarang data legalitas, sertifikasi, atau jumlah proyek.',
+  },
+  {
+    q: 'Berapa biaya jasa pembuatan website di Cikarang?',
+    a: `Paket ${profilePackage.name} ${profilePackage.price}, ${companyPackage.name} ${companyPackage.price}, dan ${catalogPackage.name} ${catalogPackage.price}. Domain .com dan shared hosting tahun pertama termasuk; rincian paket dan perpanjangan tersedia di halaman harga.`,
+  },
+  {
+    q: 'Apakah harus bertemu langsung untuk konsultasi?',
+    a: 'Tidak harus. Diskusi awal dapat dilakukan melalui WhatsApp atau online. Jika diperlukan pertemuan tatap muka, jadwal dan lokasinya dapat didiskusikan terlebih dahulu.',
+  },
+  {
+    q: 'Apakah ada contoh proyek untuk perusahaan di Cikarang?',
+    a: 'Contoh pekerjaan yang sudah tayang dapat dilihat di halaman Proyek. Untuk kebutuhan perusahaan di Cikarang, struktur dan isi website dibahas sesuai layanan, produk, dan proyek yang ingin Anda tampilkan.',
+  },
+];
+
+const contextScenarios = [
+  {
+    title: 'Supplier yang sering ditanya spesifikasi produk',
+    description:
+      'Calon pembeli dari tim procurement biasanya membandingkan beberapa supplier. Katalog yang memuat kategori, spesifikasi, dan tombol pertanyaan membantu mereka menilai produk lebih cepat.',
+    href: '/layanan/katalog-dashboard/',
+    linkLabel: 'Katalog dengan Dashboard',
+  },
+  {
+    title: 'Kontraktor dan jasa industri yang mengirim penawaran',
+    description:
+      'Sebelum membalas penawaran, calon klien mengecek pengalaman, lingkup layanan, dan legalitas perusahaan. Company profile yang rapi menjadi rujukan yang sama untuk semua penawaran.',
+    href: '/layanan/company-profile/',
+    linkLabel: 'Company Profile',
+  },
+  {
+    title: 'Workshop atau usaha manufaktur yang baru mulai',
+    description:
+      'Tidak semua bisnis di Cikarang langsung membutuhkan katalog besar. Workshop atau UMKM manufaktur bisa mulai dari halaman profil berisi layanan, produk utama, dan kontak resmi.',
+    href: '/layanan/profil-bisnis/',
+    linkLabel: 'Profil Bisnis',
+  },
+];
+
+const resources = [
+  {
+    title: 'Checklist persiapan website company profile',
+    description:
+      'Daftar materi yang perlu dikumpulkan sebelum pengerjaan, termasuk profil, layanan, dan proyek.',
+    href: '/blog/checklist-persiapan-website-company-profile-untuk-perusahaan-teknik-dan-kontraktor/',
+    label: 'Baca checklist',
+  },
+  {
+    title: 'Kapan katalog produk perlu dashboard?',
+    description:
+      'Pertimbangan mengelola katalog produk supplier sendiri, termasuk kolom dan alur pembaruan.',
+    href: '/blog/katalog-produk-supplier-dashboard/',
+    label: 'Baca panduan katalog',
+  },
+  {
+    title: 'Formulir permintaan penawaran untuk calon mitra',
+    description:
+      'Cara menyusun formulir agar permintaan penawaran dari tim procurement lebih terarah.',
+    href: '/blog/formulir-permintaan-penawaran-website/',
+    label: 'Baca panduan formulir',
+  },
+];
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  canonical={`/${page.slug}/`}
+  pageType="local"
+  areaServed={[
+    'Cikarang',
+    'Kawasan Industri Jababeka',
+    'EJIP',
+    'Delta Silicon',
+    'Deltamas',
+    'Kawasan Hyundai',
+  ]}
+  serviceName="Jasa Pembuatan Website Cikarang"
+  serviceDescription={page.description}
+  breadcrumbs={breadcrumbs.map(({ name, href }) => ({ name, url: href }))}
+>
+  <Header />
+
+  <main id="main-content" tabindex="-1">
+    <div class="border-b border-surface-border bg-white">
+      <div class="container-custom py-4">
+        <Breadcrumb items={breadcrumbs} />
+      </div>
+    </div>
+
+    <HeroLocal page={page} />
+
+    <BenefitsLocal page={page} />
+
+    <LocalContext
+      heading="Kapan perusahaan di Cikarang membutuhkan website B2B?"
+      intro="Cikarang punya banyak pelaku industri dan jasa pendukung di sekitar kawasan industri. Calon mitra perlu informasi yang cepat dicek, sementara tim internal butuh satu sumber yang konsisten untuk menjelaskan kapabilitas dan penawaran."
+      scenarios={contextScenarios}
+      bekasiNote="Untuk kebutuhan yang mencakup Kota dan Kabupaten Bekasi secara lebih luas, buka halaman"
+    />
+
+    <LocalComparison
+      intro="Untuk perusahaan di Cikarang, pilihan penyedia website sebaiknya mempertimbangkan kemampuan memahami kebutuhan B2B, kejelasan lingkup katalog dan company profile, serta siapa yang bisa dihubungi saat website perlu diperbarui."
+      note="Web Inovasion dikerjakan langsung oleh satu web developer. Jika proyek menuntut integrasi ERP, sistem produksi, atau tim besar di luar lingkup ini, saya akan menyampaikannya sejak awal."
+    />
+
+    <Services />
+
+    <Pricing />
+
+    <LocalCost
+      blogLabel="Panduan menentukan biaya website"
+      priceLabel="Lihat detail paket dan harga"
+    />
+
+    <Workflow />
+
+    <CoverageArea
+      page={page}
+      heading="Cikarang, kawasan industri, dan sekitarnya"
+      intro="Saya melayani supplier, kontraktor, manufaktur, dan penyedia jasa industri di Cikarang dan sekitarnya, termasuk kawasan Jababeka, EJIP, Delta Silicon, Deltamas, dan kawasan Hyundai. Konsultasi awal dapat dilakukan melalui WhatsApp."
+      baseNote="Basis kerja di Babelan, Kabupaten Bekasi, dengan koordinasi proyek yang dapat dilakukan online."
+    />
+
+    <LocalWork
+      intro="Contoh proyek company profile dan katalog yang sudah tayang. Struktur halaman dapat disesuaikan dengan kebutuhan perusahaan teknik dan industri di Cikarang."
+    />
+
+    <LocalResources
+      heading="Bacaan untuk menyiapkan website B2B"
+      description="Tiga panduan yang membantu menyiapkan materi company profile, katalog produk, dan formulir permintaan penawaran untuk calon mitra industri."
+      resources={resources}
+    />
+
+    <AuthorLocal
+      area="Cikarang"
+      intro="Proyek untuk bisnis di Cikarang dan kawasan industri sekitarnya ditangani langsung oleh saya, mulai dari diskusi kebutuhan, penyusunan struktur halaman, hingga website tayang."
+    />
+
+    <FAQ
+      pagePath={`/${page.slug}`}
+      heading="Pertanyaan seputar website untuk bisnis di Cikarang"
+      description="Jawaban tentang kawasan industri, katalog B2B, company profile, dan paket harga untuk kebutuhan perusahaan di Cikarang."
+      items={localFaqs}
+      waMessage="Halo Web Inovasion, saya ingin bertanya seputar layanan website untuk bisnis di Cikarang."
+    />
+
+    <CTA />
+
+    <Contact />
+  </main>
+
+  <Footer />
+</BaseLayout>

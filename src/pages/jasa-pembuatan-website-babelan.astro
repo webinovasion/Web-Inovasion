@@ -1,0 +1,209 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+
+import HeroLocal from '../components/local/HeroLocal.astro';
+import BenefitsLocal from '../components/local/BenefitsLocal.astro';
+import LocalContext from '../components/local/LocalContext.astro';
+import LocalComparison from '../components/local/LocalComparison.astro';
+import LocalCost from '../components/local/LocalCost.astro';
+import LocalWork from '../components/local/LocalWork.astro';
+import LocalResources from '../components/local/LocalResources.astro';
+import CoverageArea from '../components/local/CoverageArea.astro';
+import AuthorLocal from '../components/local/AuthorLocal.astro';
+import Services from '../components/ServiceCard.astro';
+import Pricing from '../components/Pricing.astro';
+import Workflow from '../components/Workflow.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import Contact from '../components/Contact.astro';
+
+import { localPages } from '../config/LocalPage';
+import { siteData } from '../data/site';
+
+const page = localPages.babelan;
+const [profilePackage, companyPackage, catalogPackage] = siteData.packages;
+
+const breadcrumbs = [
+  { name: 'Beranda', href: '/' },
+  { name: 'Jasa Pembuatan Website Babelan', href: `/${page.slug}/` },
+];
+
+const localFaqs = [
+  {
+    q: 'Apakah bisa diskusi atau bertemu langsung di Babelan?',
+    a: 'Bisa. Karena basis kerja saya di Babelan, Kabupaten Bekasi, pertemuan langsung di area Babelan dan sekitarnya dapat diatur sesuai jadwal. Diskusi awal juga bisa dimulai melalui WhatsApp.',
+  },
+  {
+    q: 'Jenis usaha apa saja yang dilayani di Babelan?',
+    a: 'UMKM, toko, bengkel, kontraktor lokal, dan penyedia jasa di Babelan serta sekitarnya. Kebutuhan website dapat disesuaikan mulai dari profil ringkas hingga company profile atau katalog.',
+  },
+  {
+    q: 'Apakah toko dan bengkel bisa menampilkan layanan, jam buka, dan lokasi?',
+    a: 'Bisa. Informasi tersebut dapat ditampilkan berdasarkan data yang Anda berikan. Pemetaan atau integrasi Google Maps dapat dibahas bila diperlukan.',
+  },
+  {
+    q: 'Apakah kontraktor lokal bisa menampilkan foto proyek?',
+    a: 'Bisa. Paket Company Profile mencakup galeri proyek atau produk hingga 6 halaman. Foto dan informasi proyek disiapkan oleh Anda dan ditampilkan sesuai materi yang sudah disetujui.',
+  },
+  {
+    q: 'Berapa biaya jasa pembuatan website di Babelan?',
+    a: `Paket ${profilePackage.name} ${profilePackage.price}, ${companyPackage.name} ${companyPackage.price}, dan ${catalogPackage.name} ${catalogPackage.price}. Domain .com dan shared hosting tahun pertama termasuk; rincian paket dan perpanjangan tersedia di halaman harga.`,
+  },
+  {
+    q: 'Apakah UMKM yang baru mulai bisa memesan website?',
+    a: `Bisa. Paket Profil Bisnis ${profilePackage.price} mencakup hingga 3 halaman untuk profil usaha, layanan atau produk, dan kontak, dengan 2 putaran revisi serta domain dan shared hosting tahun pertama.`,
+  },
+  {
+    q: 'Apakah domain dan hosting termasuk?',
+    a: `Domain .com dan shared hosting termasuk untuk tahun pertama. Perpanjangan berikutnya diperkirakan ${siteData.renewal.annualDisplay} untuk kedua komponen dan mengikuti tagihan provider saat itu.`,
+  },
+  {
+    q: 'Bagaimana alur diskusi jika ingin bertemu langsung?',
+    a: 'Mulai dari WhatsApp untuk menceritakan usaha dan kebutuhan. Jika perlu pertemuan, jadwal dapat disepakati. Setelah materi lengkap, lingkup, biaya, dan revisi dikonfirmasi sebelum pengerjaan.',
+  },
+];
+
+const contextScenarios = [
+  {
+    title: 'Toko dan UMKM yang masih mengandalkan chat dan media sosial',
+    description:
+      'Produk dan informasi usaha tidak lagi tercecer di banyak unggahan. Satu halaman profil membantu pelanggan melihat layanan, produk, dan kontak resmi.',
+    href: '/layanan/profil-bisnis/',
+    linkLabel: 'Profil Bisnis',
+  },
+  {
+    title: 'Toko produk lokal yang daftarnya terus bertambah',
+    description:
+      'Jika produk yang dijual banyak dan berubah, katalog dengan dashboard memudahkan pemilik usaha memperbarui informasi sesuai lingkup paket.',
+    href: '/layanan/katalog-dashboard/',
+    linkLabel: 'Katalog dengan Dashboard',
+  },
+  {
+    title: 'Kontraktor lokal yang perlu menunjukkan pengalaman',
+    description:
+      'Calon pelanggan di sekitar Babelan dapat melihat layanan, foto proyek yang sudah dikerjakan, dan kontak sebelum membahas pekerjaan.',
+    href: '/layanan/company-profile/',
+    linkLabel: 'Company Profile',
+  },
+];
+
+const resources = [
+  {
+    title: 'Website UMKM tiga halaman',
+    description:
+      'Gambaran halaman profil, layanan atau produk, dan kontak untuk usaha lokal.',
+    href: '/blog/website-umkm-bekasi-tiga-halaman/',
+    label: 'Baca panduan UMKM',
+  },
+  {
+    title: 'Website kontraktor yang dipercaya calon klien',
+    description:
+      'Informasi yang perlu ditampilkan kontraktor lokal, dari layanan hingga contoh pekerjaan.',
+    href: '/blog/website-kontraktor-yang-dipercaya-calon-klien/',
+    label: 'Baca panduan kontraktor',
+  },
+  {
+    title: 'Pertanyaan domain dan hosting sebelum memesan',
+    description:
+      'Hal-hal yang perlu dipastikan soal domain, hosting, dan biaya perpanjangan tahun berikutnya.',
+    href: '/blog/pertanyaan-sebelum-pesan-website-domain-hosting/',
+    label: 'Baca panduan domain',
+  },
+];
+
+const authorPoints = [
+  'Berbasis di Babelan, Kabupaten Bekasi.',
+  'Diskusi dan pertemuan langsung dapat diatur karena satu area.',
+  'Lingkup, biaya, dan revisi dijelaskan sebelum pengerjaan.',
+];
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  canonical={`/${page.slug}/`}
+  pageType="local"
+  areaServed={['Babelan', 'Kabupaten Bekasi']}
+  serviceName="Jasa Pembuatan Website Babelan"
+  serviceDescription={page.description}
+  breadcrumbs={breadcrumbs.map(({ name, href }) => ({ name, url: href }))}
+>
+  <Header />
+
+  <main id="main-content" tabindex="-1">
+    <div class="border-b border-surface-border bg-white">
+      <div class="container-custom py-4">
+        <Breadcrumb items={breadcrumbs} />
+      </div>
+    </div>
+
+    <HeroLocal page={page} />
+
+    <BenefitsLocal page={page} />
+
+    <LocalContext
+      heading="Kapan usaha di Babelan perlu punya website?"
+      intro="Usaha di Babelan banyak yang sudah dipercaya pelanggan lewat rekomendasi. Website bukan menggantikan kepercayaan itu, melainkan memberi tempat resmi untuk layanan, produk, dan kontak yang bisa dicek kapan saja."
+      scenarios={contextScenarios}
+      bekasiNote="Untuk gambaran layanan yang lebih luas di Kota dan Kabupaten Bekasi, kunjungi halaman"
+    />
+
+    <LocalComparison
+      intro="Karena Web Inovasion berbasis di Babelan, salah satu pertimbangannya adalah kemudahan komunikasi. Anda bisa menilai apakah penyedia bisa dihubungi langsung, menjelaskan lingkup, dan mengatur pertemuan bila diperlukan."
+      note="Web Inovasion dikerjakan langsung oleh satu web developer yang berbasis di Babelan. Untuk proyek dengan kebutuhan tim besar atau integrasi kompleks, saya akan menyampaikan terus terang jika bukan lingkup yang tepat."
+    />
+
+    <Services />
+
+    <Pricing />
+
+    <LocalCost
+      blogLabel="Panduan menentukan biaya website"
+      priceLabel="Lihat detail paket dan harga"
+    />
+
+    <Workflow />
+
+    <CoverageArea
+      page={page}
+      heading="Babelan dan sekitarnya"
+      intro="Saya melayani UMKM, toko, bengkel, kontraktor lokal, dan penyedia jasa di Babelan dan sekitarnya. Karena basis kerja saya juga di Babelan, konsultasi bisa dimulai via WhatsApp dan pertemuan langsung dapat diatur sesuai jadwal."
+      baseNote="Basis kerja saya di Babelan, Kabupaten Bekasi, sehingga diskusi dan pertemuan langsung lebih mudah diatur."
+    />
+
+    <LocalWork
+      intro="Contoh website yang sudah tayang. Untuk usaha di Babelan, lingkup halaman dan fitur dapat disesuaikan dengan kebutuhan serta tahap bisnis Anda."
+    />
+
+    <LocalResources
+      heading="Bacaan untuk usaha lokal yang ingin online"
+      description="Tiga panduan yang membantu UMKM, toko, bengkel, dan kontraktor lokal menyiapkan website serta memahami domain dan hosting."
+      resources={resources}
+    />
+
+    <AuthorLocal
+      area="Babelan"
+      heading="Dikerjakan langsung oleh web developer yang berbasis di Babelan"
+      intro="Karena basis kerja saya di Babelan, proyek untuk usaha di Babelan dan sekitarnya bisa didiskusikan langsung, termasuk pertemuan tatap muka sesuai jadwal, mulai dari kebutuhan hingga website tayang."
+      points={authorPoints}
+    />
+
+    <FAQ
+      pagePath={`/${page.slug}`}
+      heading="Pertanyaan seputar website untuk usaha di Babelan"
+      description="Jawaban tentang diskusi dan pertemuan langsung di Babelan, jenis usaha lokal, paket, serta biaya website."
+      items={localFaqs}
+      waMessage="Halo Web Inovasion, saya ingin bertanya seputar layanan website untuk bisnis di Babelan."
+    />
+
+    <CTA />
+
+    <Contact />
+  </main>
+
+  <Footer />
+</BaseLayout>

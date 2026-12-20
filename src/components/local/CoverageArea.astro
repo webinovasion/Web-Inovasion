@@ -1,11 +1,28 @@
 ---
 import type { LocalPage } from '../../config/LocalPage';
+import { localAreaLinks } from '../../config/LocalPage';
 
 interface Props {
   page: LocalPage;
+  heading?: string;
+  intro?: string;
+  baseNote?: string;
+  relatedAreas?: readonly {
+    slug: string;
+    name: string;
+    description: string;
+  }[];
 }
 
-const { page } = Astro.props;
+const {
+  page,
+  heading = 'Bisnis di Kota dan Kabupaten Bekasi',
+  intro = 'Saya melayani kebutuhan bisnis di Kota dan Kabupaten Bekasi. Konsultasi awal dapat dilakukan singkat melalui WhatsApp.',
+  baseNote = 'Basis kerja di Babelan, Kabupaten Bekasi.',
+  relatedAreas = localAreaLinks,
+} = Astro.props;
+
+const related = relatedAreas.filter((area) => area.slug !== page.slug);
 
 const pinIcon = `<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>`;
 ---
@@ -34,14 +51,14 @@ const pinIcon = `<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circ
         class="text-3xl font-extrabold tracking-tight
                text-ink-primary lg:text-4xl"
       >
-        Bisnis di Kota dan Kabupaten Bekasi
+        {heading}
       </h2>
 
       <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-ink-secondary">
-        Saya melayani kebutuhan bisnis di Kota dan Kabupaten Bekasi. Konsultasi awal dapat dilakukan singkat melalui WhatsApp.
+        {intro}
       </p>
       <p class="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-ink-muted">
-        Basis kerja di Babelan, Kabupaten Bekasi.
+        {baseNote}
         <a href="/tentang/" class="font-semibold text-brand underline underline-offset-4">Kenali latar belakang saya</a>
         atau
         <a href="#contact" class="font-semibold text-brand underline underline-offset-4">diskusikan lokasi proyek</a>.
@@ -50,16 +67,50 @@ const pinIcon = `<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circ
 
     <div class="grid gap-6 lg:grid-cols-2 xl:grid-cols-3">
       {
-        page.areas.map(({ heading, context, places }) => (
+        page.areas.map(({ heading: areaHeading, context, places }) => (
           <section class="rounded-2xl border border-surface-border bg-surface-raised p-6">
-            <h3 class="text-xl font-bold text-ink-primary">{heading}</h3>
+            <h3 class="text-xl font-bold text-ink-primary">{areaHeading}</h3>
             <p class="mt-3 text-sm leading-relaxed text-ink-secondary">{context}</p>
-            <ul class="mt-5 flex flex-wrap gap-2" aria-label={`Cakupan ${heading}`}>
+            <ul class="mt-5 flex flex-wrap gap-2" aria-label={`Cakupan ${areaHeading}`}>
               {places.map((place) => <li class="rounded-full bg-surface-card px-3 py-1.5 text-xs font-medium text-ink-secondary">{place}</li>)}
             </ul>
           </section>
         ))
       }
     </div>
+
+    {
+      related.length > 0 && (
+        <div class="mt-10 border-t border-surface-border pt-8">
+          <div class="max-w-2xl">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">Area layanan lain</p>
+            <h3 class="mt-2 text-xl font-extrabold tracking-tight text-ink-primary">
+              Halaman lokal di sekitar Kabupaten Bekasi
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+              Pilih halaman yang paling sesuai dengan lokasi atau kebutuhan bisnis Anda.
+            </p>
+          </div>
+          <div class="mt-5 grid gap-4 md:grid-cols-3">
+            {related.map((area) => (
+              <a
+                href={`/${area.slug}/`}
+                class="group flex flex-col rounded-2xl border border-surface-border bg-white p-5 transition hover:border-brand/30 hover:shadow-card"
+              >
+                <span class="text-xs font-bold uppercase tracking-[0.16em] text-brand">
+                  Jasa website {area.name}
+                </span>
+                <span class="mt-2 flex-1 text-sm leading-relaxed text-ink-secondary">
+                  {area.description}
+                </span>
+                <span class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-brand transition-all group-hover:gap-3">
+                  Lihat area {area.name} <span aria-hidden="true">→</span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      )
+    }
   </div>
 </section>
