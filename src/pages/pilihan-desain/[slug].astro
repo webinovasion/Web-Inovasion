@@ -1,0 +1,304 @@
+---
+import { Image } from 'astro:assets';
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import DesignCard from '../../components/design/DesignCard.astro';
+import DesignDemoNotice from '../../components/design/DesignDemoNotice.astro';
+import CTA from '../../components/CTA.astro';
+import Contact from '../../components/Contact.astro';
+
+import { designs, type DesignConcept } from '../../data/designs';
+import { siteData } from '../../data/site';
+
+export function getStaticPaths() {
+  return designs.map((design) => ({
+    params: { slug: design.slug },
+    props: { design },
+  }));
+}
+
+interface Props {
+  design: DesignConcept;
+}
+
+const { design } = Astro.props;
+
+const designIndex = designs.findIndex((item) => item.slug === design.slug);
+const otherDesigns = designs.filter((item) => item.slug !== design.slug);
+
+const breadcrumbs = [
+  { name: 'Beranda', href: '/' },
+  { name: 'Pilihan Desain', href: '/pilihan-desain/' },
+  { name: design.name, href: `/pilihan-desain/${design.slug}/` },
+];
+
+const waNumber = siteData.contact.phone.replace(/\D/g, '');
+const waHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(design.waMessage)}`;
+---
+
+<BaseLayout
+  title={design.seoTitle}
+  description={design.seoDescription}
+  pageType="other"
+  breadcrumbs={breadcrumbs.map(({ name, href }) => ({ name, url: href }))}
+>
+  <Header />
+
+  <main id="main-content" tabindex="-1">
+    <div class="border-b border-surface-border bg-white">
+      <div class="container-custom py-4">
+        <Breadcrumb items={breadcrumbs} />
+      </div>
+    </div>
+
+    <section class="relative overflow-hidden bg-[#10131b] py-16 text-white lg:py-20" aria-labelledby="design-detail-heading">
+      <div class="pointer-events-none absolute -right-24 -top-32 h-[28rem] w-[28rem] rounded-full bg-brand/25 blur-3xl" aria-hidden="true">
+      </div>
+
+      <div class="container-custom relative z-[1] grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
+        <div class="max-w-3xl">
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand-light">
+            Konsep desain {String(designIndex + 1).padStart(2, '0')}
+          </p>
+          <h1 id="design-detail-heading" class="mt-4 text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl">
+            {design.name}
+          </h1>
+          <p class="mt-4 text-lg font-semibold leading-snug text-brand-light">{design.tagline}</p>
+          <p class="mt-4 text-sm leading-relaxed text-white/70 sm:text-base">
+            {design.description}
+          </p>
+
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-wa-location="design-detail"
+              class="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-light px-5 py-3 text-sm font-bold text-ink-primary transition-colors hover:bg-teal-300"
+            >
+              Bahas desain ini via WhatsApp
+            </a>
+            <a
+              href="/pilihan-desain/"
+              class="inline-flex items-center justify-center rounded-lg border border-white/25 px-5 py-3 text-sm font-medium text-white transition-colors hover:border-brand-light/60 hover:text-brand-light"
+            >
+              Lihat pilihan desain lain
+            </a>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-white/10 bg-white/[0.05] p-6">
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand-light">Ringkasan konsep</p>
+          <dl class="mt-5 space-y-4 text-sm">
+            <div>
+              <dt class="text-white/50">Kategori</dt>
+              <dd class="mt-0.5 font-semibold text-white">{design.category}</dd>
+            </div>
+            <div>
+              <dt class="text-white/50">Contoh tampilan</dt>
+              <dd class="mt-0.5 font-semibold text-white">
+                {design.demoBrand} <span class="font-normal text-white/60">(data contoh)</span>
+              </dd>
+            </div>
+            <div>
+              <dt class="text-white/50">Jumlah halaman</dt>
+              <dd class="mt-0.5 font-semibold text-white">{design.screenshots.length} halaman</dd>
+            </div>
+            <div>
+              <dt class="text-white/50">Palet utama</dt>
+              <dd class="mt-2 flex items-center gap-2">
+                {
+                  design.palette.map((color) => (
+                    <span
+                      class="h-6 w-6 rounded-full border border-white/20"
+                      style={`background-color: ${color.hex}`}
+                      title={`${color.name} ${color.hex}`}
+                    >
+                      <span class="sr-only">{color.name} {color.hex}</span>
+                    </span>
+                  ))
+                }
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-surface-base py-16 lg:py-24" aria-labelledby="design-gallery-heading">
+      <div class="container-custom">
+        <DesignDemoNotice />
+
+        <div class="mt-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div class="max-w-2xl">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">Galeri tampilan</p>
+            <h2 id="design-gallery-heading" class="mt-3 text-2xl font-extrabold tracking-tight text-ink-primary sm:text-3xl">
+              Halaman dalam konsep {design.name}
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
+              Galeri berikut menampilkan {design.screenshots.length} halaman. Klik gambar untuk
+              membuka ukuran penuh, atau lompat ke halaman tertentu lewat tombol di samping.
+            </p>
+          </div>
+
+          <nav aria-label="Daftar halaman dalam pratinjau" class="flex flex-wrap gap-2">
+            {
+              design.screenshots.map((shot) => (
+                <a
+                  href={`#${shot.id}`}
+                  class="rounded-full border border-surface-border bg-white px-3.5 py-1.5 text-xs font-semibold text-ink-secondary transition hover:border-brand/40 hover:text-brand"
+                >
+                  {shot.title}
+                </a>
+              ))
+            }
+          </nav>
+        </div>
+
+        <div class="mt-10 space-y-10 lg:space-y-14">
+          {
+            design.screenshots.map((shot, index) => (
+              <figure
+                id={shot.id}
+                class="scroll-mt-28 overflow-hidden rounded-2xl border border-surface-border bg-white shadow-card"
+              >
+                <figcaption class="flex flex-col gap-3 border-b border-surface-border px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+                  <div>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-brand">
+                      Halaman {index + 1}
+                    </p>
+                    <h3 class="mt-1 text-lg font-extrabold text-ink-primary">{shot.title}</h3>
+                  </div>
+                  <p class="max-w-md text-xs leading-relaxed text-ink-secondary sm:text-right">
+                    {shot.caption}
+                  </p>
+                </figcaption>
+
+                <div class="bg-surface-card p-3 sm:p-5">
+                  <a
+                    href={shot.src.src}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="group block"
+                    aria-label={`Buka gambar halaman ${shot.title} ukuran penuh`}
+                  >
+                    <Image
+                      src={shot.src}
+                      alt={shot.alt}
+                      widths={[480, 768, 1100, 1280]}
+                      sizes="(min-width: 1280px) 1100px, (min-width: 768px) 90vw, 100vw"
+                      loading={index === 0 ? 'eager' : 'lazy'}
+                      decoding="async"
+                      class="mx-auto h-auto w-full max-w-[1100px] rounded-lg border border-surface-border bg-white transition duration-300 group-hover:shadow-card"
+                    />
+                  </a>
+                  <p class="mt-3 text-center text-xs text-ink-muted">
+                    Klik gambar untuk membuka ukuran penuh.
+                  </p>
+                </div>
+              </figure>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white py-20 lg:py-28" aria-labelledby="design-character-heading">
+      <div class="container-custom">
+        <div class="max-w-3xl">
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">Karakter desain</p>
+          <h2 id="design-character-heading" class="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-ink-primary lg:text-4xl">
+            Apa yang membuat konsep {design.name} berbeda?
+          </h2>
+        </div>
+
+        <div class="mt-10 grid gap-6 lg:grid-cols-3">
+          <article class="rounded-2xl border border-surface-border bg-surface-base p-6">
+            <h3 class="text-lg font-bold text-ink-primary">Palet warna</h3>
+            <ul class="mt-5 space-y-3">
+              {
+                design.palette.map((color) => (
+                  <li class="flex items-center gap-3 text-sm">
+                    <span
+                      class="h-8 w-8 shrink-0 rounded-lg border border-surface-border"
+                      style={`background-color: ${color.hex}`}
+                    />
+                    <span>
+                      <strong class="font-semibold text-ink-primary">{color.name}</strong>
+                      <span class="block font-mono text-xs text-ink-muted">{color.hex}</span>
+                    </span>
+                  </li>
+                ))
+              }
+            </ul>
+          </article>
+
+          <article class="rounded-2xl border border-surface-border bg-surface-base p-6">
+            <h3 class="text-lg font-bold text-ink-primary">Tipografi</h3>
+            <ul class="mt-5 space-y-3 text-sm leading-relaxed text-ink-secondary">
+              {design.typography.map((item) => <li>{item}</li>)}
+            </ul>
+          </article>
+
+          <article class="rounded-2xl border border-surface-border bg-surface-base p-6">
+            <h3 class="text-lg font-bold text-ink-primary">Cocok untuk</h3>
+            <ul class="mt-5 space-y-3 text-sm leading-relaxed text-ink-secondary">
+              {design.bestFor.map((item) => <li>{item}</li>)}
+            </ul>
+          </article>
+        </div>
+
+        <div class="mt-6 grid gap-6 lg:grid-cols-2">
+          <article class="rounded-2xl border border-surface-border bg-surface-base p-6">
+            <h3 class="text-lg font-bold text-ink-primary">Karakter tampilan</h3>
+            <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-ink-secondary">
+              {design.highlights.map((item) => <li>{item}</li>)}
+            </ul>
+          </article>
+
+          <article class="rounded-2xl border border-surface-border bg-surface-base p-6">
+            <h3 class="text-lg font-bold text-ink-primary">Yang bisa disesuaikan</h3>
+            <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-ink-secondary">
+              {design.adaptables.map((item) => <li>{item}</li>)}
+            </ul>
+            <div class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
+              <a href="/#harga" class="text-brand underline underline-offset-4">Lihat paket dan harga</a>
+              <a href="/pilihan-desain/" class="text-brand underline underline-offset-4">Kembali ke pilihan desain</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    {
+      otherDesigns.length > 0 && (
+        <section class="border-t border-surface-border bg-surface-base py-20 lg:py-28" aria-labelledby="other-designs-heading">
+          <div class="container-custom">
+            <div class="max-w-2xl">
+              <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">Pilihan lain</p>
+              <h2 id="other-designs-heading" class="mt-3 text-3xl font-extrabold tracking-tight text-ink-primary lg:text-4xl">
+                Konsep desain lainnya
+              </h2>
+            </div>
+            <div class="mt-10 grid gap-6 lg:grid-cols-2">
+              {
+                otherDesigns.map((item) => (
+                  <DesignCard design={item} index={designs.findIndex((entry) => entry.slug === item.slug)} />
+                ))
+              }
+            </div>
+          </div>
+        </section>
+      )
+    }
+
+    <CTA />
+    <Contact />
+  </main>
+
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,38 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<aside
+  class:list={[
+    'flex items-start gap-3 rounded-xl border border-amber-300/70 bg-amber-50 p-4 text-sm leading-relaxed text-amber-950',
+    className,
+  ]}
+  role="note"
+  aria-label="Catatan konsep desain"
+>
+  <svg
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    class="mt-0.5 shrink-0 text-amber-600"
+    aria-hidden="true"
+  >
+    <circle cx="12" cy="12" r="10"></circle>
+    <line x1="12" y1="16" x2="12" y2="12"></line>
+    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+  </svg>
+  <p>
+    <strong class="font-bold">Catatan konsep desain:</strong> nama perusahaan, angka, alamat, nomor
+    telepon, dan daftar proyek di dalam gambar adalah data contoh untuk memperlihatkan arah
+    tampilan. Bukan klien, proyek, atau hasil kerja Web Inovasion.
+  </p>
+</aside>
