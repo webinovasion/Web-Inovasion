@@ -162,10 +162,10 @@ Tulis isi artikel menggunakan Markdown.
 
 ### Konsep Desain Baru
 
-1. Simpan screenshot yang sudah dikompres ke WebP di `src/assets/images/pilihan-desain/<slug>/`.
-2. Tambahkan entri konsep di `src/data/designs.ts` (slug, kategori, deskripsi, palet, tipografi, screenshot, dan pesan WhatsApp).
-3. Halaman galeri, detail, section “Pilihan lain”, dan tampilan unggulan di beranda akan mengikuti data tersebut secara otomatis.
-4. Jangan menampilkan data demo sebagai klien atau proyek nyata. Jika screenshot memuat nama perusahaan atau angka contoh, wajib beri label data contoh dan jangan gunakan kontak fiktif pada tombol CTA.
+1. Simpan screenshot halaman penuh dan pratinjau potongan bagian atasnya (1280×800) dalam format WebP di `src/assets/images/pilihan-desain/<slug>/` dengan nama `<id>.webp` dan `<id>-preview.webp`. Jaga agar tiap pratinjau tetap ringan (sekitar 40–100 KB).
+2. Tambahkan entri konsep di `src/data/designs.ts` (slug, kategori, deskripsi, palet, tipografi, screenshot lengkap dengan `src` dan `preview`, serta pesan WhatsApp).
+3. Halaman galeri, detail, section “Pilihan lain”, dan tampilan unggulan di beranda akan mengikuti data tersebut secara otomatis. Galeri detail memakai gambar `preview` sebagai kartu ringkas dan memuat `src` ukuran penuh hanya saat diklik, sehingga screenshot yang sangat panjang tidak memanjangkan halaman.
+4. Jangan menampilkan data demo sebagai klien atau proyek nyata. Jika screenshot memuat nama perusahaan atau angka contoh, wajib beri label data contoh, samarkan nomor kontak fiktif, dan jangan gunakan kontak fiktif pada tombol CTA.
 
 ### Halaman Lokal Baru
 

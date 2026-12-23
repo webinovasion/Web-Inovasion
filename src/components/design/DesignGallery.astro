@@ -1,0 +1,204 @@
+---
+import { Image } from 'astro:assets';
+
+import type { DesignConcept } from '../../data/designs';
+
+interface Props {
+  design: DesignConcept;
+}
+
+const { design } = Astro.props;
+---
+
+<div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+  {
+    design.screenshots.map((shot, index) => (
+      <figure
+        id={shot.id}
+        class="flex scroll-mt-28 flex-col overflow-hidden rounded-2xl border border-surface-border bg-white shadow-card"
+      >
+        <a
+          href={shot.src.src}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-dialog-open={`design-dialog-${shot.id}`}
+          aria-haspopup="dialog"
+          class="group relative block overflow-hidden bg-surface-card text-left"
+          aria-label={`Buka halaman penuh ${shot.title}`}
+        >
+          <Image
+            src={shot.preview}
+            alt={shot.alt}
+            widths={[420, 640, 900]}
+            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            loading="lazy"
+            decoding="async"
+            class="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+          <span class="absolute left-3 top-3 rounded-full bg-ink-primary/85 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur">
+            Halaman {index + 1}
+          </span>
+          <span class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-bold text-ink-primary shadow-sm">
+            <svg
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              <line x1="11" y1="8" x2="11" y2="14"></line>
+              <line x1="8" y1="11" x2="14" y2="11"></line>
+            </svg>
+            Perbesar
+          </span>
+        </a>
+
+        <figcaption class="flex flex-1 flex-col p-5">
+          <h3 class="text-base font-extrabold tracking-tight text-ink-primary">{shot.title}</h3>
+          <p class="mt-1.5 flex-1 text-xs leading-relaxed text-ink-secondary">{shot.caption}</p>
+          <a
+            href={shot.src.src}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-dialog-open={`design-dialog-${shot.id}`}
+            aria-haspopup="dialog"
+            class="mt-4 inline-flex items-center gap-1.5 self-start text-xs font-bold text-brand transition-all hover:gap-2.5"
+          >
+            Lihat halaman penuh <span aria-hidden="true">→</span>
+          </a>
+        </figcaption>
+      </figure>
+    ))
+  }
+</div>
+
+{
+  design.screenshots.map((shot) => (
+    <dialog
+      id={`design-dialog-${shot.id}`}
+      class="design-dialog w-[calc(100vw-1.5rem)] max-w-5xl rounded-2xl border border-surface-border bg-white p-0 text-ink-primary shadow-2xl"
+      aria-labelledby={`design-dialog-title-${shot.id}`}
+    >
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-surface-border px-4 py-4 sm:px-6">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-brand">Halaman penuh</p>
+          <h3 id={`design-dialog-title-${shot.id}`} class="text-lg font-extrabold tracking-tight">
+            {shot.title}
+          </h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <a
+            href={shot.src.src}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-lg border border-surface-border px-3 py-2 text-xs font-semibold text-ink-secondary transition hover:border-brand/40 hover:text-brand"
+          >
+            Buka di tab baru
+          </a>
+          <form method="dialog">
+            <button
+              type="submit"
+              class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-surface-border text-ink-secondary transition hover:bg-surface-card hover:text-ink-primary"
+              aria-label={`Tutup pratinjau halaman ${shot.title}`}
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="max-h-[72vh] overflow-y-auto overscroll-contain bg-surface-card p-3 sm:p-5">
+        <img
+          src={shot.src.src}
+          width={shot.src.width}
+          height={shot.src.height}
+          alt={shot.alt}
+          loading="lazy"
+          decoding="async"
+          class="mx-auto h-auto w-full max-w-[1000px] rounded-lg border border-surface-border bg-white"
+        />
+      </div>
+
+      <p class="border-t border-surface-border px-4 py-3 text-center text-xs leading-relaxed text-ink-muted sm:px-6">
+        Gulir di dalam jendela untuk melihat bagian bawah halaman. Data di dalam gambar adalah contoh.
+      </p>
+    </dialog>
+  ))
+}
+
+<script>
+  const dialogs = Array.from(document.querySelectorAll<HTMLDialogElement>('.design-dialog'));
+
+  document.querySelectorAll<HTMLAnchorElement>('[data-dialog-open]').forEach((opener) => {
+    opener.addEventListener('click', (event) => {
+      const id = opener.dataset.dialogOpen;
+      if (!id) return;
+      const dialog = document.getElementById(id);
+      if (dialog instanceof HTMLDialogElement && !dialog.open) {
+        event.preventDefault();
+        dialog.showModal();
+        document.documentElement.style.overflow = 'hidden';
+      }
+    });
+  });
+
+  dialogs.forEach((dialog) => {
+    dialog.addEventListener('close', () => {
+      if (!dialogs.some((item) => item.open)) {
+        document.documentElement.style.overflow = '';
+      }
+    });
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) {
+        dialog.close();
+      }
+    });
+  });
+</script>
+
+<style>
+  .design-dialog {
+    max-height: 92vh;
+    margin: auto;
+  }
+
+  .design-dialog::backdrop {
+    background-color: rgba(16, 19, 27, 0.72);
+    backdrop-filter: blur(4px);
+  }
+
+  .design-dialog[open] {
+    animation: design-dialog-in 180ms ease-out;
+  }
+
+  @keyframes design-dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+</style>

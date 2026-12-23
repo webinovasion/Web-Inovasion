@@ -21,9 +21,9 @@ const detailHref = `/pilihan-desain/${design.slug}/`;
   <a href={detailHref} class="block overflow-hidden bg-surface-card" aria-label={`Lihat detail konsep desain ${design.name}`}>
     <div class="relative">
       <Image
-        src={cover.src}
+        src={cover.preview}
         alt={cover.alt}
-        widths={[480, 800, 1280]}
+        widths={[480, 800, 1100]}
         sizes="(min-width: 1024px) 50vw, 100vw"
         loading="lazy"
         decoding="async"
@@ -44,7 +44,11 @@ const detailHref = `/pilihan-desain/${design.slug}/`;
     <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-secondary">{design.summary}</p>
 
     <p class="mt-3 text-xs leading-relaxed text-ink-muted">
-      Studi visual dengan data contoh: {design.demoBrand}.
+      {
+        design.demoBrand
+          ? `Studi visual dengan data contoh: ${design.demoBrand}.`
+          : 'Studi visual dengan nama, angka, dan proyek contoh.'
+      }
     </p>
 
     <ul class="mt-5 flex flex-wrap gap-2" aria-label={`Halaman dalam konsep desain ${design.name}`}>

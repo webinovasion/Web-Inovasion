@@ -1,5 +1,4 @@
 ---
-import { Image } from 'astro:assets';
 
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
@@ -8,6 +7,8 @@ import Footer from '../../components/Footer.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import DesignCard from '../../components/design/DesignCard.astro';
 import DesignDemoNotice from '../../components/design/DesignDemoNotice.astro';
+import DesignGallery from '../../components/design/DesignGallery.astro';
+import DesignPromoCard from '../../components/design/DesignPromoCard.astro';
 import CTA from '../../components/CTA.astro';
 import Contact from '../../components/Contact.astro';
 
@@ -101,7 +102,8 @@ const waHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(design.waMes
             <div>
               <dt class="text-white/50">Contoh tampilan</dt>
               <dd class="mt-0.5 font-semibold text-white">
-                {design.demoBrand} <span class="font-normal text-white/60">(data contoh)</span>
+                {design.demoBrand ?? 'Placeholder nama perusahaan'}
+                <span class="font-normal text-white/60">(data contoh)</span>
               </dd>
             </div>
             <div>
@@ -140,8 +142,9 @@ const waHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(design.waMes
               Halaman dalam konsep {design.name}
             </h2>
             <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
-              Galeri berikut menampilkan {design.screenshots.length} halaman. Klik gambar untuk
-              membuka ukuran penuh, atau lompat ke halaman tertentu lewat tombol di samping.
+              Galeri berikut menampilkan {design.screenshots.length} halaman dalam bentuk pratinjau
+              ringkas bagian atas tiap halaman. Klik gambar untuk membuka halaman penuh dan
+              menggulirnya di jendela pratinjau.
             </p>
           </div>
 
@@ -159,51 +162,7 @@ const waHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(design.waMes
           </nav>
         </div>
 
-        <div class="mt-10 space-y-10 lg:space-y-14">
-          {
-            design.screenshots.map((shot, index) => (
-              <figure
-                id={shot.id}
-                class="scroll-mt-28 overflow-hidden rounded-2xl border border-surface-border bg-white shadow-card"
-              >
-                <figcaption class="flex flex-col gap-3 border-b border-surface-border px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7">
-                  <div>
-                    <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-brand">
-                      Halaman {index + 1}
-                    </p>
-                    <h3 class="mt-1 text-lg font-extrabold text-ink-primary">{shot.title}</h3>
-                  </div>
-                  <p class="max-w-md text-xs leading-relaxed text-ink-secondary sm:text-right">
-                    {shot.caption}
-                  </p>
-                </figcaption>
-
-                <div class="bg-surface-card p-3 sm:p-5">
-                  <a
-                    href={shot.src.src}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="group block"
-                    aria-label={`Buka gambar halaman ${shot.title} ukuran penuh`}
-                  >
-                    <Image
-                      src={shot.src}
-                      alt={shot.alt}
-                      widths={[480, 768, 1100, 1280]}
-                      sizes="(min-width: 1280px) 1100px, (min-width: 768px) 90vw, 100vw"
-                      loading={index === 0 ? 'eager' : 'lazy'}
-                      decoding="async"
-                      class="mx-auto h-auto w-full max-w-[1100px] rounded-lg border border-surface-border bg-white transition duration-300 group-hover:shadow-card"
-                    />
-                  </a>
-                  <p class="mt-3 text-center text-xs text-ink-muted">
-                    Klik gambar untuk membuka ukuran penuh.
-                  </p>
-                </div>
-              </figure>
-            ))
-          }
-        </div>
+        <DesignGallery design={design} />
       </div>
     </section>
 
@@ -290,6 +249,10 @@ const waHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(design.waMes
                   <DesignCard design={item} index={designs.findIndex((entry) => entry.slug === item.slug)} />
                 ))
               }
+            </div>
+
+            <div class="mt-6">
+              <DesignPromoCard />
             </div>
           </div>
         </section>

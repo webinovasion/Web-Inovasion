@@ -14,7 +14,7 @@ import { designs } from '../../data/designs';
 
 const title = 'Pilihan Desain Website Perusahaan Teknik & Industri | Web Inovasion';
 const description =
-  'Pilihan konsep desain website untuk perusahaan teknik, fabrikasi, dan industri. Setiap desain dapat disesuaikan dengan identitas bisnis Anda.';
+  'Pilihan konsep desain website untuk perusahaan teknik, fabrikasi, kontraktor bangunan, dan industri. Setiap desain dapat disesuaikan dengan identitas bisnis Anda.';
 const breadcrumbs = [
   { name: 'Beranda', href: '/' },
   { name: 'Pilihan Desain', href: '/pilihan-desain/' },
@@ -85,6 +85,9 @@ const flexItems = [
 
         <div class="mt-10 grid gap-6 lg:grid-cols-2">
           {designs.map((design, index) => <DesignCard design={design} index={index} />)}
+        </div>
+
+        <div class="mt-6">
           <DesignPromoCard />
         </div>
 

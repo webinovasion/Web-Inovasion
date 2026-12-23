@@ -1,10 +1,28 @@
 import type { ImageMetadata } from 'astro';
 
 import beranda from '../assets/images/pilihan-desain/industrial-navy/beranda.webp';
+import berandaPreview from '../assets/images/pilihan-desain/industrial-navy/beranda-preview.webp';
 import tentangKami from '../assets/images/pilihan-desain/industrial-navy/tentang-kami.webp';
+import tentangKamiPreview from '../assets/images/pilihan-desain/industrial-navy/tentang-kami-preview.webp';
 import layananDetail from '../assets/images/pilihan-desain/industrial-navy/layanan-detail.webp';
+import layananDetailPreview from '../assets/images/pilihan-desain/industrial-navy/layanan-detail-preview.webp';
 import proyekKami from '../assets/images/pilihan-desain/industrial-navy/proyek-kami.webp';
+import proyekKamiPreview from '../assets/images/pilihan-desain/industrial-navy/proyek-kami-preview.webp';
 import kontak from '../assets/images/pilihan-desain/industrial-navy/kontak.webp';
+import kontakPreview from '../assets/images/pilihan-desain/industrial-navy/kontak-preview.webp';
+
+import ktBeranda from '../assets/images/pilihan-desain/konstruksi-tegas/beranda.webp';
+import ktBerandaPreview from '../assets/images/pilihan-desain/konstruksi-tegas/beranda-preview.webp';
+import ktLayanan from '../assets/images/pilihan-desain/konstruksi-tegas/layanan.webp';
+import ktLayananPreview from '../assets/images/pilihan-desain/konstruksi-tegas/layanan-preview.webp';
+import ktProyek from '../assets/images/pilihan-desain/konstruksi-tegas/proyek.webp';
+import ktProyekPreview from '../assets/images/pilihan-desain/konstruksi-tegas/proyek-preview.webp';
+import ktDetailProyek from '../assets/images/pilihan-desain/konstruksi-tegas/detail-proyek.webp';
+import ktDetailProyekPreview from '../assets/images/pilihan-desain/konstruksi-tegas/detail-proyek-preview.webp';
+import ktTentang from '../assets/images/pilihan-desain/konstruksi-tegas/tentang.webp';
+import ktTentangPreview from '../assets/images/pilihan-desain/konstruksi-tegas/tentang-preview.webp';
+import ktKontak from '../assets/images/pilihan-desain/konstruksi-tegas/kontak.webp';
+import ktKontakPreview from '../assets/images/pilihan-desain/konstruksi-tegas/kontak-preview.webp';
 
 export interface DesignPaletteColor {
   name: string;
@@ -17,6 +35,7 @@ export interface DesignScreenshot {
   caption: string;
   alt: string;
   src: ImageMetadata;
+  preview: ImageMetadata;
 }
 
 export interface DesignConcept {
@@ -26,7 +45,7 @@ export interface DesignConcept {
   tagline: string;
   summary: string;
   description: string;
-  demoBrand: string;
+  demoBrand?: string;
   seoTitle: string;
   seoDescription: string;
   palette: readonly DesignPaletteColor[];
@@ -89,6 +108,7 @@ export const designs: readonly DesignConcept[] = [
           'Hero dengan latar bengkel, ringkasan layanan, dan tombol permintaan penawaran.',
         alt: 'Pratinjau halaman Beranda konsep desain Industrial Navy dengan hero navy gelap dan aksen oranye',
         src: beranda,
+        preview: berandaPreview,
       },
       {
         id: 'tentang-kami',
@@ -97,6 +117,7 @@ export const designs: readonly DesignConcept[] = [
           'Profil perusahaan, perjalanan sejak awal berdiri, fasilitas, dan angka pengalaman.',
         alt: 'Pratinjau halaman Tentang Kami konsep desain Industrial Navy',
         src: tentangKami,
+        preview: tentangKamiPreview,
       },
       {
         id: 'layanan-detail',
@@ -105,6 +126,7 @@ export const designs: readonly DesignConcept[] = [
           'Penjelasan satu layanan, spesifikasi teknis, standar pengerjaan, dan alur kerja.',
         alt: 'Pratinjau halaman Layanan Detail konsep desain Industrial Navy',
         src: layananDetail,
+        preview: layananDetailPreview,
       },
       {
         id: 'proyek-kami',
@@ -113,6 +135,7 @@ export const designs: readonly DesignConcept[] = [
           'Daftar proyek dengan filter kategori, foto, lokasi, dan tahun pengerjaan.',
         alt: 'Pratinjau halaman Proyek Kami konsep desain Industrial Navy',
         src: proyekKami,
+        preview: proyekKamiPreview,
       },
       {
         id: 'kontak',
@@ -121,10 +144,111 @@ export const designs: readonly DesignConcept[] = [
           'Informasi kontak, formulir permintaan penawaran, dan jam operasional.',
         alt: 'Pratinjau halaman Kontak konsep desain Industrial Navy',
         src: kontak,
+        preview: kontakPreview,
       },
     ],
     waMessage:
       'Halo Web Inovasion, saya ingin membahas website dengan arah desain Industrial Navy untuk bisnis saya.',
+  },
+  {
+    slug: 'konstruksi-tegas',
+    name: 'Konstruksi Tegas',
+    category: 'Kontraktor bangunan & renovasi',
+    tagline: 'Gaya brutalisme arsitektural yang tegas untuk kontraktor bangunan dan renovasi.',
+    summary:
+      'Memadukan latar beton hangat, tinta hitam, garis siku, dan aksen kuning konstruksi untuk menonjolkan kepastian jadwal, RAB transparan, dan kualitas pengerjaan.',
+    description:
+      'Konstruksi Tegas dirancang untuk kontraktor bangunan, renovasi rumah, ruko, gudang, struktur baja, dan interior yang ingin menekankan ketepatan waktu serta transparansi biaya. Kontras blok hitam, putih, dan kuning konstruksi memberi kesan kokoh, lugas, dan mudah dipindai.',
+    seoTitle: 'Konsep Desain Konstruksi Tegas | Web Inovasion',
+    seoDescription:
+      'Konsep desain website Konstruksi Tegas bergaya brutalisme arsitektural untuk kontraktor bangunan: kontras beton, hitam, dan kuning. Lihat enam halaman.',
+    palette: [
+      { name: 'Beton Hangat', hex: '#E8E6E1' },
+      { name: 'Tinta Hitam', hex: '#141414' },
+      { name: 'Kuning Konstruksi', hex: '#FFC400' },
+      { name: 'Putih Kapur', hex: '#F5F4F1' },
+      { name: 'Abu Muted', hex: '#4A4945' },
+    ],
+    typography: [
+      'Headline: Barlow Condensed, kapital dan tegas',
+      'Teks isi: Inter, jelas untuk penjelasan teknis',
+      'Label & navigasi: Barlow Condensed uppercase',
+    ],
+    highlights: [
+      'Kontras blok hitam, putih, dan kuning konstruksi',
+      'Sudut tajam dengan garis batas hitam satu piksel',
+      'Kartu layanan, proyek, dan RAB yang mudah dipindai',
+      'Tanpa gradasi dan bayangan agar terasa kokoh serta lugas',
+    ],
+    bestFor: [
+      'Kontraktor bangunan dan renovasi rumah',
+      'Pembangun ruko, gudang, dan struktur baja',
+      'Penyedia jasa interior dan maintenance gedung',
+      'Badan usaha konstruksi yang ingin menonjolkan legalitas',
+    ],
+    adaptables: [
+      'Palet kuning, hitam, atau warna identitas lain dapat disesuaikan',
+      'Jumlah dan urutan halaman mengikuti paket yang dipilih',
+      'Foto proyek, layanan, dan data perusahaan diisi dari materi Anda',
+    ],
+    screenshots: [
+      {
+        id: 'beranda',
+        title: 'Beranda',
+        caption:
+          'Hero proyek konstruksi, ringkasan layanan, keunggulan kerja, portofolio, dan alur konsultasi.',
+        alt: 'Pratinjau halaman Beranda konsep desain Konstruksi Tegas untuk kontraktor bangunan dengan aksen kuning dan hitam',
+        src: ktBeranda,
+        preview: ktBerandaPreview,
+      },
+      {
+        id: 'layanan',
+        title: 'Layanan',
+        caption:
+          'Enam kategori layanan konstruksi lengkap dengan ruang lingkup pekerjaan dan tombol tanya layanan.',
+        alt: 'Pratinjau halaman Layanan konsep desain Konstruksi Tegas dengan daftar layanan kontraktor',
+        src: ktLayanan,
+        preview: ktLayananPreview,
+      },
+      {
+        id: 'proyek',
+        title: 'Proyek',
+        caption:
+          'Portofolio proyek dengan filter kategori, luas bangunan, durasi, serta studi renovasi sebelum–sesudah.',
+        alt: 'Pratinjau halaman Proyek konsep desain Konstruksi Tegas dengan kartu portofolio bangunan',
+        src: ktProyek,
+        preview: ktProyekPreview,
+      },
+      {
+        id: 'detail-proyek',
+        title: 'Detail Proyek',
+        caption:
+          'Studi kasus proyek berisi kebutuhan klien, tantangan lapangan, solusi, dan hasil pekerjaan.',
+        alt: 'Pratinjau halaman Detail Proyek konsep desain Konstruksi Tegas',
+        src: ktDetailProyek,
+        preview: ktDetailProyekPreview,
+      },
+      {
+        id: 'tentang',
+        title: 'Tentang',
+        caption:
+          'Profil badan usaha, cara kerja, struktur tim, legalitas, dan penerapan keselamatan kerja (K3).',
+        alt: 'Pratinjau halaman Tentang konsep desain Konstruksi Tegas dengan profil perusahaan kontraktor',
+        src: ktTentang,
+        preview: ktTentangPreview,
+      },
+      {
+        id: 'kontak',
+        title: 'Kontak',
+        caption:
+          'Formulir konsultasi proyek dengan validasi WhatsApp serta panel informasi kantor dan tim.',
+        alt: 'Pratinjau halaman Kontak konsep desain Konstruksi Tegas dengan formulir dan informasi kantor',
+        src: ktKontak,
+        preview: ktKontakPreview,
+      },
+    ],
+    waMessage:
+      'Halo Web Inovasion, saya ingin membahas website dengan arah desain Konstruksi Tegas untuk bisnis kontraktor bangunan saya.',
   },
 ];
 

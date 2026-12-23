@@ -1,7 +1,6 @@
 ---
 import { designs } from '../../data/designs';
 import DesignCard from './DesignCard.astro';
-import DesignPromoCard from './DesignPromoCard.astro';
 
 const featuredDesigns = designs.slice(0, 2);
 ---
@@ -38,7 +37,6 @@ const featuredDesigns = designs.slice(0, 2);
 
     <div class="mt-10 grid gap-6 lg:grid-cols-2">
       {featuredDesigns.map((design, index) => <DesignCard design={design} index={index} />)}
-      {featuredDesigns.length < 2 && <DesignPromoCard />}
     </div>
 
     <p class="mt-5 max-w-3xl text-xs leading-relaxed text-ink-muted">

@@ -13,14 +13,14 @@ const points = [
 ];
 ---
 
-<aside class="relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#10131b] p-6 text-white sm:p-8">
+<aside class="relative flex h-full flex-col justify-between gap-8 overflow-hidden rounded-2xl border border-white/10 bg-[#10131b] p-6 text-white sm:p-8 lg:flex-row lg:items-end">
   <div
     class="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-brand/25 blur-3xl"
     aria-hidden="true"
   >
   </div>
 
-  <div class="relative">
+  <div class="relative max-w-2xl">
     <p class="text-xs font-bold uppercase tracking-[0.14em] text-brand-light">Butuh arah lain?</p>
     <h3 class="mt-2 text-2xl font-extrabold tracking-tight text-white">
       Punya referensi desain sendiri?
@@ -30,7 +30,7 @@ const points = [
       disesuaikan dengan identitas usaha, lalu diwujudkan sesuai paket dan fitur yang dipilih.
     </p>
 
-    <ul class="mt-6 space-y-3 text-sm text-white/75">
+    <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm text-white/75">
       {
         points.map((point) => (
           <li class="flex gap-2.5">
@@ -55,7 +55,7 @@ const points = [
     </ul>
   </div>
 
-  <div class="relative mt-8 flex flex-wrap items-center gap-3 border-t border-white/10 pt-6">
+  <div class="relative flex flex-wrap items-center gap-3 border-t border-white/10 pt-6 lg:shrink-0 lg:border-t-0 lg:pt-0">
     <a
       href={waHref}
       target="_blank"
