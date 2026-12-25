@@ -26,7 +26,7 @@ export const siteData = {
   logoMark: "/assets/images/logo/logo_web_inovasion.webp",
   defaultTitle: "Jasa Website untuk Perusahaan Teknik dan Industri | Web Inovasion",
   defaultDescription:
-    "Website untuk perusahaan teknik, industri, kontraktor, dan supplier. Lihat layanan Profil Bisnis, Company Profile, Katalog dengan Dashboard, dan Landing Page.",
+    "Website untuk perusahaan teknik, industri, kontraktor, supplier, dan rental alat. Lihat layanan Profil Bisnis, Company Profile, Katalog dengan Dashboard, dan Landing Page.",
   defaultOgImage: "/assets/images/og-webinovasion.png",
   analyticsId: "G-R1D3PJ8FHK",
   locale: "id-ID",

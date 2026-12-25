@@ -2,7 +2,11 @@
 import { siteData } from '../data/site';
 
 const WA_NUMBER = siteData.contact.phone.replace('+', '');
-const services = siteData.services.map(({ name }) => name);
+const services = [
+  ...siteData.services.map(({ name }) => name),
+  'Website Supplier / Distributor',
+  'Website Rental Alat',
+];
 const budgets = [
   'Rp 2,5 – 4,5 juta',
   'Rp 4,5 – 8,5 juta',

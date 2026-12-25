@@ -1,0 +1,327 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Pricing from '../components/Pricing.astro';
+import Workflow from '../components/Workflow.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import Contact from '../components/Contact.astro';
+
+import { siteData } from '../data/site';
+
+const [profilePackage, companyPackage, catalogPackage] = siteData.packages;
+
+const waNumber = siteData.contact.phone.replace(/\D/g, '');
+const waHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(
+  'Halo Web Inovasion, saya ingin konsultasi pembuatan website untuk supplier/distributor.',
+)}`;
+
+const title = 'Jasa Website Supplier & Distributor | Katalog Produk B2B | Web Inovasion';
+const description =
+  'Jasa pembuatan website untuk supplier dan distributor. Tampilkan profil perusahaan, katalog produk, spesifikasi, dan tombol minta penawaran via WhatsApp. Cocok untuk bisnis B2B.';
+
+const breadcrumbs = [
+  { name: 'Beranda', href: '/' },
+  { name: 'Jasa Website Supplier & Distributor', href: '/jasa-website-supplier-distributor/' },
+];
+
+const problems = [
+  {
+    title: 'Katalog masih berupa PDF atau foto chat',
+    description:
+      'Calon buyer sulit mencari produk, membandingkan spesifikasi, dan kembali melihat penawaran Anda saat dibutuhkan.',
+  },
+  {
+    title: 'Buyer mengulang pertanyaan spesifikasi',
+    description:
+      'Tanpa halaman produk yang rapi, tim Anda harus menjelaskan spek, ukuran, dan ketersediaan berulang kali lewat WhatsApp.',
+  },
+  {
+    title: 'Perusahaan sulit divalidasi',
+    description:
+      'Buyer B2B biasanya mengecek legalitas, pengalaman, dan produk sebelum meminta penawaran. Website resmi membantu membangun kepercayaan.',
+  },
+];
+
+const outcomes = [
+  {
+    title: 'Katalog produk lebih mudah dicari',
+    description:
+      'Produk ditampilkan dengan foto, kategori, dan spesifikasi utama agar buyer cepat menemukan item yang cocok.',
+  },
+  {
+    title: 'Permintaan penawaran lebih terarah',
+    description:
+      'Tombol WhatsApp atau formulir bisa ditempatkan di halaman produk sehingga buyer langsung menanyakan item yang diinginkan.',
+  },
+  {
+    title: 'Profil perusahaan terlihat kredibel',
+    description:
+      'Halaman profil, area layanan, klien/proyek, dan kontak membuat bisnis Anda lebih meyakinkan untuk kerja sama B2B.',
+  },
+  {
+    title: 'Bisa dikelola sendiri (opsional)',
+    description:
+      'Jika produk sering berubah, paket Katalog dengan Dashboard memungkinkan tim Anda memperbarui data produk sesuai lingkup yang disepakati.',
+  },
+];
+
+const included = [
+  'Struktur halaman profil perusahaan dan produk',
+  'Katalog produk dengan foto dan spesifikasi utama',
+  'Tombol WhatsApp / minta penawaran per produk',
+  'Halaman kontak, lokasi, dan area layanan',
+  'Desain responsif untuk HP dan desktop',
+  'Pengaturan SEO on-page dasar',
+  'Domain & shared hosting tahun pertama (sesuai paket)',
+];
+
+const catalogFields = [
+  'Nama produk / alat',
+  'Kategori',
+  'Foto produk',
+  'Spesifikasi singkat (ukuran, material, kapasitas, dll.)',
+  'Status (opsional: tersedia / indent / habis)',
+  'Tombol WhatsApp “Minta Penawaran”',
+];
+
+const faqs = [
+  {
+    q: 'Berapa biaya pembuatan website supplier atau distributor?',
+    a: `Untuk kebutuhan profil perusahaan dengan katalog sederhana, biasanya mulai dari paket ${companyPackage.name} (${companyPackage.price}). Jika Anda butuh dashboard untuk mengelola produk sendiri, gunakan paket ${catalogPackage.name} (${catalogPackage.price}).`,
+  },
+  {
+    q: 'Apakah bisa menampilkan katalog tanpa harga?',
+    a: 'Bisa. Banyak bisnis B2B memilih menampilkan spesifikasi produk tanpa harga dan mengarahkan buyer ke tombol "Minta Penawaran" via WhatsApp atau formulir.',
+  },
+  {
+    q: 'Apakah saya bisa mengelola produk sendiri?',
+    a: `Bisa jika memilih paket ${catalogPackage.name}. Anda akan mendapat dashboard admin untuk mengelola satu jenis katalog sesuai kolom yang disepakati. Untuk paket tanpa dashboard, perubahan konten bisa diminta sebagai pekerjaan tambahan.`,
+  },
+  {
+    q: 'Apakah cocok untuk bisnis rental alat?',
+    a: 'Cocok. Anda bisa menampilkan daftar alat, spesifikasi, foto, dan tombol minta penawaran. Jika butuh status ketersediaan sederhana, bisa dibahas. Untuk sistem booking kalender kompleks, itu termasuk lingkup custom terpisah.',
+  },
+  {
+    q: 'Apakah website bisa terhubung ke WhatsApp?',
+    a: 'Ya. Tombol WhatsApp bisa dipasang di halaman utama, halaman kontak, dan halaman produk agar calon buyer langsung menghubungi Anda dengan konteks yang jelas.',
+  },
+  {
+    q: 'Apakah termasuk domain dan hosting?',
+    a: `Paket utama termasuk domain .com dan shared hosting tahun pertama. Perpanjangan tahun berikutnya diperkirakan ${siteData.renewal.annualDisplay}.`,
+  },
+];
+
+const relatedLinks = [
+  { href: '/layanan/company-profile/', label: 'Layanan Company Profile' },
+  { href: '/layanan/katalog-dashboard/', label: 'Layanan Katalog dengan Dashboard' },
+  { href: '/jasa-pembuatan-website-bekasi/', label: 'Jasa Pembuatan Website Bekasi' },
+  { href: '/proyek/', label: 'Lihat contoh proyek' },
+];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  canonical="/jasa-website-supplier-distributor/"
+  pageType="service"
+  serviceName="Jasa Website Supplier & Distributor"
+  serviceDescription={description}
+  areaServed={['Indonesia', 'Bekasi', 'Jawa Barat']}
+  breadcrumbs={breadcrumbs.map(({ name, href }) => ({ name, url: href }))}
+>
+  <Header ctaHref="#contact" />
+
+  <main id="main-content" tabindex="-1">
+    <div class="border-b border-surface-border bg-white">
+      <div class="container-custom py-4">
+        <Breadcrumb items={breadcrumbs} />
+      </div>
+    </div>
+
+    <section class="relative overflow-hidden bg-[#10131b] py-16 text-white lg:py-24" aria-labelledby="supplier-hero-heading">
+      <div class="pointer-events-none absolute left-1/2 top-0 h-[30rem] w-[30rem] -translate-x-1/2 rounded-full bg-brand-light/10 blur-3xl" aria-hidden="true"></div>
+      <div class="container-custom relative z-[1] grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+        <div>
+          <span class="inline-flex items-center gap-2 rounded-full border border-brand-light/20 bg-brand-light/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-brand-light">
+            Website untuk Supplier & Distributor
+          </span>
+          <h1 id="supplier-hero-heading" class="mt-5 max-w-3xl text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+            Website Supplier & Distributor yang Membantu Buyer Minta Penawaran
+          </h1>
+          <p class="mt-5 max-w-2xl text-sm leading-relaxed text-white/70 sm:text-base">
+            Tampilkan profil perusahaan, katalog produk, spesifikasi, dan kontak dalam satu website yang rapi. Cocok untuk supplier, distributor, dan bisnis rental alat yang ingin terlihat lebih profesional dan mudah dihubungi.
+          </p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href={waHref} target="_blank" rel="noopener noreferrer" data-wa-location="supplier-hero" class="inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-hover">
+              Konsultasi via WhatsApp
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#paket" class="inline-flex items-center rounded-lg border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-brand-light hover:text-brand-light">
+              Lihat rekomendasi paket
+            </a>
+          </div>
+          <p class="mt-6 text-sm leading-relaxed text-white/55">
+            Cocok untuk bisnis B2B. Fokus pada kejelasan produk, kepercayaan, dan kemudahan kontak.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-white/10 bg-[#1b1e27] p-6 shadow-card sm:p-8">
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand-light">Yang bisa ditampilkan</p>
+          <ul class="mt-5 space-y-3 text-sm text-white/75">
+            {included.slice(0, 6).map((item) => (
+              <li class="flex gap-2.5">
+                <span class="text-brand-light" aria-hidden="true">✓</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="mt-5 text-xs leading-relaxed text-white/50">
+            Lingkup final disesuaikan dengan kebutuhan bisnis dan jumlah produk.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white py-20 lg:py-28" aria-labelledby="supplier-problems-heading">
+      <div class="container-custom">
+        <div class="max-w-3xl">
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">Masalah yang sering terjadi</p>
+          <h2 id="supplier-problems-heading" class="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-ink-primary lg:text-4xl">
+            Kenapa supplier & distributor butuh website yang rapi?
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-ink-secondary">
+            Saat buyer mencari produk atau vendor, mereka butuh informasi yang cepat dipahami: siapa Anda, apa yang dijual, spesifikasinya, dan bagaimana cara minta penawaran.
+          </p>
+        </div>
+        <div class="mt-10 grid gap-5 md:grid-cols-3">
+          {problems.map((problem, index) => (
+            <article class="rounded-2xl border border-surface-border bg-surface-base p-6">
+              <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-muted text-xs font-bold text-brand">0{index + 1}</span>
+              <h3 class="mt-4 text-lg font-bold text-ink-primary">{problem.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-secondary">{problem.description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="border-y border-surface-border bg-surface-base py-20 lg:py-28" aria-labelledby="supplier-outcomes-heading">
+      <div class="container-custom grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">Hasil yang diharapkan</p>
+          <h2 id="supplier-outcomes-heading" class="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-ink-primary lg:text-4xl">
+            Bukan sekadar online, tapi memudahkan buyer mengambil langkah
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-ink-secondary">
+            Website yang baik untuk supplier/distributor bukan hanya soal tampilan. Yang penting: produk mudah dipahami, perusahaan terlihat kredibel, dan buyer tahu cara menghubungi Anda.
+          </p>
+          <div class="mt-8 rounded-2xl border border-brand-border bg-white p-6">
+            <p class="text-sm font-bold text-ink-primary">Contoh informasi per produk yang bisa ditampilkan</p>
+            <ul class="mt-4 grid gap-2.5 sm:grid-cols-2">
+              {catalogFields.map((field) => (
+                <li class="flex gap-2.5 text-sm leading-relaxed text-ink-secondary">
+                  <span class="mt-0.5 text-brand" aria-hidden="true">✓</span>
+                  <span>{field}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          {outcomes.map((item) => (
+            <article class="rounded-2xl border border-surface-border bg-white p-5">
+              <h3 class="text-base font-bold text-ink-primary">{item.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-secondary">{item.description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="paket" class="bg-white py-20 lg:py-28" aria-labelledby="supplier-packages-heading">
+      <div class="container-custom">
+        <div class="max-w-3xl">
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">Rekomendasi paket</p>
+          <h2 id="supplier-packages-heading" class="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-ink-primary lg:text-4xl">
+            Pilih paket sesuai jumlah produk dan cara kelola katalog
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-ink-secondary">
+            Tidak perlu paket baru yang rumit. Untuk sebagian besar supplier/distributor, dua paket ini sudah cukup.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-5 md:grid-cols-2">
+          <article class="rounded-2xl border border-surface-border bg-surface-base p-6">
+            <p class="text-xs font-bold uppercase tracking-[0.14em] text-brand">Untuk profil + katalog sederhana</p>
+            <h3 class="mt-2 text-2xl font-bold text-ink-primary">{companyPackage.name}</h3>
+            <p class="mt-1 text-lg font-extrabold text-brand">{companyPackage.price}</p>
+            <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
+              Cocok jika Anda ingin menampilkan profil perusahaan, layanan, beberapa produk/galeri, dan formulir permintaan penawaran.
+            </p>
+            <ul class="mt-4 space-y-2 text-sm text-ink-secondary">
+              <li class="flex gap-2"><span class="text-brand">✓</span>Hingga 6 halaman</li>
+              <li class="flex gap-2"><span class="text-brand">✓</span>Galeri produk/proyek</li>
+              <li class="flex gap-2"><span class="text-brand">✓</span>Form permintaan penawaran</li>
+              <li class="flex gap-2"><span class="text-brand">✓</span>SEO on-page dasar</li>
+            </ul>
+          </article>
+
+          <article class="rounded-2xl border-2 border-brand/30 bg-white p-6 shadow-card">
+            <p class="text-xs font-bold uppercase tracking-[0.14em] text-brand">Untuk produk banyak & sering update</p>
+            <h3 class="mt-2 text-2xl font-bold text-ink-primary">{catalogPackage.name}</h3>
+            <p class="mt-1 text-lg font-extrabold text-brand">{catalogPackage.price}</p>
+            <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
+              Cocok untuk supplier/distributor/rental alat yang perlu dashboard untuk menambah, mengubah, dan mengelola katalog sendiri.
+            </p>
+            <ul class="mt-4 space-y-2 text-sm text-ink-secondary">
+              <li class="flex gap-2"><span class="text-brand">✓</span>Dashboard admin katalog</li>
+              <li class="flex gap-2"><span class="text-brand">✓</span>1 jenis katalog + kolom disepakati</li>
+              <li class="flex gap-2"><span class="text-brand">✓</span>CTA WhatsApp/form per item</li>
+              <li class="flex gap-2"><span class="text-brand">✓</span>Panduan penggunaan dashboard</li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="mt-6 text-sm leading-relaxed text-ink-secondary">
+          Catatan: paket katalog ini untuk katalog produk/alat, bukan e-commerce penuh (keranjang, payment gateway, ongkir otomatis). Kebutuhan di luar itu bisa dibahas sebagai scope custom.
+        </p>
+      </div>
+    </section>
+
+    <Pricing />
+
+    <Workflow />
+
+    <section class="bg-surface-base py-16 lg:py-20" aria-labelledby="supplier-links-heading">
+      <div class="container-custom">
+        <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">Lihat juga</p>
+        <h2 id="supplier-links-heading" class="mt-2 text-2xl font-extrabold tracking-tight text-ink-primary md:text-3xl">
+          Halaman terkait
+        </h2>
+        <div class="mt-6 flex flex-wrap gap-3">
+          {relatedLinks.map((link) => (
+            <a href={link.href} class="inline-flex items-center rounded-lg border border-surface-border bg-white px-4 py-2.5 text-sm font-semibold text-ink-secondary transition hover:border-brand hover:text-brand">
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <FAQ
+      pagePath="/jasa-website-supplier-distributor"
+      heading="Pertanyaan seputar website supplier & distributor"
+      description="Jawaban singkat untuk pertanyaan yang sering muncul sebelum membuat website katalog atau company profile untuk bisnis supplier/distributor."
+      items={faqs}
+    />
+
+    <CTA />
+
+    <Contact />
+  </main>
+
+  <Footer />
+</BaseLayout>
