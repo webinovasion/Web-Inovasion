@@ -266,15 +266,15 @@ export const designs: readonly DesignConcept[] = [
   {
     slug: 'katalog-b2b',
     name: 'Katalog B2B',
-    category: 'Distributor & supplier bahan bangunan',
-    tagline: 'Katalog grosir yang padat data dan cepat dipindai untuk supplier bahan bangunan.',
+    category: 'Distributor, supplier & rental alat',
+    tagline: 'Katalog produk/alat yang padat data dan cepat dipindai untuk supplier, distributor, dan rental alat.',
     summary:
-      'Menyatukan kertas hangat, tinta gelap, garis tipis, dan aksen hijau tua dalam grid rapat untuk menampilkan katalog SKU, ketersediaan stok, dan daftar permintaan penawaran.',
+      'Menyatukan kertas hangat, tinta gelap, garis tipis, dan aksen hijau tua dalam grid rapat untuk menampilkan katalog SKU/unit, spesifikasi, ketersediaan, dan daftar permintaan penawaran.',
     description:
-      'Katalog B2B dirancang untuk distributor bahan bangunan, supplier perlengkapan industri, dan toko material yang melayani pembelian grosir. Tata letaknya mengikuti buku daftar harga gudang: tabel rapat, tipografi monospaced untuk SKU dan satuan, serta alur tambah barang ke daftar penawaran tanpa menampilkan harga di katalog. Seluruh angka katalog, merek, dan nama produk pada gambar adalah data contoh.',
-    seoTitle: 'Konsep Desain Katalog B2B | Web Inovasion',
+      'Katalog B2B dirancang untuk distributor bahan bangunan, supplier perlengkapan industri, toko material, hingga bisnis rental alat yang perlu menampilkan daftar produk atau unit secara rapi. Tata letaknya mengikuti buku daftar harga gudang: tabel rapat, tipografi monospaced untuk SKU/kode unit dan satuan, serta alur tambah item ke daftar penawaran via WhatsApp (tanpa harga wajib tampil). Seluruh angka katalog, merek, dan nama produk pada gambar adalah data contoh.',
+    seoTitle: 'Konsep Desain Katalog B2B untuk Supplier & Rental Alat | Web Inovasion',
     seoDescription:
-      'Konsep desain website Katalog B2B bergaya utilitarian untuk distributor bahan bangunan: katalog SKU, filter produk, dan daftar permintaan penawaran. Lihat enam halaman.',
+      'Konsep desain website Katalog B2B bergaya utilitarian untuk supplier, distributor, dan rental alat: katalog SKU/unit, filter, detail spesifikasi, dan daftar permintaan penawaran. Lihat enam halaman.',
     palette: [
       { name: 'Hijau Gudang', hex: '#0F5C3F' },
       { name: 'Kertas Hangat', hex: '#F7F7F4' },
@@ -296,8 +296,8 @@ export const designs: readonly DesignConcept[] = [
     bestFor: [
       'Distributor dan grosir bahan bangunan',
       'Supplier perlengkapan industri dan komponen proyek',
-      'Toko material yang melayani kontraktor dan tim pengadaan',
-      'Agen produk teknik dengan katalog SKU yang banyak',
+      'Bisnis rental alat proyek (genset, scaffolding, alat berat)',
+      'Toko material atau agen yang melayani kontraktor dan tim pengadaan',
     ],
     adaptables: [
       'Palet hijau, tinta, atau warna identitas lain dapat disesuaikan',
@@ -361,7 +361,7 @@ export const designs: readonly DesignConcept[] = [
       },
     ],
     waMessage:
-      'Halo Web Inovasion, saya ingin membahas website dengan arah desain Katalog B2B untuk bisnis distributor bahan bangunan saya.',
+      'Halo Web Inovasion, saya ingin membahas website dengan arah desain Katalog B2B untuk bisnis supplier/distributor atau rental alat saya.',
   },
 ];
 
