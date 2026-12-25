@@ -72,14 +72,13 @@ export const siteData = {
     jobTitle: "Web Developer",
     url: "/tentang/",
     photo: profilePhoto,
-    background: "Saya adalah web developer di balik Web Inovasion, dengan fokus pada pengembangan website yang profesional, fungsional, dan berorientasi pada kebutuhan bisnis. Saya percaya bahwa website yang baik bukan hanya tentang tampilan, tetapi juga tentang bagaimana teknologi dapat membantu bisnis membangun kepercayaan, menjangkau pelanggan, dan berkembang secara berkelanjutan.",
+    background: "Saya Rayhan Nurahman, web developer yang menangani Web Inovasion. Saya menyusun struktur halaman, mengembangkan website, dan berkoordinasi langsung dengan pemilik usaha selama pengerjaan. Fokus saya adalah kebutuhan perusahaan teknik, kontraktor, supplier, dan usaha lokal.",
   },
   packages: [
     {
       name: "Profil Bisnis",
       price: "Rp2.500.000",
       priceNote: "Untuk UMKM yang butuh situs ringkas",
-      popular: false,
       features: [
         "Hingga 3 halaman",
         "Profil usaha, layanan atau produk, dan kontak",
@@ -96,7 +95,6 @@ export const siteData = {
       name: "Company Profile",
       price: "Rp4.500.000",
       priceNote: "Untuk bisnis dengan layanan dan proyek yang perlu dijelaskan",
-      popular: true,
       features: [
         "Hingga 6 halaman",
         "Profil, layanan, produk atau keahlian, proyek, dan kontak",
@@ -114,7 +112,6 @@ export const siteData = {
       name: "Katalog dengan Dashboard",
       price: "Mulai Rp8.500.000",
       priceNote: "Untuk bisnis yang ingin mengelola katalog sendiri",
-      popular: false,
       features: [
         "Hingga 6 halaman publik",
         "Satu jenis katalog yang dikelola melalui dashboard",

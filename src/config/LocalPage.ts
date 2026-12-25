@@ -418,7 +418,7 @@ export const localPages = {
         icon: "code",
         title: "Bisa dikembangkan saat kebutuhan bertambah",
         description:
-          "Saat usaha membutuhkan katalog yang dikelola sendiri atau halaman lain, lingkarinya dapat didiskusikan sebagai tahap berikutnya.",
+          "Saat usaha membutuhkan katalog yang dikelola sendiri atau halaman lain, lingkupnya dapat didiskusikan sebagai tahap berikutnya.",
       },
     ],
   },

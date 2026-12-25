@@ -4,30 +4,18 @@ import { siteData } from '../data/site';
 const whatsappNumber = siteData.contact.phone.replace('+', '');
 const packages = siteData.packages;
 
-const sharedBenefits = [
+const projectNotes = [
   {
-    title: 'Desain Responsif',
-    description: 'Tampilan menyesuaikan perangkat HP, tablet, dan desktop.',
+    title: 'Materi',
+    description: 'Klien menyiapkan teks, foto, dan informasi bisnis yang akan ditampilkan.',
   },
   {
-    title: 'Optimasi Teknis Dasar',
-    description: 'Struktur website dibuat dengan memperhatikan performa dan kemudahan penggunaan.',
+    title: 'Jadwal',
+    description: 'Estimasi mulai 7 hari kerja setelah materi lengkap. Fitur dan revisi dapat memengaruhi durasi.',
   },
   {
-    title: 'Konsultasi Awal Gratis',
-    description: 'Diskusikan kebutuhan dan ruang lingkup proyek sebelum mulai.',
-  },
-  {
-    title: 'Revisi Sesuai Paket',
-    description: 'Jumlah dan cakupan revisi mengikuti ketentuan paket yang dipilih.',
-  },
-  {
-    title: 'Domain dan Hosting Tahun Pertama',
-    description: 'Domain dan shared hosting termasuk di harga paket untuk periode tahun pertama.',
-  },
-  {
-    title: 'Estimasi Mulai 7 Hari Kerja',
-    description: 'Dihitung setelah materi lengkap; fitur dan revisi dapat memengaruhi durasi.',
+    title: 'Lingkup',
+    description: 'Jumlah halaman dan fitur disepakati sebelum pengerjaan dimulai.',
   },
 ];
 ---
@@ -71,56 +59,36 @@ const sharedBenefits = [
               'relative flex h-full flex-col rounded-2xl border p-6',
               'transition-all duration-300 hover:-translate-y-1',
               'lg:p-7',
-              tier.popular
-                ? 'border-brand bg-brand shadow-glow-sm'
-                : 'border-surface-border bg-white hover:border-brand/35 hover:shadow-card',
+              'border-surface-border bg-white hover:border-brand/35 hover:shadow-card',
             ]}
           >
-            {tier.popular && (
-              <span
-                class="absolute -top-3 left-1/2 -translate-x-1/2
-                         whitespace-nowrap rounded-full bg-ink-primary
-                         px-4 py-1.5 text-[10px] font-bold tracking-wide text-white"
-              >
-                Company profile lengkap
-              </span>
-            )}
-
             <div class="mb-5">
-              <h3 class:list={['mb-2 text-sm font-bold', tier.popular ? 'text-white' : 'text-ink-muted']}>
+              <h3 class="mb-2 text-sm font-bold text-ink-muted">
                 {tier.name}
               </h3>
 
-              <p
-                class:list={[
-                  'text-3xl font-extrabold leading-tight tracking-tight lg:text-[2rem]',
-                  tier.popular ? 'text-white' : 'text-ink-primary',
-                ]}
-              >
+              <p class="text-3xl font-extrabold leading-tight tracking-tight text-ink-primary lg:text-[2rem]">
                 {tier.price}
               </p>
 
-              <p class:list={['mt-2 text-xs leading-relaxed', tier.popular ? 'text-white/90' : 'text-ink-secondary']}>
+              <p class="mt-2 text-xs leading-relaxed text-ink-secondary">
                 {tier.priceNote}
               </p>
             </div>
 
-            <div class:list={['mb-5 h-px', tier.popular ? 'bg-white/20' : 'bg-surface-border']} />
+            <div class="mb-5 h-px bg-surface-border" />
 
             <ul class="mb-7 flex flex-1 flex-col gap-3">
               {tier.features.map((feature) => (
                 <li
-                  class:list={[
-                    'flex items-start gap-2.5 text-sm leading-relaxed',
-                    tier.popular ? 'text-white/95' : 'text-ink-secondary',
-                  ]}
+                  class="flex items-start gap-2.5 text-sm leading-relaxed text-ink-secondary"
                 >
                   <svg
                     width="17"
                     height="17"
                     viewBox="0 0 24 24"
                     fill="none"
-                    stroke={tier.popular ? '#FFFFFF' : '#0F766E'}
+                    stroke="#0F766E"
                     stroke-width="2.5"
                     stroke-linecap="round"
                     stroke-linejoin="round"
@@ -143,9 +111,7 @@ const sharedBenefits = [
               class:list={[
                 'mt-auto block rounded-xl px-4 py-3 text-center',
                 'text-sm font-bold transition-colors duration-200',
-                tier.popular
-                  ? 'bg-white text-brand hover:bg-teal-50'
-                  : 'border border-surface-border bg-surface-raised text-brand hover:border-brand hover:bg-brand-muted',
+                'border border-surface-border bg-surface-raised text-brand hover:border-brand hover:bg-brand-muted',
               ]}
             >
               {tier.cta}
@@ -174,46 +140,22 @@ const sharedBenefits = [
       </a>
     </div>
 
-    <div class="mt-14">
+    <div class="mt-14 border-t border-surface-border pt-8">
       <div class="mb-6 max-w-2xl">
-        <p class="mb-2 text-xs font-bold uppercase tracking-widest text-brand">Termasuk dalam Paket</p>
-
-        <h3 class="mb-3 text-2xl font-extrabold tracking-tight text-ink-primary">Hal yang Sudah Diperhitungkan</h3>
-
+        <h3 class="mb-2 text-2xl font-extrabold tracking-tight text-ink-primary">Sebelum pengerjaan dimulai</h3>
         <p class="text-sm leading-relaxed text-ink-secondary">
-          Setiap paket mencantumkan lingkup yang jelas. Detail halaman dan fitur disepakati sebelum pengerjaan dimulai.
+          Tiga hal ini disepakati agar persiapan, jadwal, dan hasil website punya acuan yang sama.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {sharedBenefits.map((benefit) => (
-          <div class="flex items-start gap-3 rounded-xl border border-surface-border bg-surface-base p-5">
-            <div
-              class="flex h-10 w-10 flex-shrink-0 items-center justify-center
-                       rounded-xl border border-brand-border bg-brand-muted text-brand"
-              aria-hidden="true"
-            >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
-            </div>
-
-            <div>
-              <h4 class="mb-1 text-sm font-bold text-ink-primary">{benefit.title}</h4>
-              <p class="text-sm leading-relaxed text-ink-secondary">{benefit.description}</p>
-            </div>
+      <dl class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+        {projectNotes.map((note) => (
+          <div class="border-t border-surface-border pt-4">
+            <dt class="mb-2 text-sm font-bold text-ink-primary">{note.title}</dt>
+            <dd class="text-sm leading-relaxed text-ink-secondary">{note.description}</dd>
           </div>
         ))}
-      </div>
+      </dl>
     </div>
 
     <div

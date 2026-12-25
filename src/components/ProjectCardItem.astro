@@ -9,22 +9,30 @@ interface Props {
 }
 
 const { project, index } = Astro.props;
+const featured = index === 0;
 ---
 
-<article class="group grid overflow-hidden rounded-2xl border border-surface-border bg-surface-base lg:grid-cols-2 lg:rounded-3xl">
+<article
+  class:list={[
+    'group grid overflow-hidden border border-surface-border bg-surface-base',
+    featured
+      ? 'rounded-2xl lg:grid-cols-[1.15fr_0.85fr] lg:rounded-3xl'
+      : 'rounded-xl lg:grid-cols-[0.8fr_1.2fr]',
+  ]}
+>
   <a
     href={`/proyek/${project.slug}/`}
     aria-label={`Baca studi kasus ${project.nama}`}
     class:list={[
       'relative block overflow-hidden bg-surface-card',
-      index % 2 === 1 ? 'lg:order-2' : '',
+      featured ? 'lg:min-h-[27rem]' : 'lg:min-h-[19rem]',
     ]}
   >
     <Image
       src={project.gambar}
       alt={`Tampilan website ${project.nama}`}
       widths={[240, 480]}
-      sizes="(min-width: 1024px) 50vw, 100vw"
+      sizes={featured ? '(min-width: 1024px) 60vw, 100vw' : '(min-width: 1024px) 40vw, 100vw'}
       loading="lazy"
       decoding="async"
       class="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.025] lg:absolute lg:inset-0 lg:h-full lg:aspect-auto"
@@ -33,12 +41,14 @@ const { project, index } = Astro.props;
 
   <div
     class:list={[
-      'p-6 sm:p-8 lg:flex lg:flex-col lg:justify-center lg:p-10',
-      index % 2 === 1 ? 'lg:order-1' : '',
+      'p-6 sm:p-8 lg:flex lg:flex-col lg:justify-center',
+      featured ? 'lg:p-10' : 'lg:p-8',
     ]}
   >
+    {featured && <p class="mb-4 text-xs font-bold uppercase tracking-[0.16em] text-brand">Proyek utama</p>}
+
     <div class="flex flex-wrap items-baseline justify-between gap-2">
-      <h3 class="text-xl font-bold text-ink-primary lg:text-2xl">
+      <h3 class:list={['font-bold text-ink-primary', featured ? 'text-2xl lg:text-3xl' : 'text-xl lg:text-2xl']}>
         <a href={`/proyek/${project.slug}/`} class="transition hover:text-brand">{project.nama}</a>
       </h3>
       <p class="text-xs font-semibold uppercase tracking-wide text-brand">{project.jenis}</p>
@@ -53,6 +63,14 @@ const { project, index } = Astro.props;
         <strong class="text-ink-primary">Yang dikerjakan:</strong> {project.solusi}
       </p>
     )}
+
+    {featured && project.fitur?.length ? (
+      <ul class="mt-5 grid gap-x-5 gap-y-2 border-t border-surface-border pt-4 sm:grid-cols-2" aria-label={`Fitur pada proyek ${project.nama}`}>
+        {project.fitur.map((feature) => (
+          <li class="text-sm leading-relaxed text-ink-secondary">{feature}</li>
+        ))}
+      </ul>
+    ) : null}
 
     {project.hasil?.length ? (
       <ul class="mt-4 space-y-2" aria-label={`Metrik hasil ${project.nama}`}>
