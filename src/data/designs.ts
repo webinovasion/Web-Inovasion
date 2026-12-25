@@ -24,6 +24,19 @@ import ktTentangPreview from '../assets/images/pilihan-desain/konstruksi-tegas/t
 import ktKontak from '../assets/images/pilihan-desain/konstruksi-tegas/kontak.webp';
 import ktKontakPreview from '../assets/images/pilihan-desain/konstruksi-tegas/kontak-preview.webp';
 
+import kbBeranda from '../assets/images/pilihan-desain/katalog-b2b/beranda.webp';
+import kbBerandaPreview from '../assets/images/pilihan-desain/katalog-b2b/beranda-preview.webp';
+import kbKatalog from '../assets/images/pilihan-desain/katalog-b2b/katalog.webp';
+import kbKatalogPreview from '../assets/images/pilihan-desain/katalog-b2b/katalog-preview.webp';
+import kbDetailProduk from '../assets/images/pilihan-desain/katalog-b2b/detail-produk.webp';
+import kbDetailProdukPreview from '../assets/images/pilihan-desain/katalog-b2b/detail-produk-preview.webp';
+import kbDaftarPenawaran from '../assets/images/pilihan-desain/katalog-b2b/daftar-penawaran.webp';
+import kbDaftarPenawaranPreview from '../assets/images/pilihan-desain/katalog-b2b/daftar-penawaran-preview.webp';
+import kbDaftarPenawaranKosong from '../assets/images/pilihan-desain/katalog-b2b/daftar-penawaran-kosong.webp';
+import kbDaftarPenawaranKosongPreview from '../assets/images/pilihan-desain/katalog-b2b/daftar-penawaran-kosong-preview.webp';
+import kbTentangKontak from '../assets/images/pilihan-desain/katalog-b2b/tentang-kontak.webp';
+import kbTentangKontakPreview from '../assets/images/pilihan-desain/katalog-b2b/tentang-kontak-preview.webp';
+
 export interface DesignPaletteColor {
   name: string;
   hex: string;
@@ -249,6 +262,106 @@ export const designs: readonly DesignConcept[] = [
     ],
     waMessage:
       'Halo Web Inovasion, saya ingin membahas website dengan arah desain Konstruksi Tegas untuk bisnis kontraktor bangunan saya.',
+  },
+  {
+    slug: 'katalog-b2b',
+    name: 'Katalog B2B',
+    category: 'Distributor & supplier bahan bangunan',
+    tagline: 'Katalog grosir yang padat data dan cepat dipindai untuk supplier bahan bangunan.',
+    summary:
+      'Menyatukan kertas hangat, tinta gelap, garis tipis, dan aksen hijau tua dalam grid rapat untuk menampilkan katalog SKU, ketersediaan stok, dan daftar permintaan penawaran.',
+    description:
+      'Katalog B2B dirancang untuk distributor bahan bangunan, supplier perlengkapan industri, dan toko material yang melayani pembelian grosir. Tata letaknya mengikuti buku daftar harga gudang: tabel rapat, tipografi monospaced untuk SKU dan satuan, serta alur tambah barang ke daftar penawaran tanpa menampilkan harga di katalog. Seluruh angka katalog, merek, dan nama produk pada gambar adalah data contoh.',
+    seoTitle: 'Konsep Desain Katalog B2B | Web Inovasion',
+    seoDescription:
+      'Konsep desain website Katalog B2B bergaya utilitarian untuk distributor bahan bangunan: katalog SKU, filter produk, dan daftar permintaan penawaran. Lihat enam halaman.',
+    palette: [
+      { name: 'Hijau Gudang', hex: '#0F5C3F' },
+      { name: 'Kertas Hangat', hex: '#F7F7F4' },
+      { name: 'Tinta Gelap', hex: '#151515' },
+      { name: 'Garis Abu', hex: '#C9C9C2' },
+      { name: 'Putih', hex: '#FFFFFF' },
+    ],
+    typography: [
+      'Headline & teks isi: IBM Plex Sans',
+      'Kode SKU, satuan & angka: IBM Plex Mono',
+      'Ukuran rapat untuk tabel, filter, dan label status',
+    ],
+    highlights: [
+      'Grid rapat dengan garis batas tipis dan sudut 2px tanpa bayangan',
+      'Pencarian SKU, filter kategori, merek, satuan, dan ketersediaan stok',
+      'Tombol tambah ke daftar penawaran tanpa menampilkan harga grosir',
+      'Alur dari katalog, detail produk, daftar penawaran, hingga kirim via WhatsApp',
+    ],
+    bestFor: [
+      'Distributor dan grosir bahan bangunan',
+      'Supplier perlengkapan industri dan komponen proyek',
+      'Toko material yang melayani kontraktor dan tim pengadaan',
+      'Agen produk teknik dengan katalog SKU yang banyak',
+    ],
+    adaptables: [
+      'Palet hijau, tinta, atau warna identitas lain dapat disesuaikan',
+      'Jumlah kategori, merek, dan susunan halaman mengikuti paket yang dipilih',
+      'Data produk, foto, ketentuan pengiriman, dan kontak diisi dari materi Anda',
+    ],
+    screenshots: [
+      {
+        id: 'beranda',
+        title: 'Beranda Katalog',
+        caption:
+          'Ringkasan katalog, pencarian SKU, tabel produk, kategori utama, daftar merek, dan alur permintaan penawaran.',
+        alt: 'Pratinjau halaman Beranda konsep desain Katalog B2B dengan tabel produk grosir dan aksen hijau tua',
+        src: kbBeranda,
+        preview: kbBerandaPreview,
+      },
+      {
+        id: 'katalog',
+        title: 'Katalog Produk',
+        caption:
+          'Daftar produk dengan filter kategori, merek, satuan, ketersediaan stok, pilihan tampilan tabel atau grid, serta pilihan multi-item.',
+        alt: 'Pratinjau halaman Katalog Produk konsep desain Katalog B2B dengan filter dan tabel daftar barang',
+        src: kbKatalog,
+        preview: kbKatalogPreview,
+      },
+      {
+        id: 'detail-produk',
+        title: 'Detail Produk',
+        caption:
+          'Halaman produk berisi foto, kode SKU, varian ukuran, spesifikasi teknis, dokumen, informasi pengiriman, dan barang terkait.',
+        alt: 'Pratinjau halaman Detail Produk konsep desain Katalog B2B dengan spesifikasi teknis dan pilihan varian',
+        src: kbDetailProduk,
+        preview: kbDetailProdukPreview,
+      },
+      {
+        id: 'daftar-penawaran',
+        title: 'Daftar Penawaran',
+        caption:
+          'Daftar permintaan penawaran berisi tiga barang contoh, catatan per item, dan formulir data pemohon untuk dikirim via WhatsApp.',
+        alt: 'Pratinjau halaman Daftar Penawaran konsep desain Katalog B2B dengan rincian barang dan formulir pemohon',
+        src: kbDaftarPenawaran,
+        preview: kbDaftarPenawaranPreview,
+      },
+      {
+        id: 'daftar-penawaran-kosong',
+        title: 'Daftar Penawaran Kosong',
+        caption:
+          'Tampilan saat daftar belum berisi barang, lengkap dengan arahan untuk kembali memilih produk dari katalog.',
+        alt: 'Pratinjau halaman Daftar Penawaran kosong konsep desain Katalog B2B dengan pesan belum ada barang',
+        src: kbDaftarPenawaranKosong,
+        preview: kbDaftarPenawaranKosongPreview,
+      },
+      {
+        id: 'tentang-kontak',
+        title: 'Tentang & Kontak',
+        caption:
+          'Profil perusahaan, legalitas, jadwal dan area pengiriman, ketentuan retur, kontak divisi, serta fasilitas gudang dan armada.',
+        alt: 'Pratinjau halaman Tentang dan Kontak konsep desain Katalog B2B dengan profil distributor dan foto gudang',
+        src: kbTentangKontak,
+        preview: kbTentangKontakPreview,
+      },
+    ],
+    waMessage:
+      'Halo Web Inovasion, saya ingin membahas website dengan arah desain Katalog B2B untuk bisnis distributor bahan bangunan saya.',
   },
 ];
 

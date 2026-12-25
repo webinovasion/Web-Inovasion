@@ -12,9 +12,9 @@ import Contact from '../../components/Contact.astro';
 
 import { designs } from '../../data/designs';
 
-const title = 'Pilihan Desain Website Perusahaan Teknik & Industri | Web Inovasion';
+const title = 'Pilihan Desain Website Perusahaan Teknik & Distributor | Web Inovasion';
 const description =
-  'Pilihan konsep desain website untuk perusahaan teknik, fabrikasi, kontraktor bangunan, dan industri. Setiap desain dapat disesuaikan dengan identitas bisnis Anda.';
+  'Pilihan konsep desain website untuk perusahaan teknik, fabrikasi, kontraktor bangunan, distributor bahan bangunan, dan industri. Setiap desain dapat disesuaikan dengan identitas bisnis Anda.';
 const breadcrumbs = [
   { name: 'Beranda', href: '/' },
   { name: 'Pilihan Desain', href: '/pilihan-desain/' },
@@ -60,7 +60,7 @@ const flexItems = [
       <div class="container-custom relative z-[1] max-w-3xl">
         <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand-light">Pilihan desain</p>
         <h1 id="designs-heading" class="mt-4 text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl">
-          Pilihan desain website untuk perusahaan teknik dan industri
+          Pilihan desain website untuk perusahaan teknik, konstruksi, dan distributor
         </h1>
         <p class="mt-5 text-sm leading-relaxed text-white/70 sm:text-base">
           Setiap bisnis punya karakter berbeda. Konsep di bawah adalah titik awal untuk menentukan
@@ -83,7 +83,7 @@ const flexItems = [
           </p>
         </div>
 
-        <div class="mt-10 grid gap-6 lg:grid-cols-2">
+        <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {designs.map((design, index) => <DesignCard design={design} index={index} />)}
         </div>
 
