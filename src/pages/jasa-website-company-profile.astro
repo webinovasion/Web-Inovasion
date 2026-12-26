@@ -225,14 +225,9 @@ const relatedReading = [
     </div>
 
     <section
-      class="relative overflow-hidden bg-[#10131b] py-16 text-white lg:py-24"
+      class="relative overflow-hidden bg-[#10131b] py-12 text-white sm:py-16 lg:py-20"
       aria-labelledby="hero-company-profile-heading"
     >
-      <div
-        class="pointer-events-none absolute left-1/2 top-0 h-[30rem] w-[30rem] -translate-x-1/2 rounded-full bg-brand-light/10 blur-3xl"
-        aria-hidden="true"
-      >
-      </div>
       <div class="container-custom relative z-[1] grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
         <div>
           <span
@@ -242,11 +237,11 @@ const relatedReading = [
           </span>
           <h1
             id="hero-company-profile-heading"
-            class="mt-5 max-w-3xl text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl"
+            class="mt-5 max-w-3xl text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl"
           >
             Jasa Website Company Profile untuk Membangun Kepercayaan Calon Klien Anda
           </h1>
-          <p class="mt-5 max-w-2xl text-sm leading-relaxed text-white/70 sm:text-base">
+          <p class="mt-5 max-w-2xl text-base leading-relaxed text-white/70">
             Tampilkan profil perusahaan, layanan, produk, dan proyek dalam satu website yang rapi.
             Calon klien bisa memahami bisnis Anda kapan saja, lalu menghubungi lewat WhatsApp atau
             formulir permintaan penawaran.
@@ -274,7 +269,7 @@ const relatedReading = [
           </p>
         </div>
 
-        <div class="rounded-2xl border border-white/10 bg-[#1b1e27] p-6 shadow-card sm:p-8">
+        <div class="rounded-2xl border border-white/10 bg-[#1b1e27] p-5 sm:p-8">
           <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand-light">Paket Company Profile</p>
           <p class="mt-2 text-4xl font-extrabold tracking-tight text-white">{companyPackage.price}</p>
           <p class="mt-2 text-sm leading-relaxed text-white/65">{companyPackage.priceNote}.</p>
@@ -296,7 +291,7 @@ const relatedReading = [
       </div>
     </section>
 
-    <section class="bg-white py-20 lg:py-28" aria-labelledby="company-profile-problems-heading">
+    <section class="bg-white py-14 sm:py-16 lg:py-24" aria-labelledby="company-profile-problems-heading">
       <div class="container-custom">
         <div class="max-w-3xl">
           <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">Masalah yang ingin diselesaikan</p>
@@ -330,7 +325,7 @@ const relatedReading = [
     </section>
 
     <section
-      class="border-y border-surface-border bg-surface-base py-20 lg:py-28"
+      class="border-y border-surface-border bg-surface-base py-14 sm:py-16 lg:py-24"
       aria-labelledby="company-profile-included-heading"
     >
       <div class="container-custom">
@@ -398,13 +393,12 @@ const relatedReading = [
           </p>
         </div>
 
-        <div class="mt-12">
-          <CTA />
-        </div>
       </div>
     </section>
 
-    <section class="bg-white py-20 lg:py-28" aria-labelledby="company-profile-audience-heading">
+    <Pricing />
+
+    <section class="bg-white py-14 sm:py-16 lg:py-24" aria-labelledby="company-profile-audience-heading">
       <div class="container-custom grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <div>
           <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">Cocok untuk</p>
@@ -441,7 +435,7 @@ const relatedReading = [
     </section>
 
     <section
-      class="border-y border-surface-border bg-surface-base py-20 lg:py-28"
+      class="border-y border-surface-border bg-surface-base py-14 sm:py-16 lg:py-24"
       aria-labelledby="company-profile-comparison-heading"
     >
       <div class="container-custom">
@@ -490,10 +484,8 @@ const relatedReading = [
       </div>
     </section>
 
-    <Pricing />
-
     <section
-      class="border-b border-surface-border bg-surface-base py-20 lg:py-28"
+      class="border-b border-surface-border bg-surface-base py-14 sm:py-16 lg:py-24"
       aria-labelledby="company-profile-cost-heading"
     >
       <div class="container-custom">
@@ -544,7 +536,7 @@ const relatedReading = [
     <LocalWork />
 
     <section
-      class="border-y border-surface-border bg-surface-base py-16 lg:py-20"
+      class="border-y border-surface-border bg-surface-base py-14 sm:py-16 lg:py-20"
       aria-labelledby="company-profile-author-heading"
     >
       <div class="container-custom">
@@ -631,7 +623,7 @@ const relatedReading = [
     />
 
     <section
-      class="border-t border-surface-border bg-surface-base py-16 lg:py-20"
+      class="border-t border-surface-border bg-surface-base py-14 sm:py-16 lg:py-20"
       aria-labelledby="company-profile-reading-heading"
     >
       <div class="container-custom">

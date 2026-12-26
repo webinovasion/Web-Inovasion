@@ -1,45 +1,85 @@
-<section id="hero" aria-labelledby="hero-heading" class="hero-jumbotron flex items-center py-8 text-white sm:py-12 lg:py-16">
-  <div class="container-custom">
-    <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(20rem,0.9fr)] xl:gap-14">
+<section id="hero" aria-labelledby="hero-heading" class="hero-jumbotron relative isolate flex items-center overflow-hidden py-8 text-white sm:py-12 lg:py-16">
+  <div class="pointer-events-none absolute inset-x-0 bottom-0 h-32 sm:h-40 lg:h-48" aria-hidden="true">
+    <svg class="h-full w-full" viewBox="0 0 1440 220" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="hero-wave-gradient" x1="0" y1="0" x2="1440" y2="220" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#0F766E" stop-opacity=".52" />
+          <stop offset=".62" stop-color="#1E6D6A" stop-opacity=".34" />
+          <stop offset="1" stop-color="#C78B58" stop-opacity=".28" />
+        </linearGradient>
+      </defs>
+      <path d="M0 105C180 150 297 44 510 83C734 124 804 196 1031 159C1198 132 1325 57 1440 81V220H0V105Z" fill="url(#hero-wave-gradient)" />
+      <path d="M0 158C194 186 315 117 516 142C738 170 877 217 1070 194C1225 176 1347 130 1440 143V220H0V158Z" fill="#0F766E" fill-opacity=".16" />
+      <path d="M0 173C194 194 326 145 520 160C736 177 878 212 1073 192C1223 177 1346 150 1440 162V220H0V173Z" fill="#FFFFFF" />
+    </svg>
+  </div>
+
+  <div class="container-custom relative z-[1]">
+    <div class="grid items-center gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(20rem,0.95fr)] lg:gap-12 xl:gap-16">
       <div class="max-w-3xl">
-      <p class="mb-4 text-sm font-semibold text-brand-light sm:mb-6 sm:text-base">
-        Website untuk bisnis teknik dan industri
-      </p>
-      <h1 id="hero-heading" class="max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
-        Jelaskan layanan dan pekerjaan perusahaan Anda lewat website
-      </h1>
-      <p class="mt-5 max-w-2xl text-base leading-relaxed text-white/75 sm:mt-7 sm:text-lg">
-        Saya membantu kontraktor, supplier, dan perusahaan industri menata profil, layanan, katalog, serta proyek dalam satu website yang mudah dibagikan.
-      </p>
-      <div class="mt-7 flex flex-wrap gap-3 sm:mt-9">
-        <a href="#contact" class="inline-flex min-h-11 items-center rounded-lg bg-brand px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-hover">
-          Ceritakan kebutuhan website
-        </a>
-        <a href="#portfolio" class="inline-flex min-h-11 items-center rounded-lg border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-brand-light hover:text-brand-light">
-          Lihat contoh proyek
-        </a>
-      </div>
+        <p class="mb-4 text-sm font-semibold text-brand-light sm:mb-6 sm:text-base">
+          Website untuk bisnis teknik dan industri
+        </p>
+        <h1 id="hero-heading" class="max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
+          Jelaskan layanan dan pekerjaan perusahaan Anda lewat website
+        </h1>
+        <p class="mt-5 max-w-2xl text-base leading-relaxed text-white/75 sm:mt-7 sm:text-lg">
+          Saya membantu kontraktor, supplier, dan perusahaan industri menata profil, layanan, katalog, serta proyek dalam satu website yang mudah dibagikan.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3 sm:mt-9">
+          <a href="#contact" class="inline-flex min-h-11 items-center rounded-lg bg-brand px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-hover">
+            Ceritakan kebutuhan website
+          </a>
+          <a href="#portfolio" class="inline-flex min-h-11 items-center rounded-lg border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-brand-light hover:text-brand-light">
+            Lihat contoh proyek
+          </a>
+        </div>
       </div>
 
-      <div class="hidden lg:block" aria-hidden="true">
-        <svg class="mx-auto h-auto w-full max-w-[34rem]" viewBox="0 0 520 420" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M61 320H459M91 345H429M111 369H407" stroke="#94A3B8" stroke-opacity=".28" stroke-width="1.5" />
-          <path d="M117 300V172L168 141L220 172V300M117 205H220M143 300V213H194V300" stroke="#5EEAD4" stroke-opacity=".72" stroke-width="2" />
-          <path d="M220 300V117L278 83L336 117V300M220 154H336M246 300V193H310V300" stroke="#F8FAFC" stroke-opacity=".78" stroke-width="2" />
-          <path d="M336 300V180L389 149L442 180V300M336 213H442M362 300V223H416V300" stroke="#5EEAD4" stroke-opacity=".72" stroke-width="2" />
-          <path d="M168 141V109H278V83M278 83V54H389V149" stroke="#94A3B8" stroke-opacity=".55" stroke-width="1.5" />
-          <path d="M93 172H117M442 180H468M168 109V77M389 149V119" stroke="#C78B58" stroke-width="2" />
-          <circle cx="168" cy="109" r="5" fill="#C78B58" />
-          <circle cx="278" cy="83" r="5" fill="#5EEAD4" />
-          <circle cx="389" cy="149" r="5" fill="#C78B58" />
-          <circle cx="168" cy="141" r="4" fill="#10131b" stroke="#5EEAD4" stroke-width="2" />
-          <circle cx="278" cy="117" r="4" fill="#10131b" stroke="#F8FAFC" stroke-width="2" />
-          <circle cx="389" cy="149" r="4" fill="#10131b" stroke="#5EEAD4" stroke-width="2" />
-          <path d="M75 300V172M69 300H81M69 172H81M462 300V180M456 300H468M456 180H468" stroke="#94A3B8" stroke-opacity=".52" stroke-width="1.5" />
-          <path d="M140 107H154M147 100V114M263 57H293M278 42V72M376 119H402M389 106V132" stroke="#F8FAFC" stroke-opacity=".68" stroke-width="1.5" />
-          <path d="M130 326H210M240 326H320M350 326H430" stroke="#5EEAD4" stroke-opacity=".55" stroke-width="2" />
-          <path d="M164 387H356" stroke="#C78B58" stroke-opacity=".65" stroke-width="1.5" stroke-dasharray="5 7" />
-          <path d="M164 380V394M356 380V394" stroke="#C78B58" stroke-width="1.5" />
+      <div class="mx-auto w-full max-w-[34rem] lg:justify-self-end" aria-hidden="true">
+        <svg class="h-auto w-full" viewBox="0 0 560 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M280 30C389 30 484 100 499 198C516 308 416 379 293 382C164 385 61 321 59 215C57 108 155 30 280 30Z" fill="#0F766E" fill-opacity=".18" />
+
+          <path d="M122 287V177L165 147L208 177V287H122Z" fill="#C78B58" />
+          <path d="M145 287V218H185V287" fill="#10131B" fill-opacity=".78" />
+          <path d="M165 147V124H203V166" stroke="#F1C9A2" stroke-width="7" stroke-linejoin="round" />
+          <path d="M208 287V195L241 173L274 195V287H208Z" fill="#5EEAD4" />
+          <path d="M224 287V225H258V287" fill="#10131B" fill-opacity=".78" />
+
+          <rect x="75" y="74" width="405" height="260" rx="18" fill="#F8FAFC" />
+          <path d="M75 92C75 82.059 83.059 74 93 74H462C471.941 74 480 82.059 480 92V111H75V92Z" fill="#1E293B" />
+          <circle cx="95" cy="93" r="4" fill="#C78B58" />
+          <circle cx="109" cy="93" r="4" fill="#94A3B8" />
+          <circle cx="123" cy="93" r="4" fill="#94A3B8" />
+          <rect x="162" y="87" width="113" height="12" rx="6" fill="#334155" />
+          <rect x="91" y="127" width="100" height="191" rx="10" fill="#E8F4F2" />
+          <rect x="105" y="143" width="51" height="8" rx="4" fill="#0F766E" />
+          <rect x="105" y="164" width="69" height="6" rx="3" fill="#9AB9B4" />
+          <rect x="105" y="181" width="57" height="6" rx="3" fill="#9AB9B4" />
+          <rect x="105" y="198" width="63" height="6" rx="3" fill="#9AB9B4" />
+          <rect x="105" y="231" width="72" height="34" rx="7" fill="#0F766E" />
+          <rect x="117" y="243" width="48" height="7" rx="3.5" fill="#F8FAFC" />
+          <rect x="205" y="130" width="174" height="11" rx="5.5" fill="#1E293B" />
+          <rect x="205" y="151" width="139" height="7" rx="3.5" fill="#94A3B8" />
+          <rect x="205" y="164" width="122" height="7" rx="3.5" fill="#CBD5E1" />
+          <rect x="205" y="186" width="119" height="7" rx="3.5" fill="#CBD5E1" />
+          <rect x="205" y="201" width="130" height="7" rx="3.5" fill="#CBD5E1" />
+          <rect x="205" y="216" width="95" height="7" rx="3.5" fill="#CBD5E1" />
+
+          <rect x="205" y="242" width="77" height="61" rx="8" fill="#D4E7E4" />
+          <path d="M215 280L233 260L247 272L261 253L273 267V293H215V280Z" fill="#0F766E" fill-opacity=".8" />
+          <rect x="293" y="242" width="77" height="61" rx="8" fill="#F0E1D3" />
+          <path d="M303 281L320 263L334 273L351 252L361 266V293H303V281Z" fill="#C78B58" />
+          <rect x="381" y="242" width="77" height="61" rx="8" fill="#DCE7EF" />
+          <path d="M391 280L407 266L422 275L439 255L449 267V293H391V280Z" fill="#53768A" />
+
+          <rect x="340" y="310" width="158" height="72" rx="12" fill="#FFFFFF" />
+          <rect x="354" y="324" width="35" height="35" rx="8" fill="#D4E7E4" />
+          <path d="M361 350L370 334L381 350H361Z" fill="#0F766E" />
+          <rect x="399" y="327" width="82" height="8" rx="4" fill="#1E293B" />
+          <rect x="399" y="343" width="61" height="6" rx="3" fill="#94A3B8" />
+          <rect x="399" y="356" width="72" height="6" rx="3" fill="#CBD5E1" />
+          <path d="M88 355H282M105 369H260" stroke="#F8FAFC" stroke-opacity=".3" stroke-width="2" stroke-linecap="round" />
         </svg>
       </div>
     </div>
