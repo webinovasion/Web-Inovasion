@@ -2,7 +2,7 @@
 title: 'Website untuk UMKM di Bekasi: Apakah 3 Halaman Cukup?'
 description: 'Panduan UMKM di Bekasi menentukan isi website pertama: halaman yang wajib ada, kapan 3 halaman sudah cukup, dan kapan website belum menjadi prioritas.'
 pubDate: 2026-12-01
-updatedDate: 2026-12-13
+updatedDate: 2026-12-26
 cover: '/assets/images/blog/website-umkm-bekasi-tiga-halaman.png'
 author: Rayhan Nurahman
 category: Panduan
@@ -113,6 +113,6 @@ Bisa. Paket Profil Bisnis sudah mencakup domain .com dan shared hosting tahun pe
 Paket Profil Bisnis Rp2.500.000 untuk hingga 3 halaman, termasuk domain dan shared hosting tahun pertama.
 
 **Apakah konten bisa diubah sendiri setelah tayang?**
-Untuk website tanpa dashboard, perubahan konten diminta sebagai pekerjaan tambahan. Kalau ingin mengelola sendiri, pertimbangkan paket Katalog dengan Dashboard sesuai kebutuhan.
+Perubahan konten halaman gratis pada 3 bulan pertama setelah tayang, lalu Rp50.000 per halaman. Kalau ingin mengelola sendiri, pertimbangkan paket Katalog dengan Dashboard sesuai kebutuhan.
 
 Untuk gambaran layanan di wilayah Anda, lihat [jasa pembuatan website di Bekasi](/jasa-pembuatan-website-bekasi/), atau [konsultasi lewat WhatsApp](/#contact) untuk membahas kebutuhan usaha Anda.

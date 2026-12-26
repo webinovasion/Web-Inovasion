@@ -98,9 +98,11 @@ const featured = index === 0;
       <a href={`/proyek/${project.slug}/`} class="inline-flex items-center gap-2 text-sm font-semibold text-brand transition hover:gap-3">
         Baca studi kasus <span aria-hidden="true">→</span>
       </a>
-      <a href={project.url} target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-ink-secondary underline underline-offset-4 transition hover:text-brand">
-        Kunjungi website
-      </a>
+      {project.url && (
+        <a href={project.url} target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-ink-secondary underline underline-offset-4 transition hover:text-brand">
+          Kunjungi website
+        </a>
+      )}
     </div>
   </div>
 </article>

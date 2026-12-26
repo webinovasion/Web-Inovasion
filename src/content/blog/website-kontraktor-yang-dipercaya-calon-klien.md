@@ -2,7 +2,7 @@
 title: 'Isi Website Kontraktor yang Dipercaya Calon Klien'
 description: 'Elemen yang perlu ada di website kontraktor: legalitas, daftar proyek, foto asli, dan cara jelas untuk meminta penawaran. Panduan untuk pemilik perusahaan.'
 pubDate: 2026-11-29
-updatedDate: 2026-12-13
+updatedDate: 2026-12-26
 cover: '/assets/images/blog/website-kontraktor-yang-dipercaya-calon-klien.png'
 author: Rayhan Nurahman
 category: Panduan
@@ -117,4 +117,4 @@ Website membantu verifikasi awal: calon klien bisa melihat pengalaman, legalitas
 **Berapa lama membuat website kontraktor?**
 Estimasi mulai 7 hari kerja setelah materi lengkap dan lingkup disepakati. Durasi bergantung pada jumlah halaman, fitur, dan kecepatan persetujuan revisi.
 
-Contoh hasil akhirnya bisa dilihat di [Berlian Teknik Nusantara](https://berlianteknus.co.id). Kalau ingin menyiapkan bahannya terlebih dulu, baca [checklist persiapan website company profile](/blog/checklist-persiapan-website-company-profile-untuk-perusahaan-teknik-dan-kontraktor/). Untuk membahas kebutuhan perusahaan Anda, lihat [harga jasa website company profile](/jasa-website-company-profile/) atau [konsultasi lewat WhatsApp](/#contact).
+Susunan hasil akhirnya bisa dibaca di [studi kasus Berlian Teknik Nusantara](/proyek/berlian-teknik-nusantara/). Kalau ingin menyiapkan bahannya terlebih dulu, baca [checklist persiapan website company profile](/blog/checklist-persiapan-website-company-profile-untuk-perusahaan-teknik-dan-kontraktor/). Untuk membahas kebutuhan perusahaan Anda, lihat [harga jasa website company profile](/jasa-website-company-profile/) atau [konsultasi lewat WhatsApp](/#contact).

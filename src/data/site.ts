@@ -36,6 +36,14 @@ export const siteData = {
     annualDisplay: "Rp1.500.000 per tahun",
     includedItems: ["Perpanjangan domain .com", "Perpanjangan shared hosting"],
   },
+  afterLaunch: {
+    contentUpdates: {
+      freeMonths: 3,
+      perPagePrice: "Rp50.000 per halaman",
+    },
+    migrationFee: "Rp100.000",
+    minimumDownPaymentPercent: 30,
+  },
   services: [
     {
       name: "Profil Bisnis",

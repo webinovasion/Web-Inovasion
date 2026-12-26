@@ -3,7 +3,7 @@ title: 'Checklist Persiapan Website Company Profile untuk Perusahaan Teknik dan 
 description: 'Daftar informasi, legalitas, dan materi proyek yang perlu disiapkan sebelum membuat website company profile untuk perusahaan teknik, kontraktor, atau supplier.'
 seoTitle: 'Checklist Website Company Profile Teknik dan Kontraktor'
 pubDate: 2026-11-29
-updatedDate: 2026-12-13
+updatedDate: 2026-12-26
 cover: '/assets/images/blog/Checklist-Persiapan-Website-Company-Profile-untuk-Perusahaan-Teknik-dan-Kontraktor.png'
 author: Rayhan Nurahman
 category: Panduan
@@ -110,6 +110,6 @@ Tidak wajib, tetapi poin-poinnya perlu. Penyedia biasanya membantu merapikan kal
 **Berapa lama website company profile selesai?**
 Estimasi mulai 7 hari kerja setelah materi lengkap dan lingkup disepakati. Durasi bergantung pada jumlah halaman, fitur, dan kecepatan persetujuan revisi.
 
-Contoh hasil akhirnya bisa dilihat di [Berlian Teknik Nusantara](https://berlianteknus.co.id). Sebelum membayar, pastikan juga hal-hal administratif sudah jelas lewat [6 pertanyaan soal domain dan hosting](/blog/pertanyaan-sebelum-pesan-website-domain-hosting/). Untuk memahami apa yang dinilai calon klien dari website kontraktor, baca [isi website kontraktor yang dipercaya calon klien](/blog/website-kontraktor-yang-dipercaya-calon-klien/).
+Susunan hasil akhirnya bisa dibaca di [studi kasus Berlian Teknik Nusantara](/proyek/berlian-teknik-nusantara/). Sebelum membayar, pastikan juga hal-hal administratif sudah jelas lewat [6 pertanyaan soal domain dan hosting](/blog/pertanyaan-sebelum-pesan-website-domain-hosting/). Untuk memahami apa yang dinilai calon klien dari website kontraktor, baca [isi website kontraktor yang dipercaya calon klien](/blog/website-kontraktor-yang-dipercaya-calon-klien/).
 
 Kalau Anda ingin membahas kebutuhan perusahaan Anda, lihat [paket Company Profile](/#harga) atau langsung [konsultasi lewat WhatsApp](/#contact).

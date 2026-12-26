@@ -1,8 +1,8 @@
 ---
 title: 'Biaya Website Perusahaan di Bekasi: Rincian dan Penentunya'
-description: 'Berapa biaya website perusahaan di Bekasi? Rincian paket Rp2,5 juta sampai Rp8,5 juta, penentu harga, dan biaya tahun kedua yang sering terlewat.'
+description: 'Rincian biaya website perusahaan di Web Inovasion, Bekasi: paket mulai Rp2 juta, biaya tahun kedua, perubahan konten, migrasi, dan pembayaran.'
 pubDate: 2026-12-01
-updatedDate: 2026-12-13
+updatedDate: 2026-12-26
 cover: '/assets/images/blog/berapa-biaya-website-perusahaan-bekasi.png'
 author: Rayhan Nurahman
 category: Panduan
@@ -13,92 +13,77 @@ tags:
   - company profile
 ---
 
-Biaya website tidak ditentukan oleh "website"-nya saja, tetapi oleh apa yang ada di dalamnya dan siapa yang menyiapkannya. Paket Profil Bisnis dimulai dari Rp2,5 juta, sedangkan Landing Page dimulai dari Rp2 juta. Company Profile seharga Rp4,5 juta dan Katalog dengan Dashboard mulai dari Rp8,5 juta. Berikut rinciannya per Desember 2026.
+Biaya website ditentukan oleh isinya: jumlah halaman, fitur, dan siapa yang menyiapkan materi. Berikut harga layanan saya di Web Inovasion per Desember 2026. Ini bukan rata-rata harga pasar di Bekasi, jadi gunakan sebagai pembanding bersama penawaran lain.
 
-## Ringkasan cepat
-
-- Kisaran paket website bisnis: Rp2.000.000 sampai Rp8.500.000, tergantung jenis dan fitur.
-- Domain .com dan shared hosting tahun pertama sudah termasuk di tiga paket utama.
-- Tahun berikutnya ada perpanjangan sekitar Rp1.500.000 per tahun untuk dua komponen tersebut.
-- Harga berubah mengikuti jumlah halaman, fitur, kesiapan materi, dan jumlah revisi.
-
-## Kisaran harga per jenis website
+## Paket dan harga
 
 | Jenis | Harga | Cocok untuk | Lingkup utama |
 | --- | --- | --- | --- |
-| Profil Bisnis | Rp2.500.000 | UMKM yang butuh situs ringkas | Hingga 3 halaman, 2 putaran revisi |
-| Company Profile | Rp4.500.000 | Bisnis yang perlu menjelaskan layanan dan proyek | Hingga 6 halaman, galeri proyek, formulir permintaan penawaran, 3 putaran revisi |
-| Katalog dengan Dashboard | Mulai Rp8.500.000 | Bisnis yang ingin mengelola produk sendiri | Dashboard admin, satu jenis katalog, 3 putaran revisi |
 | Landing Page | Mulai Rp2.000.000 | Satu penawaran yang ingin dijelaskan terfokus | Satu halaman, fitur dibahas terpisah |
+| Profil Bisnis | Rp2.500.000 | UMKM yang butuh situs ringkas | Hingga 3 halaman, 2 putaran revisi |
+| Company Profile | Rp4.500.000 | Bisnis yang perlu menjelaskan layanan dan proyek | Hingga 6 halaman, galeri, formulir penawaran, 3 putaran revisi |
+| Katalog dengan Dashboard | Mulai Rp8.500.000 | Bisnis yang ingin mengelola produk sendiri | Hingga 6 halaman publik, satu jenis katalog dan akun admin, 3 putaran revisi |
 
-Domain dan shared hosting tahun pertama sudah termasuk di paket Profil Bisnis, Company Profile, dan Katalog dengan Dashboard.
+Profil Bisnis, Company Profile, dan Katalog dengan Dashboard sudah termasuk domain .com dan shared hosting tahun pertama. Landing Page tidak otomatis termasuk.
 
-## Lima hal yang menentukan harga
+Rp8.500.000 adalah harga awal Katalog dengan Dashboard, bukan batas atas. Harganya naik sesuai lingkup.
 
-1. **Jumlah halaman.** Semakin banyak halaman, semakin banyak desain, konten, dan pengujian.
-2. **Fitur.** Halaman statis berbeda jauh dengan website yang punya dashboard admin, database produk, atau integrasi khusus.
-3. **Siapa yang menyiapkan materi.** Teks, logo, dan foto yang sudah siap mempercepat pengerjaan. Kalau materi belum ada, waktu pengerjaan dan biayanya ikut bertambah.
-4. **Jumlah revisi.** Revisi yang terbatas dan jelas melindungi kedua pihak. Revisi tanpa batas biasanya sudah dimasukkan ke harga.
-5. **Domain dan hosting.** Ada yang menyertakannya, ada yang menghitungnya terpisah.
+## Apa yang mengubah harga
 
-## Biaya yang sering terlewat
+- **Jumlah halaman.** Setiap halaman menambah desain, konten, dan pengujian.
+- **Fitur.** Dashboard, database produk, dan integrasi khusus butuh pekerjaan lebih banyak daripada halaman statis.
+- **Materi.** Klien menyiapkan teks, foto, dan informasi bisnis. Paket Company Profile termasuk bantuan menyusun kerangka konten dari materi Anda. Kebutuhan di luar itu, seperti fotografer, tidak termasuk.
+- **Lingkup tambahan.** Halaman atau fitur di luar kesepakatan awal ditawarkan terpisah.
 
-- **Perpanjangan tahun kedua.** Perkiraan biaya perpanjangan domain .com dan shared hosting di paket saya adalah Rp1.500.000 per tahun, mengikuti tagihan penyedia saat jatuh tempo. Tanyakan angka ini sebelum membayar agar biaya setelah tahun pertama tidak menjadi kejutan.
-- **Perubahan konten setelah tayang.** Pada website tanpa dashboard, mengganti teks atau menambah proyek umumnya dihitung sebagai pekerjaan tambahan.
-- **Halaman atau fitur baru.** Penambahan di luar lingkup awal ditawarkan terpisah.
-- **Foto.** Kalau Anda belum punya foto asli, biaya fotografer tidak termasuk di harga website.
+## Biaya setelah website tayang
 
-## Cara menyusun anggaran tahun pertama
+### Perpanjangan tahunan
 
-Anggaran yang rapi menghindari kejutan di tengah proyek. Urutannya bisa seperti ini:
+Perpanjangan domain .com dan shared hosting diperkirakan Rp1.500.000 per tahun. Angka finalnya mengikuti tagihan penyedia saat jatuh tempo.
 
-1. **Tentukan jenis website lebih dulu.** Profil Bisnis untuk usaha yang baru mulai, Company Profile untuk perusahaan yang perlu menjelaskan layanan dan proyek, Katalog dengan Dashboard jika produk perlu dikelola sendiri.
-2. **Hitung kebutuhan halaman.** Setiap halaman menambah pekerjaan desain, penulisan, dan pengujian. Tulis daftar halaman yang benar-benar dipakai tahun pertama, bukan seluruh rencana jangka panjang.
-3. **Siapkan materi.** Teks, logo, dan foto yang siap mengurangi waktu pengerjaan. Kalau materi belum ada, tanyakan apakah penyedia membantu menyusunnya atau menghitungnya terpisah.
-4. **Sisihkan biaya perpanjangan.** Masukkan perkiraan biaya tahun kedua ke anggaran sejak awal, meskipun pembayarannya baru setahun kemudian.
-5. **Sediakan ruang untuk perubahan.** Setelah tayang, biasanya ada penyesuaian kecil seperti menambah proyek atau mengganti nomor kontak. Tanyakan bagaimana perubahan itu dihitung.
+### Perubahan konten
 
-## Cara menilai tawaran yang jauh lebih murah
+- **3 bulan pertama:** perubahan konten halaman gratis.
+- **Setelahnya:** Rp50.000 per halaman.
 
-Harga rendah belum tentu masalah. Yang jadi masalah adalah hal yang tidak tertulis. Sebelum memutuskan, minta jawaban tertulis untuk:
+Tarif ini tidak berlaku untuk perombakan desain keseluruhan, penambahan halaman, atau fitur baru. Pekerjaan tersebut dibahas terpisah.
 
-- apa saja yang termasuk, dan berapa halaman,
-- domain atas nama siapa,
-- berapa biaya tahun kedua,
-- berapa kali revisi,
-- apa yang terjadi kalau Anda ingin pindah penyedia.
+### Simulasi tiga tahun
 
-Daftar pertanyaan yang lebih lengkap ada di [domain dan hosting: 6 pertanyaan sebelum memesan website](/blog/pertanyaan-sebelum-pesan-website-domain-hosting/).
+Contoh untuk paket Company Profile, dengan asumsi biaya perpanjangan tetap:
 
-## Kesalahan umum saat membandingkan harga
+| Tahun | Biaya | Total berjalan |
+| --- | --- | --- |
+| 1 | Rp4.500.000 | Rp4.500.000 |
+| 2 | Rp1.500.000 | Rp6.000.000 |
+| 3 | Rp1.500.000 | Rp7.500.000 |
 
-- **Membandingkan angka tanpa lingkup.** Harga Rp3 juta untuk 3 halaman tidak bisa dibandingkan langsung dengan Rp3 juta tanpa keterangan isi.
-- **Mengabaikan biaya tahun kedua.** Selisih biaya perpanjangan bisa terasa lebih besar daripada selisih harga awal.
-- **Menganggap semua revisi sama.** Satu putaran revisi bisa berarti penyesuaian kecil, atau perubahan total setelah desain disetujui.
-- **Memilih yang termurah tanpa melihat hasil kerja.** Buka contoh website yang benar-benar berjalan, bukan hanya gambar mockup.
-- **Tidak menanyakan kepemilikan domain.** Domain yang dipegang penyedia bisa menyulitkan Anda saat ingin pindah.
+Simulasi ini belum termasuk perubahan konten berbayar atau pekerjaan tambahan. Misalnya, memperbarui dua halaman setelah masa gratis berarti tambahan Rp100.000.
 
-## Memilih jenis yang sesuai
+## Domain, hosting, dan jika ingin pindah
 
-- **Baru mulai atau usaha kecil:** Profil Bisnis sudah cukup untuk memperkenalkan usaha dan kontak.
-- **Perlu menunjukkan layanan dan proyek, dan menerima permintaan penawaran:** Company Profile.
-- **Produk banyak atau sering berubah, dan ada orang yang mengelolanya:** Katalog dengan Dashboard. Pertimbangannya dibahas di [kapan perlu dashboard sendiri](/blog/katalog-produk-supplier-dashboard/).
+Domain dan hosting saya yang kelola, sehingga Anda tidak perlu mengurus teknisnya sendiri. Jika suatu saat ingin pindah, saya bisa membantu migrasi dengan biaya tambahan Rp100.000.
 
-## Pertanyaan yang sering diajukan
+Sebelum memesan, sepakati secara tertulis atas nama siapa domain didaftarkan dan berkas apa saja yang diserahkan saat migrasi.
 
-**Berapa biaya website company profile di Bekasi?**
-Paket Company Profile Rp4.500.000 untuk hingga 6 halaman, termasuk galeri proyek, formulir permintaan penawaran, domain, dan shared hosting tahun pertama.
+## Pembayaran dan waktu pengerjaan
 
-**Apakah harga sudah termasuk domain dan hosting?**
-Untuk Profil Bisnis, Company Profile, dan Katalog dengan Dashboard, domain .com dan shared hosting tahun pertama sudah termasuk. Landing Page tidak otomatis termasuk.
+- **Uang muka:** minimal 30% di awal.
+- **Waktu pengerjaan:** mulai 7 hari kerja setelah materi lengkap dan lingkup disepakati. Fitur dan revisi dapat memperpanjang durasi.
 
-**Berapa biaya tahun kedua?**
-Perkiraan Rp1.500.000 per tahun untuk perpanjangan domain .com dan shared hosting, mengikuti tagihan penyedia saat jatuh tempo.
+## Sebelum membandingkan dengan penawaran lain
 
-**Apa yang membuat harga website berbeda-beda?**
-Jumlah halaman, fitur seperti dashboard atau formulir, kesiapan materi, jumlah revisi, dan apakah konten ditulis oleh Anda atau oleh penyedia.
+Harga rendah belum tentu bermasalah. Yang perlu diwaspadai adalah hal yang tidak tertulis. Minta jawaban untuk pertanyaan ini, termasuk dari saya:
 
-**Apakah ada biaya yang tidak tertulis?**
-Sebaiknya tidak ada. Minta rincian lingkup dan hal yang tidak termasuk sebelum membayar, lalu simpan penawaran tersebut sebagai acuan.
+- Berapa halaman dan fitur yang termasuk?
+- Berapa kali revisi, dan apa yang dihitung sebagai revisi?
+- Berapa biaya perpanjangan dan perubahan konten?
+- Domain atas nama siapa?
+- Apa yang diserahkan dan berapa biayanya jika pindah penyedia?
+- Adakah contoh website yang sudah berjalan, bukan hanya mockup?
 
-Harga di atas bisa berubah, jadi cek versi terbaru di [halaman harga](/#harga). Untuk gambaran layanan di wilayah Anda, lihat [jasa pembuatan website di Bekasi](/jasa-pembuatan-website-bekasi/), atau [konsultasi lewat WhatsApp](/#contact) untuk membahas lingkup yang sesuai kebutuhan.
+Daftar yang lebih lengkap ada di [6 pertanyaan sebelum memesan website](/blog/pertanyaan-sebelum-pesan-website-domain-hosting/).
+
+## Langkah berikutnya
+
+Tulis daftar halaman yang benar-benar Anda perlukan tahun ini, lalu [konsultasikan lewat WhatsApp](/#contact). Harga bisa berubah, jadi periksa juga [halaman harga](/#harga).

@@ -18,7 +18,7 @@ export interface Project {
   slug: string;
   nama: string;
   jenis: string;
-  url: string;
+  url?: string;
   gambar: ImageMetadata;
   ringkasan: string;
   lokasiKlien?: string;
@@ -36,7 +36,6 @@ const projects: Project[] = [
     slug: "berlian-teknik-nusantara",
     nama: "Berlian Teknik Nusantara",
     jenis: "Company Profile",
-    url: "https://berlianteknus.co.id",
     gambar: projectOne,
     ringkasan:
       "Company profile perusahaan teknik dengan katalog produk dan dashboard untuk mengelola produk serta pesan pelanggan.",

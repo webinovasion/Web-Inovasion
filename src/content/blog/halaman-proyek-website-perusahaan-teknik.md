@@ -2,7 +2,7 @@
 title: 'Cara Menulis Halaman Proyek untuk Website Perusahaan Teknik'
 description: 'Daftar proyek adalah bukti terkuat di website perusahaan teknik. Ini informasi yang perlu ada, contoh penulisan, dan cara menangani data rahasia.'
 pubDate: 2026-12-01
-updatedDate: 2026-12-17
+updatedDate: 2026-12-26
 cover: '/assets/images/blog/halaman-proyek-website-perusahaan-teknik.png'
 author: Rayhan Nurahman
 category: Panduan
@@ -102,4 +102,4 @@ Mulailah dari tiga proyek terbaik yang datanya paling lengkap. Satu halaman proy
 
 Mulailah dengan menulis tiga proyek terbaik memakai format di atas, lalu cek apakah ada informasi yang masih kosong. Hal-hal lain yang dicari calon klien di website kontraktor dibahas di [isi website kontraktor yang dipercaya calon klien](/blog/website-kontraktor-yang-dipercaya-calon-klien/).
 
-Layanan [jasa website company profile](/jasa-website-company-profile/) saya mencakup galeri proyek dan formulir permintaan penawaran. Rincian harga ada di [halaman harga](/#harga), dan contoh hasilnya bisa dilihat di [Berlian Teknik Nusantara](https://berlianteknus.co.id). Untuk membahas kebutuhan Anda, [konsultasi lewat WhatsApp](/#contact).
+Layanan [jasa website company profile](/jasa-website-company-profile/) saya mencakup galeri proyek dan formulir permintaan penawaran. Rincian harga ada di [halaman harga](/#harga), dan contoh strukturnya bisa dibaca di [studi kasus Berlian Teknik Nusantara](/proyek/berlian-teknik-nusantara/). Untuk membahas kebutuhan Anda, [konsultasi lewat WhatsApp](/#contact).

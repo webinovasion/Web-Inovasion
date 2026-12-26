@@ -2,7 +2,7 @@
 title: 'Company Profile PDF atau Website: Mana yang Lebih Efektif?'
 description: 'Perbandingan company profile PDF dan website untuk perusahaan teknik dan industri: kapan PDF cukup, kapan website diperlukan, dan cara memakai keduanya.'
 pubDate: 2026-11-29
-updatedDate: 2026-12-17
+updatedDate: 2026-12-26
 cover: '/assets/images/blog/company-profile-pdf-atau-website.png'
 author: Rayhan Nurahman
 category: Panduan
@@ -13,92 +13,97 @@ tags:
   - perusahaan industri
 ---
 
-Banyak perusahaan teknik dan industri sudah punya company profile dalam bentuk PDF. Pertanyaannya bukan mana yang benar, tetapi tugas apa yang masing-masing kerjakan dengan baik. PDF dan website melayani situasi yang berbeda, dan paling efektif dipakai bersamaan.
+Banyak perusahaan teknik dan industri sudah punya company profile dalam bentuk PDF. Lalu, apakah masih perlu website?
 
-## Kapan PDF masih berguna
-
-PDF cocok untuk dokumen formal yang dikirim langsung, misalnya lewat email atau lampiran penawaran. Isinya tetap sama seperti saat dikirim, bisa disimpan calon klien, dan bisa dicetak.
-
-PDF juga sering diminta untuk keperluan yang formatnya sudah baku, seperti prakualifikasi vendor, lampiran tender, atau dokumen pengenalan singkat saat rapat awal. Untuk situasi ini, mengirim tautan website saja tidak cukup karena penerima membutuhkan satu berkas yang bisa diarsipkan.
-
-Satu catatan: proses seleksi vendor atau tender resmi biasanya punya format dokumen sendiri yang wajib diikuti. Website tidak menggantikan itu. Website membantu calon klien menilai Anda sebelum sampai ke tahap tersebut.
-
-## Yang tidak bisa dilakukan PDF
-
-- **Ditemukan.** PDF yang hanya tersimpan di email tidak membantu calon klien menemukan perusahaan Anda lewat pencarian. Website yang terindeks bisa muncul di hasil pencarian.
-- **Diperbarui dengan mudah.** Proyek baru atau perubahan kontak berarti PDF harus direvisi dan dikirim ulang ke semua orang. Di website, satu perubahan cukup.
-- **Dibuka cepat di HP.** PDF berukuran besar sering lambat dibuka dan sulit dibaca di layar kecil.
-- **Diarahkan ke langkah berikutnya.** PDF tidak punya tombol WhatsApp atau formulir permintaan penawaran yang bisa langsung dipakai.
-- **Diukur.** Tanpa alat pelacakan tambahan, Anda sulit mengetahui apakah PDF dibuka atau bagian mana yang dibaca. Website dapat dipasangi analitik untuk memahami kunjungan.
+Jawabannya tergantung pada cara calon klien menemukan dan menilai perusahaan Anda. PDF unggul sebagai dokumen yang dikirim dan diarsipkan. Website unggul sebagai sumber informasi yang bisa dicari dan diperbarui.
 
 ## Perbandingan singkat
 
 | Kebutuhan | PDF | Website |
 | --- | --- | --- |
-| Dokumen formal untuk dikirim langsung | Cocok | Kurang cocok |
-| Ditemukan lewat pencarian | Perlu dibagikan atau dipublikasikan | Bisa jika terindeks |
-| Pembaruan informasi | Kirim ulang | Ubah sekali |
-| Nyaman dibaca di HP | Sering kurang | Bisa dibuat responsif |
-| Tombol minta penawaran | Tidak ada | Bisa ditambahkan |
-| Diukur dengan analitik | Perlu alat tambahan | Bisa dipasangi analitik |
+| Lampiran penawaran atau prakualifikasi | Cocok | Kurang cocok |
+| Ditemukan lewat pencarian | Bisa jika dipublikasikan, tetapi terbatas | Lebih leluasa, tiap layanan bisa punya halaman sendiri |
+| Pembaruan informasi | Ekspor dan kirim ulang | Ubah di satu tempat |
+| Dibaca di HP | Sering perlu diperbesar | Bisa dibuat responsif |
+| Menghubungi perusahaan | Bisa lewat tautan | Tautan dan formulir |
+| Mengetahui bagian yang dilihat | Perlu alat tambahan | Bisa dipasangi analitik |
+| Biaya rutin | Hampir tidak ada | Domain, hosting, dan perawatan |
 
-## Tanda website sudah lebih mendesak
+## Kapan PDF saja sudah cukup
 
-Kalau beberapa kondisi ini mulai muncul, website bukan lagi pelengkap:
+Anda belum tentu perlu website sekarang jika:
 
-- Calon klien meminta tautan atau alamat website, bukan lampiran PDF.
-- File PDF yang beredar sudah berbeda versi: nomor lama, proyek lama, atau kontak yang tidak aktif.
-- Anda atau tim sales mengirim file yang sama berulang kali setiap minggu.
-- Perusahaan ingin ditemukan saat orang mencari layanan Anda di daerah pemasaran.
-- Ada rencana menambahkan daftar proyek, katalog produk, atau formulir permintaan penawaran.
+- hampir semua klien datang dari relasi langsung,
+- informasi perusahaan jarang berubah,
+- Anda belum menargetkan calon klien dari pencarian, dan
+- belum ada yang bisa memastikan isi website tetap terbaru.
 
-## Isi yang perlu ada di kedua format
+Website dengan proyek terakhir dua tahun lalu dan nomor yang tidak aktif bisa lebih merugikan daripada tidak punya website.
 
-Agar PDF dan website tidak saling bertentangan, tentukan satu daftar isi inti yang dipakai di keduanya:
+## Kapan website mulai mendesak
+
+- Calon klien menanyakan alamat website, bukan meminta lampiran.
+- Beberapa versi PDF beredar dengan kontak atau daftar proyek yang berbeda.
+- Tim sales mengirim penjelasan yang sama berulang kali.
+- Perusahaan ingin ditemukan saat orang mencari layanan Anda.
+- Katalog produk atau daftar proyek sudah terlalu panjang untuk satu berkas.
+
+Staf *purchasing* yang menerima nama perusahaan Anda dari rekannya perlu tahu apa yang Anda kerjakan dan pernah mengerjakan apa. Sebelum menghubungi, ia biasanya memeriksa apakah usahanya kredibel. Kalau pencarian tidak menghasilkan apa-apa, ia bergantung pada PDF yang mungkin belum ia miliki.
+
+Website tidak menggantikan dokumen tender. Proses seleksi resmi punya format sendiri yang tetap harus diikuti.
+
+## Contoh dari proyek yang saya kerjakan
+
+Kebutuhan tiap perusahaan tidak sama. Dua contoh ini menunjukkan bedanya.
+
+**[Abu Berkah Teknik](https://abuberkahteknik.com)**, kontraktor engineering. Websitenya menampilkan halaman layanan HVAC, electrical, mechanical, plumbing, dan procurement, daftar proyek, serta tombol WhatsApp dan formulir kontak. Susunan ini cocok ketika calon klien perlu memahami lingkup pekerjaan dan pengalaman kontraktor.
+
+**[Berlian Teknik Nusantara](/proyek/berlian-teknik-nusantara/)**, perusahaan teknik. Selain company profile, ada katalog produk serta dashboard untuk mengelola produk dan pesan pelanggan. Domain lamanya sudah tidak diperpanjang, jadi rincian proyeknya tersedia di studi kasus. Susunan ini cocok ketika daftar produk perlu diperbarui sendiri.
+
+Pelajarannya: tentukan dulu apa yang sering berubah. Jika produk atau proyek sering bertambah, pertimbangkan dashboard. Jika jarang, website tanpa dashboard lebih sederhana dan lebih murah.
+
+## Apa yang perlu dimuat
+
+Gunakan satu daftar isi inti untuk PDF dan website:
 
 1. **Profil singkat**: bidang usaha, tahun berdiri, dan lokasi.
-2. **Layanan atau kemampuan utama**, termasuk batas yang tidak Anda kerjakan.
-3. **Proyek atau pengalaman** yang paling relevan dengan target klien.
-4. **Legalitas dan sertifikasi** yang benar-benar dimiliki.
-5. **Cara menghubungi**: WhatsApp, email, alamat, dan jam kerja.
-6. **Penanda versi**: bulan dan tahun terakhir dokumen diperbarui.
+2. **Layanan atau kemampuan**, termasuk batas yang tidak dikerjakan.
+3. **Proyek relevan**: jenis pekerjaan, lingkup, dan tahun. Cantumkan nama klien hanya jika diizinkan.
+4. **Peralatan dan kapasitas**, misalnya daftar mesin atau jumlah tenaga teknis.
+5. **Legalitas dan sertifikasi** yang benar-benar dimiliki, misalnya NIB, SBU, atau ISO.
+6. **Komitmen K3**, terutama jika calon klien Anda mensyaratkannya.
+7. **Kontak**: WhatsApp, email, alamat, dan jam kerja.
 
-Dengan daftar yang sama, Anda tinggal menyalin, bukan menulis ulang. Yang berubah hanya formatnya.
+Periksa dulu sebelum menampilkan dokumen legalitas secara penuh. Nomor identitas dan tanda tangan sebaiknya tidak dipublikasikan.
 
-## Alur kerja: website dulu, PDF kemudian
+## Cara memakai keduanya
 
-Urutan ini membuat website menjadi sumber informasi utama dan PDF sebagai turunannya:
+Jadikan website sebagai sumber utama dan PDF sebagai turunannya.
 
-1. Kumpulkan bahan: daftar layanan, tiga sampai lima proyek, foto, dokumen legalitas, dan kontak.
-2. Susun sebagai halaman website: profil, layanan, proyek, dan kontak.
-3. Terbitkan website, lalu periksa kembali fakta dan ejaannya.
-4. Buat PDF dari isi yang sama untuk keperluan formal.
-5. Cantumkan tautan unduh PDF di website, dan cantumkan alamat website di PDF.
+1. **Audit PDF yang ada.** Tandai proyek lama, kontak tidak aktif, dan klaim yang tidak bisa dibuktikan.
+2. **Susun halaman website** dari isi yang sudah diperiksa.
+3. **Buat ulang PDF** dari isi yang sama untuk keperluan formal.
+4. **Hubungkan keduanya.** Sediakan unduhan PDF di website dan cantumkan alamat website di PDF.
+5. **Tentukan penanggung jawab** dan jadwal pemeriksaan, misalnya setiap tiga bulan.
 
-Saat ada proyek baru atau pergantian nomor telepon, cukup perbarui website lalu ekspor ulang PDF. Tidak perlu mencari versi file mana yang terakhir beredar.
+Versi PDF lama akan tetap tersimpan di email penerima. Karena itu, cantumkan bulan dan tahun pembaruan serta alamat website agar mereka bisa memeriksa informasi terbaru.
 
-## Pakai keduanya, dengan website sebagai pusat
+## Hitung juga biaya perawatannya
 
-Susun isi company profile di website terlebih dulu, karena di sana informasi bisa diperbarui dan ditemukan. Lalu sediakan PDF sebagai versi yang bisa diunduh untuk kebutuhan formal. Dengan begitu satu sumber informasi menghasilkan dua format, dan keduanya tidak saling bertentangan.
+Website punya biaya setelah tayang. Di layanan saya, perpanjangan domain .com dan shared hosting diperkirakan Rp1.500.000 per tahun, mengikuti tagihan penyedia saat perpanjangan. Perubahan konten halaman gratis pada 3 bulan pertama setelah tayang, lalu Rp50.000 per halaman. Perombakan desain atau penambahan halaman dan fitur dibahas terpisah.
 
-Beberapa hal yang membuat PDF lebih mudah dipakai:
+Jadi, sebelum memesan website dari siapa pun, tanyakan: siapa yang mengubah isinya, berapa biayanya, dan berapa biaya perpanjangannya.
 
-- Ukuran file dijaga tetap kecil supaya mudah dikirim lewat email dan WhatsApp.
-- Nama file jelas, misalnya `Company-Profile-NamaPerusahaan-2026.pdf`.
-- Isi dan kontaknya sama dengan website.
-- Cantumkan alamat website di sampul atau halaman terakhir, supaya penerima bisa membuka versi terbaru.
+## Checklist PDF sebelum dikirim
 
-## Kesalahan yang sering terjadi
+- Ukurannya cukup kecil untuk email dan WhatsApp.
+- Nama berkas jelas, misalnya `Company-Profile-NamaPerusahaan-2026.pdf`.
+- Teks bisa disalin dan dicari, bukan hasil pindai gambar.
+- Isi dan kontak sama dengan website.
+- Ada tanggal pembaruan dan alamat website.
 
-- **PDF menjadi satu-satunya sumber informasi**, sehingga setiap pembaruan menunggu file diedarkan ulang.
-- **Isi PDF dan website berbeda**, misalnya jumlah layanan atau daftar proyek tidak sama.
-- **PDF hasil pindai gambar**, bukan teks. Teksnya tidak bisa disalin atau dicari, dan ukurannya cenderung besar.
-- **File terlalu berat**, sehingga gagal terkirim lewat email atau lambat dibuka di HP.
-- **Nama file generik** seperti `profil.pdf`, sehingga sulit dikenali saat tersimpan di folder penerima.
-- **Kontak tidak jelas** atau memakai nomor yang sudah tidak aktif.
+## Langkah berikutnya
 
-## Langkah praktis
+Buka PDF company profile Anda dan periksa tiga hal: kontak, daftar proyek, dan tahun pembaruan. Kalau ada yang sudah usang, perbaiki itu dulu, baik Anda akan membuat website maupun tidak.
 
-Kalau saat ini hanya ada PDF, mulai dengan memindahkan isi intinya ke website: bidang usaha, layanan, daftar proyek, dan kontak. Anda bisa melihat contoh strukturnya di [Berlian Teknik Nusantara](https://berlianteknus.co.id). Untuk bahan apa saja yang perlu dikumpulkan, baca [isi website kontraktor yang dipercaya calon klien](/blog/website-kontraktor-yang-dipercaya-calon-klien/).
-
-Kalau ingin membahas kebutuhan Anda, lihat [jasa pembuatan website company profile](/jasa-website-company-profile/) dan [halaman harga](/#harga), atau langsung [konsultasi lewat WhatsApp](/#contact).
+Jika ingin menyiapkan isinya, baca [isi website kontraktor yang dipercaya calon klien](/blog/website-kontraktor-yang-dipercaya-calon-klien/). Jika ingin membahas kebutuhan perusahaan Anda, [konsultasi lewat WhatsApp](/#contact).

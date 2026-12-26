@@ -25,6 +25,7 @@ const {
 } = Astro.props;
 
 const [profilePackage, companyPackage, catalogPackage] = siteData.packages;
+const { afterLaunch } = siteData;
 const officialServices = siteData.services.map(({ name }) => name).join(', ');
 
 const defaultFaqs = [
@@ -42,11 +43,15 @@ const defaultFaqs = [
   },
   {
     q: 'Apakah domain dan hosting termasuk?',
-    a: `Domain .com dan shared hosting termasuk untuk tahun pertama. Perpanjangan diperkirakan ${siteData.renewal.annualDisplay} untuk dua komponen tersebut dan mengikuti tagihan provider saat itu. Hosting bersama dikelola Web Inovasion; akses cPanel utama tidak dibagikan.`,
+    a: `Domain .com dan shared hosting termasuk untuk tahun pertama pada paket Profil Bisnis, Company Profile, dan Katalog dengan Dashboard. Landing Page tidak otomatis termasuk. Perpanjangan diperkirakan ${siteData.renewal.annualDisplay} untuk dua komponen tersebut dan mengikuti tagihan provider saat itu. Hosting bersama dikelola Web Inovasion; akses cPanel utama tidak dibagikan.`,
   },
   {
     q: 'Bisakah saya mengubah konten sendiri?',
-    a: `${catalogPackage.name} menyediakan dashboard untuk mengelola katalog sesuai lingkup yang disepakati. Untuk website tanpa dashboard, perubahan konten dapat diminta sebagai pekerjaan tambahan.`,
+    a: `${catalogPackage.name} menyediakan dashboard untuk mengelola data katalog sesuai lingkup yang disepakati. Perubahan konten halaman gratis pada ${afterLaunch.contentUpdates.freeMonths} bulan pertama setelah website tayang, lalu ${afterLaunch.contentUpdates.perPagePrice}. Perombakan desain, penambahan halaman, atau fitur baru dibahas terpisah.`,
+  },
+  {
+    q: 'Bagaimana pembayaran dan jika ingin pindah penyedia?',
+    a: `Uang muka minimal ${afterLaunch.minimumDownPaymentPercent}% di awal. Jika suatu saat ingin pindah penyedia, saya bisa membantu migrasi dengan biaya ${afterLaunch.migrationFee}.`,
   },
   {
     q: 'Berapa kali revisi yang didapat?',

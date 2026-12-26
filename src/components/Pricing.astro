@@ -4,10 +4,12 @@ import { siteData } from '../data/site';
 const whatsappNumber = siteData.contact.phone.replace('+', '');
 const packages = siteData.packages;
 
+const { afterLaunch } = siteData;
+
 const projectNotes = [
   {
     title: 'Materi',
-    description: 'Klien menyiapkan teks, foto, dan informasi bisnis yang akan ditampilkan.',
+    description: 'Klien menyiapkan teks, foto, dan informasi bisnis yang akan ditampilkan. Fotografer tidak termasuk.',
   },
   {
     title: 'Jadwal',
@@ -16,6 +18,10 @@ const projectNotes = [
   {
     title: 'Lingkup',
     description: 'Jumlah halaman dan fitur disepakati sebelum pengerjaan dimulai.',
+  },
+  {
+    title: 'Pembayaran',
+    description: `Uang muka minimal ${afterLaunch.minimumDownPaymentPercent}% di awal.`,
   },
 ];
 ---
@@ -128,8 +134,8 @@ const projectNotes = [
       <div>
         <h3 class="font-bold text-ink-primary">Butuh landing page atau fitur khusus?</h3>
         <p class="mt-1 text-sm leading-relaxed text-ink-secondary">
-          {siteData.services.find(({ name }) => name === 'Landing Page')?.name} {siteData.landingPagePrice}. Sistem dan
-          integrasi khusus dihitung setelah kebutuhan dibahas.
+          {siteData.services.find(({ name }) => name === 'Landing Page')?.name} {siteData.landingPagePrice}. Domain dan
+          shared hosting tidak otomatis termasuk. Sistem dan integrasi khusus dihitung setelah kebutuhan dibahas.
         </p>
       </div>
       <a
@@ -144,11 +150,11 @@ const projectNotes = [
       <div class="mb-6 max-w-2xl">
         <h3 class="mb-2 text-2xl font-extrabold tracking-tight text-ink-primary">Sebelum pengerjaan dimulai</h3>
         <p class="text-sm leading-relaxed text-ink-secondary">
-          Tiga hal ini disepakati agar persiapan, jadwal, dan hasil website punya acuan yang sama.
+          Hal-hal berikut disepakati agar persiapan, jadwal, dan hasil website punya acuan yang sama.
         </p>
       </div>
 
-      <dl class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+      <dl class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
         {projectNotes.map((note) => (
           <div class="border-t border-surface-border pt-4">
             <dt class="mb-2 text-sm font-bold text-ink-primary">{note.title}</dt>
@@ -193,6 +199,12 @@ const projectNotes = [
             <li>{item}</li>
           ))}
         </ul>
+        <h5 class="mb-2 mt-4 text-sm font-bold text-ink-primary">Perubahan konten dan migrasi</h5>
+        <p class="text-sm leading-relaxed text-ink-secondary">
+          Perubahan konten halaman gratis pada {afterLaunch.contentUpdates.freeMonths} bulan pertama setelah website
+          tayang, lalu {afterLaunch.contentUpdates.perPagePrice}. Perombakan desain, penambahan halaman, atau fitur baru
+          dibahas terpisah. Bantuan migrasi {afterLaunch.migrationFee}.
+        </p>
       </div>
     </div>
   </div>

@@ -28,7 +28,7 @@ const relatedServices = siteData.services.filter((service) =>
   project.layanan?.includes(service.slug),
 );
 const otherProjects = projects.filter((item) => item.slug !== project.slug).slice(0, 2);
-const hostname = new URL(project.url).hostname.replace(/^www\./, '');
+const hostname = project.url ? new URL(project.url).hostname.replace(/^www\./, '') : null;
 ---
 
 <BaseLayout
@@ -60,9 +60,11 @@ const hostname = new URL(project.url).hostname.replace(/^www\./, '');
               {project.ringkasan}
             </p>
             <div class="mt-7 flex flex-wrap gap-3">
-              <a href={project.url} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-hover">
-                Kunjungi {hostname} <span aria-hidden="true">↗</span>
-              </a>
+              {project.url && hostname && (
+                <a href={project.url} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-hover">
+                  Kunjungi {hostname} <span aria-hidden="true">↗</span>
+                </a>
+              )}
               <a href="/#contact" class="inline-flex items-center rounded-lg border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-brand-light hover:text-brand-light">
                 Diskusikan kebutuhan serupa
               </a>
@@ -142,7 +144,11 @@ const hostname = new URL(project.url).hostname.replace(/^www\./, '');
               <div>
                 <dt class="font-semibold text-ink-primary">Website</dt>
                 <dd class="mt-0.5">
-                  <a href={project.url} target="_blank" rel="noopener noreferrer" class="text-brand underline underline-offset-4">{hostname}</a>
+                  {project.url && hostname ? (
+                    <a href={project.url} target="_blank" rel="noopener noreferrer" class="text-brand underline underline-offset-4">{hostname}</a>
+                  ) : (
+                    <span class="text-ink-secondary">Domain tidak diperpanjang</span>
+                  )}
                 </dd>
               </div>
               {project.lokasiKlien && (

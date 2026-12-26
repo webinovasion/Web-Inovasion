@@ -2,7 +2,7 @@
 title: 'Cara Menulis Deskripsi Produk Teknis untuk Katalog Online'
 description: 'Pembeli industri membandingkan spesifikasi, bukan promosi. Struktur deskripsi produk teknis, contoh penulisan, dan cara menjaga data katalog konsisten.'
 pubDate: 2026-12-01
-updatedDate: 2026-12-17
+updatedDate: 2026-12-26
 cover: '/assets/images/blog/deskripsi-produk-teknis-katalog-online.png'
 author: Rayhan Nurahman
 category: Panduan
@@ -107,4 +107,4 @@ Untuk data teknis yang berupa fakta, boleh selama Anda berhak memakai materinya,
 
 ## Langkah berikutnya
 
-Mulai dari 10 produk yang paling sering diminta, tulis lengkap dengan struktur di atas, lalu perluas. Paket Katalog dengan Dashboard saya mencakup satu jenis katalog yang kolomnya disepakati sebelum pengerjaan, dengan rincian di [halaman harga](/#harga). Untuk membahas katalog Anda, [konsultasi lewat WhatsApp](/#contact). Contoh penerapannya bisa dilihat di [Berlian Teknik Nusantara](https://berlianteknus.co.id).
+Mulai dari 10 produk yang paling sering diminta, tulis lengkap dengan struktur di atas, lalu perluas. Paket Katalog dengan Dashboard saya mencakup satu jenis katalog yang kolomnya disepakati sebelum pengerjaan, dengan rincian di [halaman harga](/#harga). Untuk membahas katalog Anda, [konsultasi lewat WhatsApp](/#contact). Contoh penerapannya ada di [studi kasus Berlian Teknik Nusantara](/proyek/berlian-teknik-nusantara/).
