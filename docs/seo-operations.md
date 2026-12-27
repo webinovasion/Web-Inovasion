@@ -63,7 +63,7 @@ Catat hasilnya dalam tabel sederhana: bulan, klik non-brand, query teratas, hala
 | Katalog supplier | `/layanan/katalog-dashboard/` | kapan perlu dashboard, deskripsi produk teknis |
 | Profil bisnis/UMKM | `/layanan/profil-bisnis/` | website UMKM 3 halaman |
 | Landing page dan lead | `/layanan/landing-page/` | formulir permintaan penawaran |
-| SEO lokal | `/jasa-pembuatan-website-bekasi/` | Google Business Profile, Google Search Console |
+| SEO lokal | `/jasa-pembuatan-website-bekasi/`, `/jasa-pembuatan-website-jakarta/` | Google Business Profile, Google Search Console |
 | Proses dan peluncuran | halaman layanan | berapa lama pembuatan website, checklist sebelum tayang |
 
 Ide artikel berikutnya, pilih berdasarkan query GSC, bukan asal menulis:

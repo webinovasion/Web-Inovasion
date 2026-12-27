@@ -422,6 +422,86 @@ export const localPages = {
       },
     ],
   },
+  jakarta: {
+    city: "Jakarta",
+    province: "DKI Jakarta",
+    slug: "jasa-pembuatan-website-jakarta",
+    title: "Jasa Pembuatan Website Jakarta | Web Inovasion",
+    description:
+      "Jasa pembuatan website Jakarta untuk perusahaan teknik, kontraktor, supplier, distributor, dan usaha jasa. Company profile, katalog, serta landing page.",
+    badge: "DKI Jakarta",
+    hero: {
+      title: "Jasa Pembuatan Website Jakarta",
+      subtitle:
+        "Perusahaan teknik, kontraktor, supplier, distributor, dan usaha jasa di Jakarta dapat menampilkan kapabilitas, produk, proyek, dan kontak melalui website yang terarah.",
+      note: "Basis kerja saya di Babelan, Kabupaten Bekasi. Konsultasi dan koordinasi proyek dapat dilakukan online; pertemuan langsung dibahas sesuai kebutuhan dan jadwal.",
+    },
+    cta: {
+      primary: { text: "Bahas Kebutuhan Website", href: "#contact" },
+      secondary: { text: "Lihat Cakupan Jakarta", href: "#areas" },
+    },
+    areas: [
+      {
+        heading: "Jakarta Pusat dan Jakarta Selatan",
+        context:
+          "Perusahaan jasa, konsultan, dan penyedia layanan profesional dapat memakai website untuk menjelaskan lingkup layanan, profil tim, dan cara mengajukan kebutuhan.",
+        places: ["Jakarta Pusat", "Jakarta Selatan"],
+      },
+      {
+        heading: "Jakarta Barat dan Jakarta Utara",
+        context:
+          "Supplier, distributor, dan bisnis perdagangan dapat merapikan kategori produk, spesifikasi, serta jalur pertanyaan calon pembeli dalam katalog online.",
+        places: ["Jakarta Barat", "Jakarta Utara"],
+      },
+      {
+        heading: "Jakarta Timur",
+        context:
+          "Kontraktor dan perusahaan teknik dapat merangkum kapabilitas, layanan, pengalaman proyek yang dapat dipublikasikan, dan kontak untuk permintaan penawaran.",
+        places: ["Jakarta Timur"],
+      },
+    ],
+    benefitsHeading: "Website untuk kebutuhan bisnis di Jakarta",
+    benefitsIntro:
+      "Calon klien dan mitra perlu memahami penawaran sebelum menghubungi perusahaan. Website membantu menyajikan informasi yang konsisten, dari profil hingga jalur permintaan penawaran.",
+    benefits: [
+      {
+        icon: "search",
+        title: "Kapabilitas perusahaan lebih mudah ditinjau",
+        description:
+          "Company profile dapat merangkum layanan, keahlian, pengalaman proyek, dan informasi perusahaan berdasarkan materi yang Anda sediakan.",
+      },
+      {
+        icon: "code",
+        title: "Katalog produk lebih teratur",
+        description:
+          "Supplier dan distributor dapat menyusun produk beserta spesifikasi dan jalur pertanyaan dalam katalog yang mudah dibagikan.",
+      },
+      {
+        icon: "smartphone",
+        title: "Informasi nyaman dibuka dari ponsel",
+        description:
+          "Tampilan responsif membantu calon klien membaca layanan dan menghubungi bisnis dari ponsel maupun desktop.",
+      },
+      {
+        icon: "shield",
+        title: "Satu rujukan resmi untuk tim",
+        description:
+          "Tim dapat membagikan satu alamat website untuk profil, layanan, produk, proyek, dan kontak perusahaan.",
+      },
+      {
+        icon: "rocket",
+        title: "Jalur permintaan penawaran lebih jelas",
+        description:
+          "Formulir atau tombol WhatsApp dapat membantu calon klien menyampaikan kebutuhan dengan konteks yang lebih lengkap.",
+      },
+      {
+        icon: "headset",
+        title: "Koordinasi proyek dapat dilakukan online",
+        description:
+          "Diskusi kebutuhan dan materi dapat berlangsung online. Pertemuan langsung dapat dibahas sesuai lokasi dan jadwal.",
+      },
+    ],
+  },
 } as const;
 
 export type LocalPageKey = keyof typeof localPages;
@@ -450,5 +530,11 @@ export const localAreaLinks = [
     name: "Babelan",
     description:
       "UMKM, toko, bengkel, kontraktor lokal, dan bisnis jasa di Babelan dan sekitarnya.",
+  },
+  {
+    slug: "jasa-pembuatan-website-jakarta",
+    name: "Jakarta",
+    description:
+      "Company profile, katalog, dan landing page untuk perusahaan teknik, kontraktor, supplier, distributor, dan usaha jasa di DKI Jakarta.",
   },
 ] as const;

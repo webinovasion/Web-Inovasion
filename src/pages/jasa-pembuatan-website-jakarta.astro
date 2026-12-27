@@ -1,0 +1,163 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import HeroLocal from '../components/local/HeroLocal.astro';
+import BenefitsLocal from '../components/local/BenefitsLocal.astro';
+import LocalContext from '../components/local/LocalContext.astro';
+import LocalComparison from '../components/local/LocalComparison.astro';
+import LocalCost from '../components/local/LocalCost.astro';
+import LocalWork from '../components/local/LocalWork.astro';
+import LocalResources from '../components/local/LocalResources.astro';
+import CoverageArea from '../components/local/CoverageArea.astro';
+import AuthorLocal from '../components/local/AuthorLocal.astro';
+import Services from '../components/ServiceCard.astro';
+import Pricing from '../components/Pricing.astro';
+import Workflow from '../components/Workflow.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import Contact from '../components/Contact.astro';
+import { localPages } from '../config/LocalPage';
+import { siteData } from '../data/site';
+
+const page = localPages.jakarta;
+const [profilePackage, companyPackage, catalogPackage] = siteData.packages;
+
+const breadcrumbs = [
+  { name: 'Beranda', href: '/' },
+  { name: 'Jasa Pembuatan Website Jakarta', href: `/${page.slug}/` },
+];
+
+const localFaqs = [
+  {
+    q: 'Apakah Web Inovasion melayani bisnis di Jakarta?',
+    a: 'Ya. Layanan website dapat dikerjakan untuk perusahaan dan usaha di DKI Jakarta. Basis kerja saya di Babelan, Kabupaten Bekasi, sehingga konsultasi dan koordinasi proyek umumnya dilakukan online.',
+  },
+  {
+    q: 'Apakah harus bertemu langsung untuk membahas website?',
+    a: 'Tidak harus. Diskusi kebutuhan, materi, dan progres dapat dilakukan online. Jika pertemuan langsung diperlukan, lokasi dan jadwalnya dibahas terlebih dahulu.',
+  },
+  {
+    q: 'Jenis website apa yang bisa dibuat untuk bisnis di Jakarta?',
+    a: 'Layanannya mencakup Profil Bisnis, Company Profile, Katalog dengan Dashboard, dan Landing Page. Pilihan bergantung pada informasi yang perlu ditampilkan dan cara calon pelanggan menghubungi bisnis Anda.',
+  },
+  {
+    q: 'Bisakah website menampilkan proyek, sertifikasi, atau legalitas?',
+    a: 'Bisa, jika materi dan izin publikasinya Anda sediakan. Informasi proyek, sertifikasi, dan legalitas tidak dibuat tanpa sumber dari perusahaan.',
+  },
+  {
+    q: 'Berapa biaya pembuatan website?',
+    a: `Paket ${profilePackage.name} ${profilePackage.price}, ${companyPackage.name} ${companyPackage.price}, dan ${catalogPackage.name} ${catalogPackage.price}. Domain .com dan shared hosting tahun pertama termasuk pada paket tersebut. Rincian ada di halaman harga.`,
+  },
+  {
+    q: 'Apakah ada jaminan peringkat Google?',
+    a: 'Tidak ada jaminan peringkat. Pengaturan SEO teknis dasar disiapkan sesuai lingkup paket, sedangkan hasil pencarian dipengaruhi banyak faktor.',
+  },
+];
+
+const contextScenarios = [
+  {
+    title: 'Perusahaan yang mengirim penawaran ke calon klien',
+    description:
+      'Company profile dapat menjadi rujukan untuk menjelaskan layanan, kapabilitas, proyek yang boleh dipublikasikan, dan kontak perusahaan.',
+    href: '/layanan/company-profile/',
+    linkLabel: 'Company Profile',
+  },
+  {
+    title: 'Supplier dan distributor dengan lini produk',
+    description:
+      'Katalog membantu calon pembeli meninjau kategori dan informasi produk sebelum mengirim pertanyaan atau permintaan penawaran.',
+    href: '/layanan/katalog-dashboard/',
+    linkLabel: 'Katalog dengan Dashboard',
+  },
+  {
+    title: 'Usaha jasa yang perlu menjelaskan penawarannya',
+    description:
+      'Profil bisnis atau landing page dapat menyajikan layanan utama, informasi penting, dan langkah untuk menghubungi tim Anda.',
+    href: '/layanan/profil-bisnis/',
+    linkLabel: 'Profil Bisnis',
+  },
+];
+
+const resources = [
+  {
+    title: 'Checklist persiapan website company profile',
+    description: 'Materi profil, layanan, dan proyek yang sebaiknya disiapkan sebelum pengerjaan.',
+    href: '/blog/checklist-persiapan-website-company-profile-untuk-perusahaan-teknik-dan-kontraktor/',
+    label: 'Baca checklist',
+  },
+  {
+    title: 'Kapan katalog produk perlu dashboard?',
+    description: 'Pertimbangan untuk mengelola katalog produk supplier sendiri.',
+    href: '/blog/katalog-produk-supplier-dashboard/',
+    label: 'Baca panduan katalog',
+  },
+  {
+    title: 'Formulir permintaan penawaran',
+    description: 'Cara membantu calon klien menyampaikan kebutuhan dengan lebih terarah.',
+    href: '/blog/formulir-permintaan-penawaran-website/',
+    label: 'Baca panduan formulir',
+  },
+];
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  canonical={`/${page.slug}/`}
+  pageType="local"
+  areaServed={['Jakarta Pusat', 'Jakarta Selatan', 'Jakarta Barat', 'Jakarta Timur', 'Jakarta Utara']}
+  serviceName="Jasa Pembuatan Website Jakarta"
+  serviceDescription={page.description}
+  breadcrumbs={breadcrumbs.map(({ name, href }) => ({ name, url: href }))}
+>
+  <Header />
+  <main id="main-content" tabindex="-1">
+    <div class="border-b border-surface-border bg-white">
+      <div class="container-custom py-4"><Breadcrumb items={breadcrumbs} /></div>
+    </div>
+    <HeroLocal page={page} />
+    <BenefitsLocal page={page} />
+    <LocalContext
+      heading="Website untuk perusahaan dan usaha di Jakarta"
+      intro="Website dapat membantu calon klien memahami layanan, produk, pengalaman, dan cara menghubungi perusahaan. Struktur halaman sebaiknya mengikuti kebutuhan bisnis dan materi yang benar-benar tersedia."
+      scenarios={contextScenarios}
+    />
+    <LocalComparison
+      intro="Saat memilih penyedia website, periksa kejelasan lingkup, proses komunikasi, materi yang perlu disiapkan, dan biaya setelah tahun pertama."
+      note="Web Inovasion dikerjakan langsung oleh satu web developer. Kebutuhan integrasi atau lingkup besar dibahas sejak awal agar sesuai dengan kapasitas pengerjaan."
+    />
+    <Services />
+    <Pricing />
+    <LocalCost blogLabel="Panduan menentukan biaya website" priceLabel="Lihat detail paket dan harga" />
+    <Workflow />
+    <CoverageArea
+      page={page}
+      relatedAreas={[]}
+      heading="Layanan untuk wilayah DKI Jakarta"
+      intro="Layanan dapat dikerjakan untuk bisnis di Jakarta Pusat, Jakarta Selatan, Jakarta Barat, Jakarta Timur, dan Jakarta Utara. Konsultasi awal dan koordinasi proyek dapat dilakukan online."
+      baseNote="Basis kerja saya di Babelan, Kabupaten Bekasi. Pertemuan langsung dibahas sesuai kebutuhan dan jadwal."
+    />
+    <LocalWork intro="Lihat contoh proyek website yang sudah tayang untuk mengenal jenis halaman dan penyajian informasi yang dapat dibahas untuk kebutuhan bisnis Anda." />
+    <LocalResources
+      heading="Panduan menyiapkan website bisnis"
+      description="Bacaan untuk menyiapkan materi company profile, katalog produk, dan formulir permintaan penawaran."
+      resources={resources}
+    />
+    <AuthorLocal
+      area="Jakarta"
+      intro="Saya menangani diskusi kebutuhan, penyusunan struktur halaman, dan pengembangan website secara langsung. Koordinasi untuk bisnis di Jakarta dapat dilakukan online, dengan pertemuan yang dijadwalkan bila diperlukan."
+    />
+    <FAQ
+      pagePath={`/${page.slug}`}
+      heading="Pertanyaan seputar jasa website Jakarta"
+      description="Informasi tentang cakupan layanan, koordinasi proyek, pilihan website, dan biaya untuk bisnis di Jakarta."
+      items={localFaqs}
+      waMessage="Halo Web Inovasion, saya ingin bertanya seputar layanan website untuk bisnis di Jakarta."
+    />
+    <CTA />
+    <Contact />
+  </main>
+  <Footer />
+</BaseLayout>
